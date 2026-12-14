@@ -3,7 +3,7 @@ import {readFileSync, existsSync} from 'node:fs'
 import vm from 'node:vm'
 const read=f=>readFileSync(f,'utf8')
 const html=read('index.html')
-for (const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert(existsSync(m[1]),m[1])
+for (const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert(existsSync(m[1].split('?')[0]),m[1])
 const js=['projects','art','flow','site'].map(n=>read('src/'+n+'.js'))
 new vm.Script(js.join('\n'))
 const {projects,inks,printArt}=vm.runInNewContext(js.slice(0,2).join('\n')+'\n;({projects,inks,printArt})')
