@@ -39,8 +39,11 @@ const projects = [
   { id: 'engine', category: 'lab', status: 'Planned', title: 'Generative Experience Engine',
     utility: 'From a prompt to something you can play.',
     summary: 'An experiment in bringing generated media together into interactive, playable experiences.' },
-  { id: 'health', category: 'personal', status: 'Status to confirm', title: 'Health App',
-    utility: 'A personal build.', summary: 'I’ve worked on this for my own use. The details are private.' },
-  { id: 'prep', category: 'personal', status: 'Status to confirm', title: 'Prep App',
-    utility: 'A personal build.', summary: 'I’ve worked on this for my own use. There’s no public preview yet.' }
+  { id: 'health', category: 'personal', status: 'Ready', title: 'HimFit',
+    utility: 'A daily tracker for nutrition, training and habits.',
+    summary: 'I built HimFit to log meals, sleep and workouts in one place and spot patterns over time. It works offline and syncs when I reconnect.' },
+  { id: 'prep', category: 'personal', status: 'Ready', title: 'Prep Only',
+    utility: 'A workspace for campus placement preparation.',
+    summary: 'I built Prep Only to organise study sessions, research companies and practise for interviews. The app opens as Placement Prep and requires sign-in.',
+    url: 'https://placement-prep-alpha.vercel.app/' }
 ]
