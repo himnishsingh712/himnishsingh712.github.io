@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#211e30">
+  <meta name="description" content="Explore Himnish Singh’s independent projects in strategy, marketing and AI, from AI search visibility to creative experiments.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>Himnish Singh — Strategy × Marketing × AI</title>
+  <link rel="icon" href="src/mark.svg">
+  <link rel="stylesheet" href="src/style.css">
+  <script defer src="src/projects.js"></script>
+  <script defer src="src/art.js"></script>
+  <script defer src="src/flow.js"></script>
+  <script defer src="src/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#work">Skip to work</a>
+  <header>
+    <h1><img src="src/mark.svg" alt="">Himnish Singh</h1>
+    <nav aria-label="Portfolio">
+      <a href="#work">Work</a>
+      <button data-open="personal">Personal Builds</button>
+      <button data-open="lab">The Lab</button>
+      <button data-open="about">About</button>
+    </nav>
+  </header>
+  <main id="work" tabindex="-1" aria-label="Selected work">
+    <noscript>Enable JavaScript to explore the interactive projects.</noscript>
+    <div class="board">
+      <canvas class="threads" aria-hidden="true"></canvas>
+    </div>
+    <div id="extra"></div>
+  </main>
+  <footer>
+    <em>Strategy × Marketing × AI</em>
+    <div class="actions">
+      <button id="motion">Pause motion</button>
+      <button id="wave">Make a wave ↝</button>
+      <button data-open="print"><span id="stubs" aria-hidden="true"></span>My print <span id="count"></span></button>
+    </div>
+  </footer>
+  <dialog aria-labelledby="title">
+    <div class="panel">
+      <div class="art" aria-hidden="true"></div>
+      <div class="info">
+        <div class="top"><span id="status"></span><button id="exit" autofocus>Close ×</button></div>
+        <h2 id="title"></h2>
+        <div id="copy"></div>
+        <div id="links"></div>
+        <div class="pager"><button id="back"></button><button id="next"></button></div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>

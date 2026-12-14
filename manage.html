@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; form-action 'none'; base-uri 'none'">
+<title>Update projects · Himnish Singh</title>
+<style>
+body{background:#211e30;color:#faf4ef;max-width:720px;padding:24px;margin:auto;font:17px/1.5 Arial,sans-serif}
+h1{font-size:clamp(40px,6vw,64px);letter-spacing:-.07em;line-height:1}a{color:#b2f2e1}
+button,input,textarea,select{font:inherit;color:inherit;background:#302d42;border:1px solid #736e86;border-radius:8px;display:block;box-sizing:border-box;width:100%;padding:10px;margin:4px 0 18px}button{background:#bae7dc;color:#211e30;font-weight:bold;cursor:pointer}img{max-width:100%}#result{padding:20px;background:#34304a;border-radius:12px}small{color:#e5bc99}
+</style>
+<a href="./">View portfolio</a>
+<h1>Update a project</h1>
+<p>This form prepares a file in your browser. Only a GitHub account with repository write access can publish it. Start from a freshly loaded copy each time.</p>
+<label>Project<select id="existing"><option value="">Add a new project</option></select></label>
+<form>
+<label>Name<input required maxlength="90" name="title"></label>
+<label>Section<select name="category"><option value="work">Work</option><option value="lab">The Lab</option><option value="personal">Personal Builds</option></select></label>
+<label>Status<select name="status"><option>Planned</option><option>In development</option><option>Ready</option><option>Status to confirm</option></select></label>
+<label>One-line introduction<input name="utility" required maxlength="180"></label>
+<label>What does it do?<textarea name="summary" required rows="4" maxlength="1200"></textarea></label>
+<label>Public project link (shown when ready)<input name="url" type="url" pattern="https://.+" placeholder="https://"></label>
+<label>Optional screenshot · public content only<input id="shot" type="file" accept="image/jpeg,image/png,image/webp"></label>
+<label>Screenshot description<input id="alt" maxlength="160"></label>
+<img id="preview" alt="" hidden>
+<p><small>Never include passwords, private health data, personal records or confidential material. New work appears below the featured cutouts.</small></p>
+<button>Prepare project update</button></form>
+<div id="result" hidden aria-live="polite"></div>
+<script src="src/projects.js"></script>
+<script>
+const form=document.querySelector('form'),select=document.querySelector('#existing')
+const result=document.querySelector('#result'),shot=document.querySelector('#shot')
+const alt=document.querySelector('#alt'),image=document.querySelector('#preview')
+let cover,file
+for(const p of projects) select.add(new Option(p.title,p.id))
+const current=()=>projects.find(p=>p.id===select.value)
+select.onchange=()=>{
+ form.reset();result.hidden=true;cover=null;image.hidden=true;alt.required=false
+ const entry=current()
+ for(const key of ['title','category','status','utility','summary','url']){
+   if(entry?.[key])form.elements[key].value=entry[key]
+ }
+ if(entry?.cover){image.src=entry.cover.src;image.hidden=false;alt.value=entry.cover.alt}
+}
+form.oninput=()=>result.hidden=true
+shot.onchange=async()=>{
+ const photo=shot.files[0]
+ cover=null;image.hidden=true;alt.required=!!photo;shot.setCustomValidity('')
+ if(!photo)return
+ form.querySelector('button').disabled=true
+ try{
+   if(photo.size>12000000||!['image/jpeg','image/png','image/webp'].includes(photo.type))throw Error()
+   const bitmap=await createImageBitmap(photo),scale=Math.min(1,1280/Math.max(bitmap.width,bitmap.height))
+   const canvas=document.createElement('canvas')
+   canvas.width=bitmap.width*scale;canvas.height=bitmap.height*scale
+   canvas.getContext('2d').drawImage(bitmap,0,0,canvas.width,canvas.height)
+   bitmap.close()
+   if(shot.files[0]===photo){cover=canvas.toDataURL('image/webp',.82);image.src=cover;image.hidden=false}
+ }catch{shot.setCustomValidity('Choose a JPG, PNG or WebP screenshot below 12 MB.');shot.reportValidity()}
+ finally{form.querySelector('button').disabled=false}
+}
+form.onsubmit=e=>{
+ e.preventDefault()
+ const fields=Object.fromEntries(new FormData(form)),old=current()
+ const item={...old,...fields,id:old?.id||'project-'+Date.now()}
+ if(!item.url)delete item.url
+ if(item.url){const link=new URL(item.url);if(link.username||link.password||link.protocol!=='https:'){alert('Use a public HTTPS address without login details.');return}}
+ if(old?.title!==item.title)delete item.lines
+ if(cover||item.cover)item.cover={src:cover||item.cover.src,alt:alt.value}
+ const list=old?projects.map(p=>p===old?item:p):[...projects,item]
+ if(list.filter(p=>p.category==='work').length<5){alert('Keep at least five featured projects in Work.');return}
+ const source='const projects = '+JSON.stringify(list,null,2)+'\n'
+ if(file)URL.revokeObjectURL(file)
+ file=URL.createObjectURL(new Blob([source],{type:'text/javascript'}))
+ result.innerHTML='<b>Ready for review</b><p>1. <a download="projects.js">Download projects.js</a>. Keep the exact filename.</p><p>2. <a href="https://github.com/himnishsingh712/himnishsingh712.github.io/upload/main/src" target="_blank" rel="noopener">Open GitHub upload</a> and select that file. Review the change, then choose Commit changes to publish.</p><p>Wait for the site to update before starting another edit.</p>'
+ result.querySelector('a').href=file;result.hidden=false;result.scrollIntoView()
+}
+</script></html>
