@@ -1,0 +1,46 @@
+// Order within each category is display order. See README for optional media fields.
+const projects = [
+  {
+    id: 'geo', category: 'work', status: 'Ready',
+    title: 'GEO Intelligence Platform', lines: ['GEO', 'Intelligence', 'Platform'],
+    utility: 'Does your brand show up when someone asks AI what to buy?',
+    summary: 'I built GEO to track brand visibility in AI-generated answers and help marketers decide where to improve it.'
+  },
+  {
+    id: 'brand', category: 'work', status: 'Planned',
+    title: 'Brand Digital Twin & Campaign Engine', lines: ['Brand Digital Twin', '& Campaign Engine'],
+    utility: 'What should stay consistent when a campaign changes channels?',
+    summary: 'The idea is to give a campaign engine a lasting memory of a brand’s voice and visual identity. It could draft new creative, review existing work and suggest corrections when something feels off-brand.'
+  },
+  {
+    id: 'civilisation', category: 'work', status: 'Planned',
+    title: 'Autonomous AI Civilisation', lines: ['Autonomous', 'AI Civilisation'],
+    utility: 'What happens when a whole society can make its own decisions?',
+    summary: 'An idea for an interactive simulation populated by autonomous AI agents. I want to explore how individual choices shape a society over time.'
+  },
+  {
+    id: 'commerce', category: 'work', status: 'Planned',
+    title: 'Agentic Commerce Engine', lines: ['Agentic', 'Commerce Engine'],
+    utility: 'How does a store change when the shopper is an AI agent?',
+    summary: 'I plan to design product information that agents can use, then test how they navigate a shopping journey in a sandbox.'
+  },
+  {
+    id: 'export', category: 'work', status: 'Planned',
+    title: 'Autonomous Export Opportunity Agent', lines: ['Autonomous Export', 'Opportunity Agent'],
+    utility: 'Which export leads deserve a closer look?',
+    summary: 'An agent to discover and qualify opportunities for private-label, white-label and wholesale exports. A person would approve any outreach.'
+  },
+  { id: 'multiverse', category: 'lab', status: 'Planned', title: 'Multiverse Machine',
+    utility: 'One decision, several fictional realities.',
+    summary: 'Explore how changing a single decision could split a story into different possible worlds.' },
+  { id: 'council', category: 'lab', status: 'Planned', title: 'AI Council',
+    utility: 'What would a room full of AI agents disagree about?',
+    summary: 'An experiment in getting multiple agents to discuss the same question and compare their reasoning.' },
+  { id: 'engine', category: 'lab', status: 'Planned', title: 'Generative Experience Engine',
+    utility: 'From a prompt to something you can play.',
+    summary: 'An experiment in bringing generated media together into interactive, playable experiences.' },
+  { id: 'health', category: 'personal', status: 'Status to confirm', title: 'Health App',
+    utility: 'A personal build.', summary: 'I’ve worked on this for my own use. The details are private.' },
+  { id: 'prep', category: 'personal', status: 'Status to confirm', title: 'Prep App',
+    utility: 'A personal build.', summary: 'I’ve worked on this for my own use. There’s no public preview yet.' }
+]
