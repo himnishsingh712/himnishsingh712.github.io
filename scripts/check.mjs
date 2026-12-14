@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict'
+import {readFileSync, existsSync} from 'node:fs'
+import vm from 'node:vm'
+const read=f=>readFileSync(f,'utf8')
+const html=read('index.html')
+for (const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert(existsSync(m[1]),m[1])
+const js=['projects','art','flow','site'].map(n=>read('src/'+n+'.js'))
+new vm.Script(js.join('\n'))
+const {projects,inks,printArt}=vm.runInNewContext(js.slice(0,2).join('\n')+'\n;({projects,inks,printArt})')
+assert.equal(new Set(projects.map(p=>p.id)).size,projects.length)
+assert(projects.filter(p=>p.category==='work').length>=5)
+for (const p of projects){
+  assert(/^[a-z0-9-]+$/.test(p.id) && !['about','personal','lab','print'].includes(p.id))
+  assert(['work','lab','personal'].includes(p.category))
+  assert(['Ready','Planned','In development','Status to confirm'].includes(p.status))
+  assert(p.title && p.utility && p.summary)
+  for (const value of [p.url,p.demo,p.repo].filter(Boolean)) {
+    const u=new URL(value)
+    assert(u.protocol==='https:' && !u.username && !u.password)
+  }
+  for (const f of [p.cover,...(p.gallery||[]),p.video].filter(Boolean)){
+    assert((/^assets\/approved\/[\w.-]+$/.test(f.src) && existsSync(f.src)) || /^data:image\/(webp|png);base64,/.test(f.src))
+    if (f!==p.video) assert(f.alt)
+  }
+}
+const prints=new Set()
+function visit(seq,remaining){
+  const svg=printArt(seq)
+  assert(svg.startsWith('<svg') && svg.endsWith('</svg>') && !svg.includes('undefined'))
+  prints.add(svg.match(/<text x="50" y="1107".*?<\/text>/)[0])
+  for(const i of remaining) visit([...seq,i],remaining.filter(j=>j!==i))
+}
+visit([],[0,1,2,3,4,5])
+assert.equal(prints.size,1957)
+function lum(hex){
+  return hex.slice(1).match(/../g).map(n=>parseInt(n,16)/255)
+    .reduce((v,c,i)=>v+[.2126,.7152,.0722][i]*(c<=.04045?c/12.92:((c+.055)/1.055)**2.4),0)
+}
+const min=Math.min(...[...inks,'#f5f1ea'].map(c=>(lum(c)+.05)/(lum('#211e30')+.05)))
+assert(min>4.5)
+console.log(projects.length+' projects, 1956 nonempty routes, minimum palette contrast '+min.toFixed(2)+':1')
