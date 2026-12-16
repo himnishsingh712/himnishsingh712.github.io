@@ -144,6 +144,7 @@ function show(id,trigger){
     heading(p.title,p.status)
     create(copy,'strong',p.utility)
     create(copy,'p',p.summary)
+    create(links,'a','Explore project case study ↗',{href:'project.html?id='+encodeURIComponent(p.id)})
     addMedia(p)
   } else if(id==='lab'||id==='personal'){
     heading(id==='lab'?'The Lab':'Personal Builds',id==='lab'?'Experiments':'For my own use')
