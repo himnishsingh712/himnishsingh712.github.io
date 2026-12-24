@@ -1,4 +1,5 @@
 # Cutouts v1
+Approved release · AI Field Notes has its own navigation link and fragment. It includes five build diaries, a verified cross-tool handoff and a comparison playbook. No changes to the registry or six print layers. The controlled GEO challenge runs separately.
 Static site for GitHub Pages. The Lab shares the main stage with five work projects. Each destination adds a graphic layer to a session-only print. Personal Builds and About use the same accessible detail view. No visitor account or external API.
 
 ## 24 December 2026

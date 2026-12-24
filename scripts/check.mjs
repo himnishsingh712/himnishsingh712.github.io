@@ -10,7 +10,7 @@ const {projects,inks,printArt}=vm.runInNewContext(js.slice(0,2).join('\n')+'\n;(
 assert.equal(new Set(projects.map(p=>p.id)).size,projects.length)
 assert(projects.filter(p=>p.category==='work').length>=5)
 for (const p of projects){
-  assert(/^[a-z0-9-]+$/.test(p.id) && !['about','personal','lab','print'].includes(p.id))
+  assert(/^[a-z0-9-]+$/.test(p.id) && !['about','personal','lab','print','field-notes'].includes(p.id))
   assert(['work','lab','personal'].includes(p.category))
   assert(['Ready','Planned','In development','Status to confirm'].includes(p.status))
   for(const key of ['done','decision','current','planned']){

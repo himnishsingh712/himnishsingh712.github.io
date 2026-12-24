@@ -145,5 +145,18 @@ h2{font-size:clamp(35px,4.2vw,65px);letter-spacing:-.072em;line-height:.98;overf
 }
 
 .identity p{margin:7px 0 0;font-size:clamp(14px,1.13vw,19px);color:var(--mint);letter-spacing:-.02em}
+nav{flex-wrap:wrap;row-gap:0}
+nav [data-open="field-notes"]{color:var(--mint)}
+#copy summary{cursor:pointer;font-weight:bold;padding:12px 0;border-block:1px solid #211e3040}
+#copy summary:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:470px){header nav{font-size:clamp(14px,3.7vw,16px);column-gap:5px}header nav button{min-height:44px}}
+@media(max-width:365px){header nav{display:grid;grid-template-columns:repeat(3,auto);font-size:15px;justify-items:start}}
 @media(min-width:801px) and (min-aspect-ratio:1/1){.board{width:min(91vw,124svh,1790px)}}
 @media(max-width:850px){.study .pager button:last-child{text-align:right;max-width:60%}}
+
+.noteGroup{font:italic 21px Georgia;margin:1.2em 0 .35em}
+#copy .note summary{border-bottom:0;font-size:.92em}
+.note[open] summary{padding-bottom:0}
+.note p{font-size:.91em}
+.note button{font-size:.9em;text-decoration:underline;margin-bottom:10px}
+#copy:has(.note){margin-bottom:14px}

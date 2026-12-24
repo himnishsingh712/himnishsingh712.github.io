@@ -128,9 +128,10 @@ function show(id,trigger){
   const index=destinations.findIndex(item=>item.id===id)
   const group=p?.category
   dialog.classList.toggle('study',!!p)
-  const link=p?'#project/'+p.id:'#work'
-  if(p||location.hash.startsWith('#project/'))history.replaceState(null,'',link)
-  document.title=p?p.title+' · Himnish Singh':homeTitle
+  const notes=id==='field-notes'
+  const link=notes?'#field-notes':p?'#project/'+p.id:'#work'
+  if(notes||p||location.hash==='#field-notes'||location.hash.startsWith('#project/'))history.replaceState(null,'',link)
+  document.title=notes?'AI Field Notes · Himnish Singh':p?p.title+' · Himnish Singh':homeTitle
   const motif=index>=0 ? index : group==='lab' ? lab.indexOf(p)+1 : id==='about'?5:3
   const siblings=projects.filter(item=>item.category===group)
   const continuation=index>=0 ? destinations[(index+1)%6] : group==='personal'||group==='lab'?siblings[(siblings.indexOf(p)+1)%siblings.length]:destinations[0]
@@ -165,6 +166,57 @@ function show(id,trigger){
     }
     addMedia(p)
     }
+  } else if(notes){
+    heading('AI Field Notes','Build diaries · Experiments · Playbook')
+    create(copy,'strong','Where did the first version fall short?')
+    create(copy,'p','I build with AI, then check the result against a question I can answer myself. These are the decisions I kept and the tests that changed my mind.')
+    const note=(label,paragraphs,project)=>{
+      const item=create(copy,'details',null,{className:'note'})
+      create(item,'summary',label)
+      for(const paragraph of paragraphs)create(item,'p',paragraph)
+      if(project){
+        const target=projects.find(p=>p.id===project)
+        create(item,'button','Explore '+target.title+' ↗',{onclick:()=>show(project)})
+      }
+    }
+    const group=title=>create(copy,'h3',title,{className:'noteGroup'})
+    group('Build diaries')
+    note('Daybreak · A fight over a room',[
+      '“Two people disagreed” sounded like a story until I tried to explain what happened. The old event feed gave me the ending and skipped the decision.',
+      'I cut routine updates and connected the journal to the simulation. In one run, Resident 11 challenged Resident 18 over a room at Mango Court. The claimant refused to share. Trust fell on both sides.',
+      'Now I can check a claim against a building, a decision and a consequence. The journal screenshot preserves that particular run.'
+    ],'civilisation')
+    note('Civilisation · What changes when deliveries arrive?',[
+      'To keep the island running without paying for an AI call on every turn, I gave each resident rules that weigh needs, personality and remembered encounters. I could carry that approach into a second environment.',
+      'On the island, a shortage has to be solved locally. On the campus, supplies can come through an order gate. Housing and geography changed as well, so I can’t credit a difference in behaviour to deliveries alone.',
+      'The cleaner test would keep one map and one starting population fixed, then switch deliveries on and off.'
+    ],'civilisation')
+    note('Prominence · The screenshot I could cherry-pick',[
+      'In the fictional sunscreen report, the first ChatGPT sample for oily skin names SunVeil. The second omits it. I could make two opposing arguments by choosing which screenshot to present.',
+      'I kept each reply under its question, alongside the mention rates and sample sizes. A reader can inspect both runs before deciding how convincing the aggregate is. The example demonstrates the calculation with invented answers.'
+    ],'geo')
+    note('HimFit · Monday’s workout, entered Wednesday',[
+      'I sometimes write my workouts down before I enter them. If the app used the entry date, a late update could move an entire workout into the wrong week.',
+      'I tied the log to the day of the workout. The question I still want to test is whether an empty day reads as rest or missing data.'
+    ],'health')
+    note('Prep Only · The question behind a CV bullet',[
+      'I used to have the role description, research and CV open separately. Putting them together helped me see which claim I needed to defend.',
+      'Take the practice claim that a campaign improved recall. A brand manager might ask who was supposed to remember it. An analyst might ask how I measured the change. I built the rehearsal around those follow-ups.'
+    ],'prep')
+    group('Experiments')
+    note('01 · Can another assistant pick up the work?',[
+      'I gave Claude Code and Gemini the same small assignment. Count the portfolio entries, identify the two personal builds and leave a note for Codex.',
+      'Claude Code read the list but needed permission to write its note. I granted access to that file. The older Gemini CLI rejected my individual account after sign-in. Gemini wrote its note through Antigravity.',
+      'Codex checked both files against the same revision. Both counted 6 work projects, 4 lab experiments and 2 personal builds. Both identified HimFit and Prep Only. This tested a handoff, not coding quality.'
+    ])
+    group('AI playbook')
+    note('How I compare tools fairly',[
+      'For a handoff, I ask for the starting revision, what changed, the test result and one next step. I verify the result before building on it.',
+      'For a comparison, I give each assistant a fresh copy of the same files and decide what counts as correct in advance. I save the first attempt. A polished interface can still show the wrong answers.'
+    ])
+    create(links,'button','See the GEO project ↗',{onclick:()=>show('geo')})
+    next.textContent='The Lab →'
+    next.onclick=()=>show('lab')
   } else if(id==='lab'||id==='personal'){
     heading(id==='lab'?'The Lab':'Personal Builds',id==='lab'?'Experiments':'For my own use')
     listGroup(id)
@@ -211,7 +263,7 @@ $('#exit').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog) dialog.close()}
 dialog.onclose=()=>{
   copy.querySelectorAll('video').forEach(v=>v.pause())
-  if(location.hash.startsWith('#project/'))history.replaceState(null,'','#work')
+  if(location.hash==='#field-notes'||location.hash.startsWith('#project/'))history.replaceState(null,'','#work')
   document.title=homeTitle
   opener.focus({preventScroll:true})
   flow.pause(paused)
@@ -222,7 +274,8 @@ updateMotion()
 const homeTitle=document.title
 function fromLink(){
   const id=location.hash.split('#project/')[1]
-  if(projects.some(item=>item.id===id))show(id)
+  if(location.hash==='#field-notes')show('field-notes')
+  else if(projects.some(item=>item.id===id))show(id)
   else if(dialog.open)dialog.close()
 }
 window.addEventListener('hashchange',fromLink)
