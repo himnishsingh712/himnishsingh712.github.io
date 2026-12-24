@@ -88,14 +88,14 @@ board.onpointerleave=()=>pieces.forEach(p=>p.style.removeProperty('translate'))
 
 const art=$('.art'), copy=$('#copy'), links=$('#links'), back=$('#back'), next=$('#next')
 art.onpointermove=e=>{
-  if(paused || e.pointerType==='touch') return
+  if(art.classList.contains('viewer')||paused || e.pointerType==='touch') return
   const b=art.getBoundingClientRect()
   art.style.setProperty('--angle',((e.clientX-b.left)/b.width-.5)*95+'deg')
   art.style.setProperty('--zoom',1.38-.5*(e.clientY-b.top)/b.height)
 }
 art.onpointerleave=()=>{art.style.removeProperty('--angle');art.style.removeProperty('--zoom')}
 
-function addMedia(p){
+function addMedia(p,hasViewer=false){
   for(const image of [p.cover,...(p.gallery||[])].filter(Boolean)){
     create(copy,'img','',{src:image.src,alt:image.alt,loading:'lazy'})
   }
@@ -104,6 +104,7 @@ function addMedia(p){
     if(p.video.captions) create(player,'track','',{src:p.video.captions,kind:'captions',srclang:'en',label:'English',default:true})
   }
   for(const [key,label] of [['url','Visit project'],['demo','Open demo'],['repo','View source']]){
+    if(hasViewer&&key==='url'&&p.category==='personal') continue
     if(p.status==='Ready' && p[key]?.startsWith('https://')){
       create(links,'a',label+' ↗',{href:p[key],target:'_blank',rel:'noopener noreferrer'})
     }
@@ -119,12 +120,20 @@ function listGroup(group){
 }
 function show(id,trigger){
   const initial=!dialog.open
-  if(initial) opener=trigger
+  if(initial) opener=trigger||document.querySelector('[data-open="'+id+'"]')||$('#work')
+  $('.topic')?.remove()
+  art.classList.remove('viewer')
+  art.setAttribute('aria-hidden','true')
   const p=projects.find(item=>item.id===id)
   const index=destinations.findIndex(item=>item.id===id)
   const group=p?.category
+  dialog.classList.toggle('study',!!p)
+  const link=p?'#project/'+p.id:'#work'
+  if(p||location.hash.startsWith('#project/'))history.replaceState(null,'',link)
+  document.title=p?p.title+' · Himnish Singh':homeTitle
   const motif=index>=0 ? index : group==='lab' ? lab.indexOf(p)+1 : id==='about'?5:3
-  const continuation=index>=0 ? destinations[(index+1)%6] : destinations[0]
+  const siblings=projects.filter(item=>item.category===group)
+  const continuation=index>=0 ? destinations[(index+1)%6] : group==='personal'||group==='lab'?siblings[(siblings.indexOf(p)+1)%siblings.length]:destinations[0]
   stamp(index)
   dialog.style.setProperty('--ink',inks[motif%6])
   art.classList.toggle('print',id==='print')
@@ -134,7 +143,7 @@ function show(id,trigger){
   links.replaceChildren()
   back.textContent=group==='lab'?'← The Lab':group==='personal'?'← Personal Builds':'← All work'
   back.onclick=()=>group==='lab'||group==='personal'?show(group):dialog.close()
-  next.textContent=continuation.id==='lab'?'The Lab →':index>=0?'Next project →':'GEO →'
+  next.textContent=continuation.id==='lab'?'The Lab →':index>=0?'Next project →':group==='personal'||group==='lab'?continuation.title+' →':'GEO →'
   next.onclick=()=>show(continuation.id)
   const heading=(title,status)=>{
     $('#title').textContent=title
@@ -142,16 +151,30 @@ function show(id,trigger){
   }
   if(p){
     heading(p.title,p.status)
+    if(stories[id])projectStory(p)
+    else{
     create(copy,'strong',p.utility)
     create(copy,'p',p.summary)
+    const rows = [['done','Built'],['decision','Key decision'],['current','In progress'],['planned','Planned']].filter(([key])=>p[key])
+    if(rows.length){
+      const progress=create(copy,'dl',null,{className:'progress'})
+      for(const [key,label] of rows){
+        create(progress,'dt',label)
+        create(progress,'dd',p[key])
+      }
+    }
     addMedia(p)
+    }
   } else if(id==='lab'||id==='personal'){
     heading(id==='lab'?'The Lab':'Personal Builds',id==='lab'?'Experiments':'For my own use')
     listGroup(id)
   } else if(id==='about'){
     heading('Himnish Singh','About')
-    create(copy,'strong','Strategy × Marketing × AI')
+    create(copy,'strong','I turn questions about consumer behaviour into products people can try.')
     create(copy,'p','I’m a PGDM student at MICA (2025–27), with experience at Escalent and L&T Strategy. I build AI tools to explore questions that come up in marketing and business.')
+    create(copy,'p','I use AI coding tools to build prototypes, choose what to measure and test where the idea breaks. Start with Prominence for a marketing question or Daybreak for an experiment in collective behaviour.')
+    create(links,'button','Explore GEO ↗',{onclick:()=>show('geo')})
+    create(links,'button','Play Daybreak ↗',{onclick:()=>show('civilisation')})
     create(copy,'p','I keep a bucket list. On this site, every project you visit adds a layer to a print you can take with you.')
     create(links,'button','See my print ↗',{onclick:()=>show('print')})
   } else if(id==='print'){
@@ -170,7 +193,7 @@ function show(id,trigger){
   if(initial){
     dialog.showModal()
     flow.pause(true)
-    const b=trigger.getBoundingClientRect()
+    const b=opener.getBoundingClientRect()
     const x=b.left+b.width/2-innerWidth/2,y=b.top+b.height/2-innerHeight/2
     animate(dialog,[{transform:'translate('+x+'px,'+y+'px) scale(.34) rotate(-4deg)',borderRadius:'28%'},{transform:'none',borderRadius:'16px'}],360)
   }
@@ -178,7 +201,7 @@ function show(id,trigger){
   $('.info').scrollTop=0
   $('#exit').focus({preventScroll:true})
   animate($('#title'),[{translate:'0 18px'},{translate:'0 0'}],340)
-  animate(art.firstElementChild,[{rotate:'-16deg',scale:.68},{rotate:'0deg',scale:1}],480)
+  if(!art.classList.contains("viewer"))animate(art.firstElementChild,[{rotate:'-16deg',scale:.68},{rotate:'0deg',scale:1}],480)
 }
 for(const b of document.querySelectorAll('[data-open]')){
   b.setAttribute('aria-haspopup','dialog')
@@ -188,8 +211,19 @@ $('#exit').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog) dialog.close()}
 dialog.onclose=()=>{
   copy.querySelectorAll('video').forEach(v=>v.pause())
+  if(location.hash.startsWith('#project/'))history.replaceState(null,'','#work')
+  document.title=homeTitle
   opener.focus({preventScroll:true})
   flow.pause(paused)
   wave(Math.max(0,pieces.indexOf(opener)))
 }
 updateMotion()
+
+const homeTitle=document.title
+function fromLink(){
+  const id=location.hash.split('#project/')[1]
+  if(projects.some(item=>item.id===id))show(id)
+  else if(dialog.open)dialog.close()
+}
+window.addEventListener('hashchange',fromLink)
+fromLink()

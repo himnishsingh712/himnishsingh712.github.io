@@ -1,0 +1,40 @@
+﻿<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Daybreak · Abandoned Island</title>  <script type="module" crossorigin src="./assets/index-BRGPvoZD.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CS4_czqe.css">
+</head>
+<body>
+<canvas tabindex="0" aria-label="Island. Drag or use arrows to pan, Q and E orbit, plus and minus zoom. Open Inspect to select by name."></canvas>
+<div id="tags" aria-hidden="true"></div><div id="names" aria-hidden="true"></div>
+<header>
+ <div class="brand card">
+  <svg viewBox="0 0 44 44" width="43" height="43" aria-hidden="true">
+   <rect rx="14" width="44" height="44" fill="#163b38"/><circle cx="22" cy="20" r="11" fill="#ffb54d"/>
+   <path d="M4 24H40M7 29H37M12 34H32" stroke="#163b38" stroke-width="5"/>
+   <path d="M6 24H38M11 29H33M17 34H27" stroke="#9fe8bf" stroke-width="2.6" stroke-linecap="round"/>
+  </svg>
+  <div><strong>Daybreak</strong><small>Abandoned Island</small></div>
+ </div>
+ <div class="time card"><div><span id="day"></span><small id="clock"></small></div><button id="pause" aria-label="Pause" title="Pause or resume (Space)">Ⅱ</button>
+ <select id="pace" title="Real time per island day" aria-label="Real time per island day">
+  <option value="86400">24 h / day</option><option value="3600">1 h / day</option><option value="900">15 m / day</option><option value="240">4 m / day</option><option value="60">1 m / day</option><option value="15">15 s / day</option>
+ </select></div>
+ <div class="tools card"><button id="runs">Timelines</button><button id="powers">God powers</button></div>
+</header>
+<div id="summary" class="card"></div>
+<div class="layers card"><select id="layer" aria-label="Map layer"><option value="World">Island map</option><option>Claims</option><option>Homes</option><option>Trade</option><option>Supplies</option><option>Condition</option><option>Alliances</option></select><small id="legend" hidden></small></div>
+<div id="flags"></div>
+<section class="news card">
+ <div class="newsHead"><button id="toggle" aria-expanded="true"><b><i></i>Island journal</b><span>−</span></button><button id="expand" aria-haspopup="dialog" aria-label="Expand island journal">Expand ↗</button></div>
+ <div id="newsBody"><div class="tabs"><button id="all" aria-pressed="true">Decisions</button><button id="high">Turning points</button><button id="recap">Recap</button></div><div id="events"></div></div>
+</section>
+<aside id="inspect" class="card" hidden><button id="close" aria-label="Close inspector">×</button><div id="details"></div><button id="follow"></button></aside>
+<nav class="card">
+<button id="home" aria-label="Reset view" title="Reset view (Home)">⌂</button>
+<button id="out" aria-label="Zoom out">−</button><button id="in" aria-label="Zoom in">+</button>
+<button id="left" aria-label="Orbit left">↶</button><button id="right" aria-label="Orbit right">↷</button>
+<select id="list" aria-label="Inspect person or place"></select><button id="help" aria-label="Help">?</button>
+</nav>
+<div id="saveState" role="status"></div>
+<footer id="notice"></footer>
+<dialog><button id="dismiss" aria-label="Close panel">×</button><article></article></dialog>
+<div id="boot" role="status">Opening the island…</div></body></html>

@@ -4,7 +4,7 @@ import vm from 'node:vm'
 const read=f=>readFileSync(f,'utf8')
 const html=read('index.html')
 for (const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert(existsSync(m[1].split('?')[0]),m[1])
-const js=['projects','art','flow','site'].map(n=>read('src/'+n+'.js'))
+const js=['projects','art','flow','stories','viewer','site'].map(n=>read('src/'+n+'.js'))
 new vm.Script(js.join('\n'))
 const {projects,inks,printArt}=vm.runInNewContext(js.slice(0,2).join('\n')+'\n;({projects,inks,printArt})')
 assert.equal(new Set(projects.map(p=>p.id)).size,projects.length)
@@ -13,6 +13,10 @@ for (const p of projects){
   assert(/^[a-z0-9-]+$/.test(p.id) && !['about','personal','lab','print'].includes(p.id))
   assert(['work','lab','personal'].includes(p.category))
   assert(['Ready','Planned','In development','Status to confirm'].includes(p.status))
+  for(const key of ['done','decision','current','planned']){
+    if(key in p) assert(typeof p[key]==='string' && p[key].trim() && p[key].length<=320 && !/https?:|@|[<>]/i.test(p[key]),p.id+' '+key)
+  }
+  assert(p.status!=='Planned'||(!p.done&&!p.current),p.id+' needs a status review')
   assert(p.title && p.utility && p.summary)
   for (const value of [p.url,p.demo,p.repo].filter(Boolean)) {
     const u=new URL(value)
@@ -22,6 +26,12 @@ for (const p of projects){
     assert((/^assets\/approved\/[\w.-]+$/.test(f.src) && existsSync(f.src)) || /^data:image\/(webp|png);base64,/.test(f.src))
     if (f!==p.video) assert(f.alt)
   }
+}
+const stories=vm.runInNewContext(read('src/stories.js')+'\n;stories')
+for(const [id,s] of Object.entries(stories)){
+  assert(projects.some(p=>p.id===id),id)
+  for(const [key,,desc] of s.shots||[])assert(desc&&existsSync('assets/approved/'+key+'.webp'),key)
+  for(const [,slug] of s.actions||[])assert(existsSync('demo/'+slug+'/index.html'),slug)
 }
 const prints=new Set()
 function visit(seq,remaining){

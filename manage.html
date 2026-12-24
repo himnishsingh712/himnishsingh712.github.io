@@ -19,6 +19,10 @@ button,input,textarea,select{font:inherit;color:inherit;background:#302d42;borde
 <label>Section<select name="category"><option value="work">Work</option><option value="lab">The Lab</option><option value="personal">Personal Builds</option></select></label>
 <label>Status<select name="status"><option>Planned</option><option>In development</option><option>Ready</option><option>Status to confirm</option></select></label>
 <label>One-line introduction<input name="utility" required maxlength="180"></label>
+<label>Built (optional)<textarea name="done" maxlength="320"></textarea></label>
+<label>Key decision (optional)<textarea name="decision" maxlength="320"></textarea></label>
+<label>In progress (optional)<textarea name="current" maxlength="320"></textarea></label>
+<label>Planned (optional)<textarea name="planned" maxlength="320"></textarea></label>
 <label>What does it do?<textarea name="summary" required rows="4" maxlength="1200"></textarea></label>
 <label>Public project link (shown when ready)<input name="url" type="url" pattern="https://.+" placeholder="https://"></label>
 <label>Optional screenshot · public content only<input id="shot" type="file" accept="image/jpeg,image/png,image/webp"></label>
@@ -27,7 +31,7 @@ button,input,textarea,select{font:inherit;color:inherit;background:#302d42;borde
 <p><small>Never include passwords, private health data, personal records or confidential material. New work appears below the featured cutouts.</small></p>
 <button>Prepare project update</button></form>
 <div id="result" hidden aria-live="polite"></div>
-<script src="src/projects.js"></script>
+<script src="src/projects.js?v=stories1"></script>
 <script>
 const form=document.querySelector('form'),select=document.querySelector('#existing')
 const result=document.querySelector('#result'),shot=document.querySelector('#shot')
@@ -38,7 +42,7 @@ const current=()=>projects.find(p=>p.id===select.value)
 select.onchange=()=>{
  form.reset();result.hidden=true;cover=null;image.hidden=true;alt.required=false
  const entry=current()
- for(const key of ['title','category','status','utility','summary','url']){
+ for(const key of ['title','category','status','utility','summary','url','done','decision','current','planned']){
    if(entry?.[key])form.elements[key].value=entry[key]
  }
  if(entry?.cover){image.src=entry.cover.src;image.hidden=false;alt.value=entry.cover.alt}
@@ -64,6 +68,12 @@ form.onsubmit=e=>{
  e.preventDefault()
  const fields=Object.fromEntries(new FormData(form)),old=current()
  const item={...old,...fields,id:old?.id||'project-'+Date.now()}
+ for(const key of ['done','decision','current','planned']){
+   item[key]=item[key].trim()
+   if(!item[key])delete item[key]
+   else if(/https?:|@|[<>]/i.test(item[key])){alert('Use plain public text without links or handles.');return}
+ }
+ if(item.status==='Planned'&&(item.done||item.current)){alert('Review the status before adding completed or ongoing work.');return}
  if(!item.url)delete item.url
  if(item.url){const link=new URL(item.url);if(link.username||link.password||link.protocol!=='https:'){alert('Use a public HTTPS address without login details.');return}}
  if(old?.title!==item.title)delete item.lines

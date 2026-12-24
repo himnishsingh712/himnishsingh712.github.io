@@ -8,16 +8,18 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self'; base-uri 'none'; form-action 'none'">
   <title>Himnish Singh — Strategy × Marketing × AI</title>
   <link rel="icon" href="src/mark.svg">
-  <link rel="stylesheet" href="src/style.css">
-  <script defer src="src/projects.js?v=himfit-1"></script>
+  <link rel="stylesheet" href="src/style.css?v=stories1">
+  <script defer src="src/projects.js?v=stories1"></script>
   <script defer src="src/art.js"></script>
   <script defer src="src/flow.js"></script>
-  <script defer src="src/site.js"></script>
+  <script defer src="src/stories.js"></script>
+  <script defer src="src/viewer.js"></script>
+  <script defer src="src/site.js?v=stories1"></script>
 </head>
 <body>
   <a class="skip" href="#work">Skip to work</a>
   <header>
-    <h1><img src="src/mark.svg" alt="">Himnish Singh</h1>
+    <div class="identity"><h1><img src="src/mark.svg" alt="">Himnish Singh</h1><p>I build AI tools to study how people choose.</p></div>
     <nav aria-label="Portfolio">
       <a href="#work">Work</a>
       <button data-open="personal">Personal Builds</button>
@@ -40,7 +42,7 @@
       <button data-open="print"><span id="stubs" aria-hidden="true"></span>My print <span id="count"></span></button>
     </div>
   </footer>
-  <dialog aria-labelledby="title">
+  <dialog id="detail" aria-labelledby="title">
     <div class="panel">
       <div class="art" aria-hidden="true"></div>
       <div class="info">
@@ -52,5 +54,6 @@
       </div>
     </div>
   </dialog>
+  <dialog id="zoom" aria-label="Project screenshot"><button autofocus>Close ×</button><img alt=""></dialog>
 </body>
 </html>

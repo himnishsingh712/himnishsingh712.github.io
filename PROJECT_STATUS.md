@@ -1,4 +1,14 @@
 # Cutouts v1
 Static site for GitHub Pages. The Lab shares the main stage with five work projects. Each destination adds a graphic layer to a session-only print. Personal Builds and About use the same accessible detail view. No visitor account or external API.
 
-GEO is ready. Public product URL and media are pending. The four other main projects and all three Lab experiments are planned. The two personal builds have no public details. Only add verified, approved links and media. A monogram stands in for any future approved portrait.
+## 24 December 2026
+The registry includes optional Built, Key decision, In progress and Planned notes. AI Civilisation has private island and campus prototypes in development. AI Market Simulation is planned as additional work below the five featured projects. The Lab remains the sixth print destination. Kinetic Lab is in development. GEO, HimFit and Prep Only are ready. Other entries remain planned.
+
+Check the registry against the latest approved evidence before release. Changes require owner review. See README for the cross-tool workflow.
+
+## Full-screen project stories · approved release
+Twelve entries have individual fragment links. The four built projects have decision notes. Concept pages describe proposed tests. The private movement project stays at validation status. The About view and homepage introduce the consumer behaviour focus. The six-piece print interaction is unchanged.
+
+The GEO example renders the existing report against fictional answers. Both WebGL demos use a generated cast and separate browser saves. The personal apps link to their existing public hosts. Their practice views use fictional numbers and examples. The only personal app captures are public entry screens. There is no account data or live inference in these examples.
+
+Checked local Edge at 320, 390, 1024 and 1440 pixels, direct links, screenshots, keyboard and reduced motion, sample interactions, editor and SVG output. The GEO comparison table scrolls independently on narrow screens. The owner approved the full layout, public demo builds, seven screenshots and Market Simulation for release. No private application data is part of this release.
