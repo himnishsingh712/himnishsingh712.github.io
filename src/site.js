@@ -205,10 +205,10 @@ function show(id,trigger){
     ],'prep')
     group('Experiments')
     note('02 · Find the missing mentions',[
-      'I gave Claude Code, Gemini via Antigravity and Codex one attempt each to add a filter to the same fictional GEO report. Which answers mentioned a tracked competitor and left out SunVeil?',
-      'Claude and Gemini both found the five qualifying answers out of 14. Both passed eight checks covering inclusions, exclusions, count, reset, unchanged summary tables, opening the evidence, keyboard use and a 390px screen.',
-      'Gemini opened all five answers, which made the evidence easy to inspect. Claude kept the list compact and explained that the summary still covered every run.',
-      'The isolated Codex session reported that it could not read the file. I recorded a blocked attempt and kept the one-attempt rule. Only two implementations could be scored. The comparison used local copies and the original report remains unchanged.'
+      'Which answers mentioned a tracked competitor but left out SunVeil? I asked Claude Code, Gemini via Antigravity and Codex to add a filter to the same fictional GEO report.',
+      'All three found exactly 5 of 14 answers. Each scored 8/8 for including every match, excluding the rest, showing the count, resetting, preserving the summary tables, opening the evidence, keyboard access and a 390px layout.',
+      'The difference was how much I could learn at a glance. Claude kept the list compact and explained why the totals stayed the same. Gemini opened every match. Codex listed the competitors beside each result, so I could see who appeared without opening five answers.',
+      'Codex needed a second launch. Its first session reported a rejected file read before producing any code. I verified the HTML against the original and passed it directly into a fresh session. I scored the first implementation from each tool with no revisions. Claude and Gemini ran once each. The live GEO report is unchanged.'
     ])
     note('01 · Can another assistant pick up the work?',[
       'I gave Claude Code and Gemini the same small assignment. Count the portfolio entries, identify the two personal builds and leave a note for Codex.',

@@ -1,5 +1,5 @@
 # Cutouts v1
-Approved release · AI Field Notes has its own navigation link and fragment. It includes five build diaries, a verified handoff exercise, a one-attempt GEO comparison and a comparison playbook. The two working filters each passed eight checks. One attempt was blocked before implementation. Test copies stay local. No changes to the project registry or six print layers.
+Approved release · AI Field Notes includes five build diaries, a verified handoff exercise, a GEO comparison and a comparison playbook. All three first implementations passed eight checks. Codex needed a second launch with verified HTML on standard input after the first file read failed. Claude and Gemini were not rerun. Test copies stay local. No changes to the project registry or six print layers.
 Static site for GitHub Pages. The Lab shares the main stage with five work projects. Each destination adds a graphic layer to a session-only print. Personal Builds and About use the same accessible detail view. No visitor account or external API.
 
 ## 24 December 2026
