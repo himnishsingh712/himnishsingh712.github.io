@@ -204,6 +204,12 @@ function show(id,trigger){
       'Take the practice claim that a campaign improved recall. A brand manager might ask who was supposed to remember it. An analyst might ask how I measured the change. I built the rehearsal around those follow-ups.'
     ],'prep')
     group('Experiments')
+    note('02 · Find the missing mentions',[
+      'I gave Claude Code, Gemini via Antigravity and Codex one attempt each to add a filter to the same fictional GEO report. Which answers mentioned a tracked competitor and left out SunVeil?',
+      'Claude and Gemini both found the five qualifying answers out of 14. Both passed eight checks covering inclusions, exclusions, count, reset, unchanged summary tables, opening the evidence, keyboard use and a 390px screen.',
+      'Gemini opened all five answers, which made the evidence easy to inspect. Claude kept the list compact and explained that the summary still covered every run.',
+      'The isolated Codex session reported that it could not read the file. I recorded a blocked attempt and kept the one-attempt rule. Only two implementations could be scored. The comparison used local copies and the original report remains unchanged.'
+    ])
     note('01 · Can another assistant pick up the work?',[
       'I gave Claude Code and Gemini the same small assignment. Count the portfolio entries, identify the two personal builds and leave a note for Codex.',
       'Claude Code read the list but needed permission to write its note. I granted access to that file. The older Gemini CLI rejected my individual account after sign-in. Gemini wrote its note through Antigravity.',
