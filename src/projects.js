@@ -13,10 +13,10 @@ const projects = [
     summary: 'The idea is to give a campaign engine a lasting memory of a brand’s voice and visual identity. It could draft new creative, review existing work and suggest corrections when something feels off-brand.'
   },
   {
-    id: 'civilisation', category: 'work', status: 'Planned',
+    id: 'civilisation', category: 'work', status: 'In development',
     title: 'Autonomous AI Civilisation', lines: ['Autonomous', 'AI Civilisation'],
-    utility: 'What happens when a whole society can make its own decisions?',
-    summary: 'An idea for an interactive simulation populated by autonomous AI agents. I want to explore how individual choices shape a society over time.'
+    utility: 'When food runs low, who shares, who trades and who holds out?',
+    summary: 'I built two private, playable simulations. An island has finite supplies. A campus can receive deliveries. Each inhabitant weighs needs, personality and past interactions. Early on, the event log said people disagreed but left me guessing why. I changed it so you can inspect the cause of a dispute. Next I want to test how the same personalities respond when supplies change.'
   },
   {
     id: 'commerce', category: 'work', status: 'Planned',
