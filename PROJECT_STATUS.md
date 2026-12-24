@@ -3,7 +3,7 @@ Approved release · AI Field Notes includes five build diaries, a verified hando
 Static site for GitHub Pages. The Lab shares the main stage with five work projects. Each destination adds a graphic layer to a session-only print. Personal Builds and About use the same accessible detail view. No visitor account or external API.
 
 ## 24 December 2026
-The registry includes optional Built, Key decision, In progress and Planned notes. AI Civilisation has private island and campus prototypes in development. AI Market Simulation is planned as additional work below the five featured projects. The Lab remains the sixth print destination. Kinetic Lab is in development. GEO, HimFit and Prep Only are ready. Other entries remain planned.
+The registry includes optional Built, Key decision, In progress and Planned notes. AI Civilisation has private island and campus prototypes in development. AI Market Simulation is planned as additional work below the five featured projects. The Lab remains the sixth print destination. Kinetic Lab is in development. GEO, Brand Digital Twin & Campaign Engine (`brand`, verified at `https://brand-governance-seven.vercel.app/`), HimFit and Prep Only are ready. Other entries remain planned.
 
 Check the registry against the latest approved evidence before release. Changes require owner review. See README for the cross-tool workflow.
 

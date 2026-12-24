@@ -19,7 +19,7 @@ const projects = [
   {
     "id": "brand",
     "category": "work",
-    "status": "Planned",
+    "status": "Ready",
     "title": "Brand Digital Twin & Campaign Engine",
     "lines": [
       "Brand Digital Twin",
@@ -27,7 +27,10 @@ const projects = [
     ],
     "utility": "What should stay consistent when a campaign changes channels?",
     "summary": "A campaign goes from an agency brief to a social caption to a retailer banner. The offer survives, but the tone and the promise can drift at every handoff.",
-    "planned": "Compare three channel adaptations with a human brand reviewer. Count missed changes to the promise separately from harmless writing preferences."
+    "done": "Built a v1 Brand Alignment and Campaign Governance app that extracts a 7-Layer Brand Twin from brand notes, URLs or assets and audits existing campaigns against it. Scoring, drift deltas, threshold flags and batch spread run deterministically in TypeScript.",
+    "decision": "I split extraction from scoring and blocked fabricated metrics. Missing brand layers stay explicitly unobserved, text-only comps mark visual scoring as Not Evaluated instead of guessing, and all drift math runs in code rather than the model.",
+    "planned": "Compare three channel adaptations with a human brand reviewer. Count missed changes to the promise separately from harmless writing preferences.",
+    "url": "https://brand-governance-seven.vercel.app/"
   },
   {
     "id": "civilisation",
