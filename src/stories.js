@@ -89,7 +89,9 @@ const stories = {
   },
   "brand": {
     "field": "Brand strategy",
-    "approach": "Start with one approved brief. Extract the core promise, evidence and voice guidelines. Ask the system to flag a sentence that changes the promise and point to the exact guideline behind the flag.",
+    "name": "Brand Twin Studio",
+    "decisionTitle": "Raw CSS gave Nike a video-player font",
+    "approach": "Start with one approved brief or live brand profile. Extract the 7-layer Brand Twin, then audit live campaign URLs, static comps, short reels or copy to flag exact deviations and map fixes to the rule that broke.",
     "question": "Which elements should be fixed across channels, and where should a writer have room to adapt? I would keep factual claims fixed and give the writer control over tone."
   },
   "commerce": {

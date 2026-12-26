@@ -27,8 +27,8 @@ const projects = [
     ],
     "utility": "What should stay consistent when a campaign changes channels?",
     "summary": "A campaign goes from an agency brief to a social caption to a retailer banner. The offer survives, but the tone and the promise can drift at every handoff.",
-    "done": "Built a v1 Brand Alignment and Campaign Governance app that extracts a 7-Layer Brand Twin from brand notes, URLs or assets and audits existing campaigns against it. Scoring, drift deltas, threshold flags and batch spread run deterministically in TypeScript.",
-    "decision": "I split extraction from scoring and blocked fabricated metrics. Missing brand layers stay explicitly unobserved, text-only comps mark visual scoring as Not Evaluated instead of guessing, and all drift math runs in code rather than the model.",
+    "done": "Built a Brand Twin and Campaign Governance studio that compiles a 7-Layer Brand Twin from a brand name, URL or deck and audits live campaign URLs, static comps, short videos or copy against it. Scoring, drift deltas, threshold flags and batch spread run deterministically in TypeScript.",
+    "decision": "Raw CSS scraping gave Nike a video-player font and literal extraction left key layers blank. I added rendered screenshots, filtered CSS tokens, a Verified versus Synthesized provenance model and deterministic TypeScript scoring so text-only comps stay Not Evaluated instead of guessed.",
     "planned": "Compare three channel adaptations with a human brand reviewer. Count missed changes to the promise separately from harmless writing preferences.",
     "url": "https://brand-governance-seven.vercel.app/"
   },

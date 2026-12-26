@@ -1,6 +1,9 @@
 # Cutouts v1
-Approved release · AI Field Notes includes five build diaries, a verified handoff exercise, a GEO comparison and a comparison playbook. All three first implementations passed eight checks. Codex needed a second launch with verified HTML on standard input after the first file read failed. Claude and Gemini were not rerun. Test copies stay local. No changes to the project registry or six print layers.
+Approved release · AI Field Notes includes six build diaries (including Brand Twin Studio), a verified handoff exercise, a GEO comparison and a comparison playbook. All three first implementations passed eight checks. Codex needed a second launch with verified HTML on standard input after the first file read failed. Claude and Gemini were not rerun. Test copies stay local. No changes to the six print layers.
 Static site for GitHub Pages. The Lab shares the main stage with five work projects. Each destination adds a graphic layer to a session-only print. Personal Builds and About use the same accessible detail view. No visitor account or external API.
+
+## 26 December 2026
+Updated `brand` (Brand Twin Studio, live at `https://brand-governance-seven.vercel.app/`) with Stage 2 live URL/screenshot auditing, short video/reel support, verbatim voice anchors, prioritized layer-mapped governance fixes, and a matching Build Diary in AI Field Notes (`src/site.js`). Bumped asset cache query to `?v=notes2` in `index.html`.
 
 ## 24 December 2026
 The registry includes optional Built, Key decision, In progress and Planned notes. AI Civilisation has private island and campus prototypes in development. AI Market Simulation is planned as additional work below the five featured projects. The Lab remains the sixth print destination. Kinetic Lab is in development. GEO, Brand Digital Twin & Campaign Engine (`brand`, verified at `https://brand-governance-seven.vercel.app/`), HimFit and Prep Only are ready. Other entries remain planned.

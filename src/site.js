@@ -181,6 +181,11 @@ function show(id,trigger){
     }
     const group=title=>create(copy,'h3',title,{className:'noteGroup'})
     group('Build diaries')
+    note('Brand Twin · Why scraping Nike gave me VideoJS as a brand font',[
+      'My first extractor scraped raw website CSS and refused to infer anything not written verbatim on Wikipedia. On Nike, that left motion and visual identity half-empty while pulling a video-player library font into the brand typography.',
+      'I added rendered homepage screenshots, filtered third-party CSS noise, and split every layer into Verified, Synthesized or Unobserved with a one-line basis. When four parallel Gemini calls tripped the 5-requests-per-minute free limit, I consolidated the rubric into one structured multimodal pass with cross-model fallback.',
+      'In Stage 2, pasting a live campaign URL or uploading a short reel audits both visual and verbal drift against the twin and returns prioritized fixes tied to the exact layer that broke.'
+    ],'brand')
     note('Daybreak · A fight over a room',[
       '“Two people disagreed” sounded like a story until I tried to explain what happened. The old event feed gave me the ending and skipped the decision.',
       'I cut routine updates and connected the journal to the simulation. In one run, Resident 11 challenged Resident 18 over a room at Mango Court. The claimant refused to share. Trust fell on both sides.',
