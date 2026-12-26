@@ -43,10 +43,10 @@ const projects = [
     ],
     "utility": "When food runs low, who shares, who trades and who holds out?",
     "summary": "Nineteen strangers arrive in a town with twelve houses. There is food on the shelves, but nobody owns the supermarket. I wanted to see who would cooperate once a bed or a meal became scarce.",
-    "done": "Each resident weighs hunger, fatigue, personality and remembered encounters. The island tracks finite stocks and the work needed to restore supplies. On a second, provisional campus map, deliveries can enter from outside. Both worlds use algorithmic autonomy.",
+    "done": "Residents weigh hunger, fatigue, personality and past encounters. The island has finite supplies. The provisional campus allows deliveries. On a new winter trek, residents can search for a missing traveller or share a warm room. All three scenarios use algorithmic autonomy.",
     "decision": "Early updates told me that residents fought or made peace. I cut routine notifications and tied the journal to actual decisions. In the captured run, Resident 11 challenged Resident 18 over a room at Mango Court. The claimant refused to share. Trust fell on both sides.",
-    "current": "Exploring how trust affects who gets help when resources run short.",
-    "planned": "I want to compare runs with the same starting personalities and change just one constraint at a time. The two maps already differ in several ways, so one run cannot explain the effect of deliveries alone."
+    "current": "In early winter runs, the same people kept falling ill. I let neighbours share a heated room and adjusted when residents return to work. I ran 20 simulations to check how often people still needed care at rescue.",
+    "planned": "I want to compare runs with the same starting personalities and change just one constraint at a time. The island and campus already differ in several ways, so one run cannot explain the effect of deliveries alone."
   },
   {
     "id": "commerce",
