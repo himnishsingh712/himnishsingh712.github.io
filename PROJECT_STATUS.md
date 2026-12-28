@@ -2,6 +2,9 @@
 Approved release · AI Field Notes includes six build diaries (including Brand Twin Studio), a verified handoff exercise, a GEO comparison and a comparison playbook. All three first implementations passed eight checks. Codex needed a second launch with verified HTML on standard input after the first file read failed. Claude and Gemini were not rerun. Test copies stay local. No changes to the six print layers.
 Static site for GitHub Pages. The Lab shares the main stage with five work projects. Each destination adds a graphic layer to a session-only print. Personal Builds and About use the same accessible detail view. No visitor account or external API.
 
+## 28 December 2026 · Level-2 live stress benchmarks
+Added unfiltered **Level 2 Live Production Benchmarks & Honest Gaps** inside both `commerce` (10 live Indian D2C brands: 6/10 HTTP 200, 4/10 live Gemini 503 spikes, 24/100 homepage avg, ±23-pt cross-model spread) and `brand` (5 live Stage 1 extractions: 3/5 direct, 2/5 disambiguated exposing Zomato Portugal & raw Q9589 bug; 4/4 Stage 2 directional pass, 0-pt same-model spread, 1/6 Microlink screenshots). Bumped `stories.js` and `viewer.js` to `?v=notes6`.
+
 ## 28 December 2026 · Evals & System Decisions section
 Added a reusable **Evals & System Decisions** section inside project reading views (`src/viewer.js`, `src/stories.js`, `src/style.css`) and populated it for both `commerce` (Agentic Commerce Engine) and `brand` (Brand Twin Studio) using real 40-case eval benchmarks (`62.5% → 100%`, `+37.5%`), model routing, free-tier & paid-scale cost/latency, v1→v2 incident fixes, and PM-vs-AI decision ownership. Added an Agentic Commerce build diary to AI Field Notes (`src/site.js`) and bumped asset query parameters to `?v=notes5`.
 

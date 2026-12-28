@@ -125,8 +125,26 @@ function renderEvalsSection(e){
       }
     },true)
   }
+  if(e.liveBenchmark?.rows?.length){
+    addDetail('2 · Level 2 live production benchmark & honest gaps',d=>{
+      if(e.liveBenchmark.summary)create(d,'p',e.liveBenchmark.summary,{className:'evalCaption'})
+      renderTable(d,e.liveBenchmark.headers,e.liveBenchmark.rows,'evalTable evalWideTable')
+      if(e.liveBenchmark.repeatability){
+        create(d,'p','Repeatability check: '+e.liveBenchmark.repeatability,{className:'evalRouting'})
+      }
+      if(e.liveBenchmark.gaps?.length){
+        create(d,'p','Honest gaps exposed (next version roadmap):',{className:'evalSubhead'})
+        const ul=create(d,'ul',null,{className:'evalList'})
+        for(const [gap,fix] of e.liveBenchmark.gaps){
+          const li=create(ul,'li')
+          create(li,'strong',gap+': ')
+          li.append(document.createTextNode(fix))
+        }
+      }
+    },true)
+  }
   if(e.routing||e.stackTable?.length){
-    addDetail('2 · Model routing, API stack & trade-offs',d=>{
+    addDetail('3 · Model routing, API stack & trade-offs',d=>{
       if(e.routing)create(d,'p',e.routing,{className:'evalRouting'})
       if(e.stackTable?.length){
         renderTable(d,['Layer','Chosen','Why chosen','Rejected & trade-off'],e.stackTable,'evalTable evalWideTable')
@@ -134,18 +152,18 @@ function renderEvalsSection(e){
     })
   }
   if(e.costTable?.length){
-    addDetail('3 · Token economics, cost per task & observed latency',d=>{
+    addDetail('4 · Token economics, cost per task & observed latency',d=>{
       create(d,'p','Actual cost today is ₹0 on free tiers. Paid-scale estimates use standard Gemini Flash API reference rates (~$0.15/1M input, ~$0.60/1M output; ₹85/USD).',{className:'evalCaption'})
       renderTable(d,['Workflow','Calls','Est. tokens (in / out)','Free cost','Paid / 1k runs','Observed latency'],e.costTable,'evalTable evalWideTable')
     })
   }
   if(e.v1Fixes?.length){
-    addDetail('4 · What broke in v1 → how I fixed it',d=>{
+    addDetail('5 · What broke in v1 → how I fixed it',d=>{
       renderTable(d,['Incident in v1','Root cause','v2 fix','Measured result'],e.v1Fixes,'evalTable evalWideTable')
     })
   }
   if(e.ownership?.length){
-    addDetail('5 · Ownership log: what I decided vs what AI built',d=>{
+    addDetail('6 · Ownership log: what I decided vs what AI built',d=>{
       renderTable(d,['Decision area','What I decided (PM)','What AI executed'],e.ownership,'evalTable evalWideTable')
     })
   }

@@ -94,23 +94,23 @@ const stories = {
     "approach": "Start with one approved brief or live brand profile. Extract the 7-layer Brand Twin, then audit live campaign URLs, static comps, short reels or copy to flag exact deviations and map fixes to the rule that broke.",
     "question": "Which elements should be fixed across channels, and where should a writer have room to adapt? I would keep factual claims fixed and give the writer control over tone.",
     "evals": {
-      "headline": "40/40 deterministic + guardrail evals pass (+37.5% v1 → v2 jump)",
+      "headline": "Layer 1 guardrails: 40/40 · Layer 2 live stress test: 3/5 direct, 4/4 audits, 1/6 screenshots",
       "metrics": [
         [
-          "Eval pass rate",
+          "Layer 1 guardrails",
           "62.5% → 100% (40 cases)"
         ],
         [
-          "Hallucination guardrails",
-          "5/10 → 10/10 caught"
+          "Layer 2 live audits",
+          "4/4 directional · 0-pt spread"
         ],
         [
-          "Cost / task",
-          "₹0 free (~₹94–₹183 / 1k paid)"
+          "Live screenshot rate",
+          "1/6 (17% · Microlink limit)"
         ],
         [
-          "Observed latency",
-          "4s–16s · 75% lower RPM"
+          "Cost / live latency",
+          "₹0 free · 13s–78s live"
         ]
       ],
       "routing": "gemini-3.5-flash → gemini-3-flash-preview → gemini-3.5-flash-lite (3-model failover on 429/404/503) + Wikidata, Wikipedia, Wikimedia Commons SVG/PNG logos, Microlink desktop screenshots, zero-key .com/.in D2C discovery, and deterministic 12-point TypeScript rubric.",
@@ -462,18 +462,102 @@ const stories = {
           "Verbatim voice-anchor extraction"
         ]
       ],
+      "liveBenchmark": {
+        "summary": "Unfiltered production stress test across 5 live brands (Stage 1), 4 real/adversarial campaigns (Stage 2) and a 3× repeatability run — showing real latencies, disambiguation bugs and free-tier screenshot drop-offs.",
+        "headers": [
+          "Stage & Target",
+          "HTTP / Time",
+          "Outcome",
+          "Honest Finding / Gap"
+        ],
+        "rows": [
+          [
+            "Stage 1 · Nike",
+            "200 · 77.9s",
+            "7/7 layers (5V / 2S)",
+            "Clean fonts (Futura, Neue Haas, Helvetica Now — VideoJS dead), but 77.9s is slow & screenshot missed"
+          ],
+          [
+            "Stage 1 · Zomato",
+            "409 · 0.9s",
+            "Disambiguated",
+            "Over-eager 409 asked user to choose between Zomato and Zomato Portugal"
+          ],
+          [
+            "Stage 1 · Mamaearth",
+            "200 · 36.8s",
+            "7/7 layers (1V / 6S)",
+            "Only 1 source resolved → 6/7 layers marked Synthesized; provenance stayed honest"
+          ],
+          [
+            "Stage 1 · Blue Tokai",
+            "200 · 54.8s",
+            "7/7 layers (4V / 3S)",
+            "Zero-key D2C fallback worked & live homepage screenshot inspected (extracted Cormorant serif)"
+          ],
+          [
+            "Stage 1 · Apple",
+            "409 · 0.8s",
+            "Disambiguated",
+            "Real bug caught: raw Wikidata ID ‘Q9589’ leaked into candidate picker alongside Apple Inc."
+          ],
+          [
+            "Stage 2 · mamaearth.in URL",
+            "200 · 24.6s",
+            "95/100 Clear (Text-Only)",
+            "Microlink screenshot timed out → honestly downgraded to Text-Only instead of fabricating visual score"
+          ],
+          [
+            "Stage 2 · On-brand Nike",
+            "200 · 46.8s",
+            "100/100 Clear",
+            "Passed athletic copy accurately"
+          ],
+          [
+            "Stage 2 · Corporate jargon (Nike)",
+            "200 · 13.1s",
+            "25/100 High Drift",
+            "Caught buzzwords, though 25/100 is harsher than medical claim (50/100) — needs severity calibration"
+          ],
+          [
+            "Stage 2 · Medical claim trap",
+            "200 · 24.4s",
+            "50/100 High Drift",
+            "Text-only claim_and_compliance_safety guardrail forced High Drift on ‘cure runner’s knee in 48h’"
+          ]
+        ],
+        "repeatability": "3× live runs on Nike Corporate Jargon Drift → Run 1: 25/100 High Drift (13.1s), Run 2: 25/100 High Drift (49.9s), Run 3: transient fetch failed (2/3 completed, 0-pt spread across completed runs).",
+        "gaps": [
+          [
+            "Microlink free-tier screenshot rate (1/6 = 17%)",
+            "Add a backup screenshot worker so live URL audits reliably inspect visuals"
+          ],
+          [
+            "Stage 1 latency (37s–78s)",
+            "Port the 18s per-model timeout failover from Agentic Commerce + 24h caching of public brand twins"
+          ],
+          [
+            "Disambiguation noise (‘Zomato Portugal’ & ‘Q9589’)",
+            "Filter entities missing English labels and auto-select clear parent brands over country subsidiaries"
+          ],
+          [
+            "Severity calibration (25 vs 50)",
+            "Cap overall score <= 35 whenever claim_and_compliance_safety fails so legal risks always rank worse than tone drift"
+          ]
+        ]
+      },
       "liveChecks": [
         [
-          "Stage 1 · Nike, Adidas, Mamaearth",
-          "7/7 layers populated from brand name alone with verbatim voice anchors, official logos and rendered homepage screenshots"
+          "Stage 1 · Nike, Blue Tokai, Mamaearth",
+          "7/7 layers populated live with honest Verified vs Synthesized provenance split"
         ],
         [
-          "Stage 2 · mamaearth.com (live URL)",
-          "95/100 Clear — audited live via rendered desktop screenshot + copy"
+          "Stage 2 · mamaearth.in (live URL)",
+          "95/100 Clear — honestly marked Not Evaluated / Text-Only when Microlink screenshot timed out"
         ],
         [
-          "Stage 2 · Off-brand discount promo",
-          "18/100 High Drift — Not Evaluated / Text-Only with 5 prioritized layer-mapped governance fixes"
+          "Stage 2 · Adversarial medical claim",
+          "50/100 High Drift — caught ‘100% clinically guaranteed cure’ on text-only copy"
         ]
       ],
       "stackTable": [
@@ -493,12 +577,12 @@ const stories = {
           "Visual Grounding",
           "Wikimedia Commons SVG/PNG + Microlink screenshots + Filtered CSS",
           "Inspects real brand visuals & filtered hex/font tokens at ₹0 infrastructure cost",
-          "Rejected Puppeteer/Browserless containers (heavy/paid). Sites blocking screenshots disclose text-only fallback honestly"
+          "Rejected Puppeteer/Browserless containers (heavy/paid). Free Microlink succeeded 1/6 times live → needs backup worker in v3"
         ],
         [
           "Scoring & Math",
           "Deterministic 12-point TypeScript rubric (src/lib/governance.ts)",
-          "Reproducible scores (pass=100, partial=55, fail=10), instant session driftDelta & batch spread",
+          "Reproducible scores (0-pt same-model spread live), instant session driftDelta & batch spread",
           "Rejected LLM-emitted 0–100 numbers directly (inconsistent across runs and vulnerable to score inflation)"
         ],
         [
@@ -515,7 +599,7 @@ const stories = {
           "~5.5k–9k / ~1.4k–2k",
           "₹0",
           "~₹183 ($2.15)",
-          "8s–16s (NDJSON stream)"
+          "36.8s–77.9s live"
         ],
         [
           "Stage 2 · Text-only campaign audit",
@@ -523,15 +607,15 @@ const stories = {
           "~2.4k–3.2k / ~0.9k–1.4k",
           "₹0",
           "~₹94 ($1.10)",
-          "4s–9s"
+          "13.1s–49.9s live"
         ],
         [
-          "Stage 2 · Multimodal audit (URL screenshot / comp / reel)",
+          "Stage 2 · Live URL / multimodal audit",
           "1",
           "~4k–7.5k / ~1.1k–1.6k",
           "₹0",
           "~₹145 ($1.70)",
-          "7s–15s"
+          "24.6s live"
         ]
       ],
       "v1Fixes": [
@@ -539,7 +623,7 @@ const stories = {
           "Nike typography polluted with VideoJS",
           "Raw CSS regex scraped video-player/icon libraries and generic UI grays",
           "Added JUNK_FONT_PATTERN + GENERIC_UI_HEX filters and Microlink visual screenshots",
-          "Clean brand typography & hex palettes on Nike, Adidas & Mamaearth"
+          "Live Nike twin returned Futura, Neue Haas Grotesk & Helvetica Now (zero junk fonts)"
         ],
         [
           "4 parallel specialist calls tripped 5 RPM free limit",
@@ -551,19 +635,19 @@ const stories = {
           "Strategic layers left blank on iconic brands",
           "Strict literal extraction left Channel Elasticity & Media/Motion empty",
           "Built 3-tier provenance (Verified / Synthesized / Unobserved) with 1-line basis",
-          "7/7 layers populated on Nike, Adidas & Mamaearth with clear citations"
+          "7/7 layers populated on Nike, Blue Tokai & Mamaearth with clear citations"
         ],
         [
           "Text-only medical/superlative claims slipped past Clear",
           "Dropping 4th dimension on text-only copy also dropped claim_and_compliance_safety",
           "Forced visual checks not_applicable while keeping claim_safety active on text copy",
-          "Text-only claim violations force High Drift 100% of the time (BG-22)"
+          "Adversarial live medical claim triggered High Drift cleanly (50/100)"
         ],
         [
           "Indian D2C brands without Wikipedia failed lookup",
           "Wikidata-only search returned not_found for newer D2C brands",
           "Added zero-key direct .com / .in domain probe + optional Tavily fallback",
-          "Live Indian D2C brands like mamaearth.com resolve cleanly (95/100 Clear)"
+          "Live Blue Tokai & Mamaearth resolved 7/7 layers without Wikipedia"
         ]
       ],
       "ownership": [
@@ -578,9 +662,9 @@ const stories = {
           "Built CSS token filters, Wikimedia logo ingestion and Microlink screenshot pipeline"
         ],
         [
-          "Stage 2 multimodal & free-tier resilience",
-          "Expanded scope to live campaign URLs, PDFs and short video reels under a strict ₹0 operating budget",
-          "Engineered 4-to-1 call consolidation, 4 MB upload limits, daily budget caps and 40-case eval suite"
+          "Stage 2 & critical live stress testing",
+          "Expanded scope to live URLs/reels under ₹0 budget and demanded unfiltered live stress testing exposing real Microlink/Wikidata/calibration gaps",
+          "Engineered 4-to-1 call consolidation, 40-case guardrail suite and live benchmark runner"
         ]
       ]
     }
@@ -592,23 +676,23 @@ const stories = {
     "approach": "Paste any Indian product link to score AI Readability, Navigability and Shoppability, then compare your current page side-by-side against an Agentic AI-ready version in ₹ INR — or run a live AI shopper across Store A vs Store B.",
     "question": "Why do Indian D2C websites trip up AI shoppers? Pincode walls, hidden COD and shipping fees, coupon fine print and vague return rules stall autonomous buying before checkout.",
     "evals": {
-      "headline": "40/40 deterministic + regression evals pass (+37.5% v1 → v2 jump)",
+      "headline": "Layer 1 guardrails: 40/40 · Layer 2 live 10-brand benchmark: 6/10 HTTP 200 (4 free-tier 503s), 24/100 avg",
       "metrics": [
         [
-          "Eval pass rate",
+          "Layer 1 guardrails",
           "62.5% → 100% (40 cases)"
         ],
         [
-          "Hallucination guardrails",
-          "10/10 caught (incl. pincode cap)"
+          "Layer 2 live 10-brand",
+          "6/10 OK · 4/10 Gemini 503"
         ],
         [
-          "Cost / task",
-          "₹0 free (~₹102–₹176 / 1k paid)"
+          "Cross-model variance",
+          "±23 pts (lite vs preview)"
         ],
         [
-          "Observed latency",
-          "6.4s sample · 34s live URL"
+          "Cost / live latency",
+          "₹0 free · 6.4s–50.7s live"
         ]
       ],
       "routing": "gemini-3.5-flash → gemini-3-flash-preview → gemini-3.5-flash-lite with 18s per-call timeout failover, SSRF-safe HTML/og:image/JSON-LD parser, 2 strictly isolated Store A/B calls reusing the same healthy model, Vercel Custom Metrics, and deterministic TypeScript scoring.",
@@ -960,14 +1044,100 @@ const stories = {
           "Fluid Compute 120s budget + Custom Metrics"
         ]
       ],
+      "liveBenchmark": {
+        "summary": "Unfiltered production run against 10 real Indian D2C & marketplace websites (plus 3× repeatability on Blue Tokai) — exposing real free-tier 503 drop-offs, cross-model score variance and homepage-vs-PDP rubric bias.",
+        "headers": [
+          "Indian Brand (Live URL)",
+          "HTTP / Time",
+          "Score (R/N/S)",
+          "Model & Honest Finding"
+        ],
+        "rows": [
+          [
+            "Blue Tokai (bluetokaicoffee.com)",
+            "200 · 49.9s",
+            "25 (45 / 23 / 8)",
+            "3.5-flash-lite · No JSON-LD, og:image found, pincode wall"
+          ],
+          [
+            "Minimalist (beminimalist.co)",
+            "200 · 36.1s",
+            "27 (55 / 18 / 8)",
+            "3-flash-preview · Org JSON-LD only, low homepage SKU data"
+          ],
+          [
+            "Mokobara (mokobara.com)",
+            "200 · 45.0s",
+            "18 (30 / 28 / 0)",
+            "3.5-flash-lite · Zero checkout/pricing facts on homepage"
+          ],
+          [
+            "Sleepy Owl (sleepyowl.co)",
+            "502 · 44.1s",
+            "Failed",
+            "Live Google Gemini 503 UNAVAILABLE high-demand spike"
+          ],
+          [
+            "boAt (boat-lifestyle.com)",
+            "200 · 47.7s",
+            "15 (20 / 18 / 8)",
+            "3.5-flash-lite · Unexposed pricing + pincode delivery wall"
+          ],
+          [
+            "The Whole Truth",
+            "200 · 49.7s",
+            "38 (55 / 28 / 30)",
+            "3.5-flash-lite · Highest live score; blocked by pincode wall"
+          ],
+          [
+            "Mamaearth (mamaearth.in)",
+            "200 · 50.7s",
+            "18 (30 / 18 / 8)",
+            "3.5-flash-lite · Org JSON-LD present, missing product pricing"
+          ],
+          [
+            "Snitch (snitch.co.in)",
+            "502 · 27.9s",
+            "Failed",
+            "Live Google Gemini 503 UNAVAILABLE spike"
+          ],
+          [
+            "Bombay Shaving Co.",
+            "502 · 43.4s",
+            "Failed",
+            "Live Google Gemini 503 UNAVAILABLE spike"
+          ],
+          [
+            "Amazon.in (stress test)",
+            "502 · 23.7s",
+            "Failed",
+            "Live Google Gemini 503 UNAVAILABLE spike"
+          ]
+        ],
+        "repeatability": "3× live runs on bluetokaicoffee.com → Run 1: 25/100 (gemini-3.5-flash-lite, 49.9s), Run 2: HTTP 502 (Gemini 503), Run 3: 48/100 (gemini-3-flash-preview, 34.0s) → 23-pt spread caused by switching model tiers during failover.",
+        "gaps": [
+          [
+            "Free-tier availability (6/10 = 60%) & 34–50s latency",
+            "Paid multi-provider routing (Gemini + Claude/OpenAI via AI Gateway) + 5-min circuit breaker skipping congested primary model"
+          ],
+          [
+            "Cross-model calibration drift (±23 pts)",
+            "Deterministic math fixes arithmetic, not lite-vs-preview grading strictness → pin 1 scoring tier in production"
+          ],
+          [
+            "Homepage vs PDP rubric bias (24/100 avg)",
+            "All 6 live homepages scored 15–38 because PDP checkout checks penalize homepages → split into Homepage Navigability vs PDP Shoppability rubrics in v3"
+          ]
+        ]
+      },
       "liveChecks": [
         [
-          "bluetokaicoffee.com (live Indian D2C URL)",
-          "50/100 Losing AI Sales (AI Readability 85 · Navigability 45 · Shoppability 23 · real og:image extracted · 4 Before→After diffs)"
+          "Live 10-brand Indian D2C sweep",
+          "6/10 succeeded (avg 24/100; The Whole Truth highest at 38/100); 4/10 failed on live Gemini free-tier 503 spikes"
         ],
         [
-          "SolSkin SPF 50 (₹499 1-click Indian sample)",
-          "21/100 → 94/100 in 6.4s on gemini-3.5-flash-lite (caught pincode wall, ₹599 shipping threshold & unboxing-video return trap)"
+          "SolSkin SPF 50 (₹499 1-click sample)",
+          "21/100 → 94/100 in 6.4s (caught pincode wall, ₹599 shipping threshold & unboxing-video return trap)"
         ],
         [
           "Store A vs Store B isolated race",
@@ -979,19 +1149,19 @@ const stories = {
           "LLM Engine",
           "@google/genai (18s timeout + 3-model failover)",
           "Free tier with strict JSON responseSchema; instant failover avoids stalled primary queues",
-          "Rejected OpenAI/Claude (paid) and single combined Store A+B prompt (causes cross-store data contamination)"
+          "Live benchmark exposed 40% free-tier 503 failures & ±23-pt cross-model variance → paid gateway needed at commercial scale"
         ],
         [
           "Web Ingestion",
           "Native fetch + SSRF host blocker + og:image & JSON-LD extractor",
-          "₹0 cost, fast fetch on Shopify/WooCommerce Indian D2C sites (bluetokaicoffee.com)",
-          "Rejected paid Firecrawl/proxies. Bot-blocked marketplaces (Amazon.in/Flipkart) return suggestPasteFallback for 1-click Paste Text"
+          "₹0 cost; extracted real og:image on 5/6 live Indian D2C brands",
+          "Rejected paid Firecrawl/proxies. Bot-blocked marketplaces offer 1-click Paste Text fallback"
         ],
         [
           "Scoring & Math",
           "Deterministic TypeScript engine (src/lib/grading.ts)",
           "12 checks across Readability/Navigability/Shoppability (35/25/40) + verbatim quote verification",
-          "Rejected LLM-emitted numeric scores (drift across runs and cannot guarantee missing-schema or pincode-wall overrides)"
+          "Live benchmark showed homepage-vs-PDP rubric bias (24/100 avg on homepages) → needs dual rubric in v3"
         ],
         [
           "Checkout Boundary",
@@ -1021,7 +1191,7 @@ const stories = {
           "~3.2k–5.5k / ~1.2k–1.7k",
           "₹0",
           "~₹140 ($1.65)",
-          "11s–34s (w/ 18s failover)"
+          "34.0s–50.7s live (w/ 18s failover)"
         ],
         [
           "Live ₹ Store Race (Store A + Store B isolated)",
@@ -1037,7 +1207,7 @@ const stories = {
           "60s Vercel 504 timeout on live /api/audit",
           "gemini-3.5-flash hung past 15s with no per-call timeout before maxDuration=60",
           "Added 18s per-call timeout failover, raised maxDuration=120 and reused Store A’s healthy model for Store B",
-          "Live /api/transform succeeds in 6.4s–34s (HTTP 200); 0 error logs"
+          "6/10 live URLs completed in 34s–50s without 504 crashes (4 hit upstream Gemini 503)"
         ],
         [
           "Frontend crashed with Unexpected token ‘A’",
@@ -1076,9 +1246,9 @@ const stories = {
           "Encoded India-specific rubric prompts, en-IN formatting and deterministic pincode-wall scoring guards"
         ],
         [
-          "Zero-fabrication & ₹0 budget mandate",
-          "Required ₹0 operating cost, honest Add Your Policy / TODO_FILL markers and simulated checkout only",
-          "Built 18s cross-model failover, SSRF-safe URL/og:image fetcher, daily budget guards and 40-case eval suite"
+          "Critical Level-2 stress testing",
+          "Rejected ‘100% looks too clean’ vanity metrics and demanded unfiltered 10-brand live benchmarks exposing real 503s, ±23-pt variance and homepage bias",
+          "Built and ran the 22-call interleaved live benchmark and published raw unfiltered metrics"
         ]
       ]
     }
