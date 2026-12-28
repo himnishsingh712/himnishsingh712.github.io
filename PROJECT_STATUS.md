@@ -2,6 +2,9 @@
 Approved release · AI Field Notes includes six build diaries (including Brand Twin Studio), a verified handoff exercise, a GEO comparison and a comparison playbook. All three first implementations passed eight checks. Codex needed a second launch with verified HTML on standard input after the first file read failed. Claude and Gemini were not rerun. Test copies stay local. No changes to the six print layers.
 Static site for GitHub Pages. The Lab shares the main stage with five work projects. Each destination adds a graphic layer to a session-only print. Personal Builds and About use the same accessible detail view. No visitor account or external API.
 
+## 28 December 2026 · Evals & System Decisions section
+Added a reusable **Evals & System Decisions** section inside project reading views (`src/viewer.js`, `src/stories.js`, `src/style.css`) and populated it for both `commerce` (Agentic Commerce Engine) and `brand` (Brand Twin Studio) using real 40-case eval benchmarks (`62.5% → 100%`, `+37.5%`), model routing, free-tier & paid-scale cost/latency, v1→v2 incident fixes, and PM-vs-AI decision ownership. Added an Agentic Commerce build diary to AI Field Notes (`src/site.js`) and bumped asset query parameters to `?v=notes5`.
+
 ## 28 December 2026 · Agentic Commerce Engine
 Published `commerce` (Agentic Commerce Engine v2 — India-first `₹ INR` Website → Agentic AI Preview, live at `https://agentic-commerce-eosin.vercel.app/`) as `Ready` with 3 deterministic pillar scores (AI Readability, Navigability, Shoppability), side-by-side Current vs Agentic AI website preview with highlighted diffs, Indian D2C presets, verified-only `INR` Schema.org JSON-LD patch, and a localized `₹` Store A vs Store B shopper race. Bumped `projects.js` and `stories.js` cache query to `?v=notes4` in both `index.html` and `manage.html`.
 

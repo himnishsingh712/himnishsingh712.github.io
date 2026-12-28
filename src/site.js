@@ -181,6 +181,11 @@ function show(id,trigger){
     }
     const group=title=>create(copy,'h3',title,{className:'noteGroup'})
     group('Build diaries')
+    note('Agentic Commerce · From USD sliders to an Indian D2C URL checkup',[
+      'My first version opened with dollar sliders, technical rubric labels and dark Schema.org JSON-LD boxes. When I stepped back as a marketer, it read like an engineer’s console rather than a tool an Indian brand manager would actually try.',
+      'I rebuilt v2 around one URL bar in Indian Rupees (₹): paste any Indian D2C link to get deterministic AI Readability, Navigability and Shoppability scores plus a visual Before vs After Agentic storefront diff catching COD fees, pincode walls and unboxing-video return clauses.',
+      'Live testing also caught gemini-3.5-flash hanging past Vercel’s 60-second limit. Adding an 18-second per-model timeout failover, a 40-case deterministic eval benchmark (62.5% → 100%) and a 1-click Paste Text fallback for bot-shielded marketplaces made the free-tier demo reliable.'
+    ],'commerce')
     note('Brand Twin · Why scraping Nike gave me VideoJS as a brand font',[
       'My first extractor scraped raw website CSS and refused to infer anything not written verbatim on Wikipedia. On Nike, that left motion and visual identity half-empty while pulling a video-player library font into the brand typography.',
       'I added rendered homepage screenshots, filtered third-party CSS noise, and split every layer into Verified, Synthesized or Unobserved with a one-line basis. When four parallel Gemini calls tripped the 5-requests-per-minute free limit, I consolidated the rubric into one structured multimodal pass with cross-model fallback.',

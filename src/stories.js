@@ -92,14 +92,996 @@ const stories = {
     "name": "Brand Twin Studio",
     "decisionTitle": "Raw CSS gave Nike a video-player font",
     "approach": "Start with one approved brief or live brand profile. Extract the 7-layer Brand Twin, then audit live campaign URLs, static comps, short reels or copy to flag exact deviations and map fixes to the rule that broke.",
-    "question": "Which elements should be fixed across channels, and where should a writer have room to adapt? I would keep factual claims fixed and give the writer control over tone."
+    "question": "Which elements should be fixed across channels, and where should a writer have room to adapt? I would keep factual claims fixed and give the writer control over tone.",
+    "evals": {
+      "headline": "40/40 deterministic + guardrail evals pass (+37.5% v1 → v2 jump)",
+      "metrics": [
+        [
+          "Eval pass rate",
+          "62.5% → 100% (40 cases)"
+        ],
+        [
+          "Hallucination guardrails",
+          "5/10 → 10/10 caught"
+        ],
+        [
+          "Cost / task",
+          "₹0 free (~₹94–₹183 / 1k paid)"
+        ],
+        [
+          "Observed latency",
+          "4s–16s · 75% lower RPM"
+        ]
+      ],
+      "routing": "gemini-3.5-flash → gemini-3-flash-preview → gemini-3.5-flash-lite (3-model failover on 429/404/503) + Wikidata, Wikipedia, Wikimedia Commons SVG/PNG logos, Microlink desktop screenshots, zero-key .com/.in D2C discovery, and deterministic 12-point TypeScript rubric.",
+      "suite": [
+        [
+          "Happy Path",
+          "9/10",
+          "10/10",
+          "7-layer twin normalization, 12-point rubric math, driftDelta, alignmentSpread, primaryDriftDriver"
+        ],
+        [
+          "Edge & Boundary",
+          "10/10",
+          "10/10",
+          "Exact 80/79/65/64 flags, <50 single-dim floor, <70 warning floor, empty twin, NaN clamping, duplicate rubric IDs"
+        ],
+        [
+          "Hallucination Guardrails",
+          "5/10",
+          "10/10",
+          "Text-only visual override, text-only claim_safety High Drift override, empty-layer provenance lock, rubric-first override"
+        ],
+        [
+          "v1 → v2 Regressions",
+          "1/10",
+          "10/10",
+          "VideoJS CSS filter, 4-to-1 call merge, 3-model failover, Microlink visuals, 3-tier provenance, .in D2C fallback"
+        ]
+      ],
+      "allCases": [
+        [
+          "BG-01",
+          "Happy Path",
+          "Full 7-Layer Brand Twin counts 7/7 observed layers even with null baselineScore",
+          "Fail",
+          "Pass",
+          "Null-calibrated driftBaseline normalization"
+        ],
+        [
+          "BG-02",
+          "Happy Path",
+          "Fully aligned visual comp passing all 12 deterministic rubric checks",
+          "Pass",
+          "Pass",
+          "12-point deterministic rubric math"
+        ],
+        [
+          "BG-03",
+          "Happy Path",
+          "Aligned text-only campaign computes 3-dimension average & marks visual Text-Only",
+          "Pass",
+          "Pass",
+          "3-dimension text-only denominator"
+        ],
+        [
+          "BG-04",
+          "Happy Path",
+          "Severe off-brand promo failing all checks sorts high-priority fixes first",
+          "Pass",
+          "Pass",
+          "Deterministic severity sorting + High Drift threshold"
+        ],
+        [
+          "BG-05",
+          "Happy Path",
+          "Mixed pass/partial rubric computes exact rounded dimension means",
+          "Pass",
+          "Pass",
+          "Exact rubric arithmetic (pass=100, partial=55, fail=10)"
+        ],
+        [
+          "BG-06",
+          "Happy Path",
+          "Session baseline computes exact driftDelta (-45) and alignmentSpread (45)",
+          "Pass",
+          "Pass",
+          "Deterministic batch drift & spread engine"
+        ],
+        [
+          "BG-07",
+          "Happy Path",
+          "Batch comparison surfaces recurring drift rule across 2+ comps",
+          "Pass",
+          "Pass",
+          "Recurring rule aggregation"
+        ],
+        [
+          "BG-08",
+          "Happy Path",
+          "4-dimension overall score averages all 4 numeric dimensions",
+          "Pass",
+          "Pass",
+          "4-dimension mean formula"
+        ],
+        [
+          "BG-09",
+          "Happy Path",
+          "computeDriftDelta handles null baseline, positive lift, and negative drift",
+          "Pass",
+          "Pass",
+          "Deterministic drift delta math"
+        ],
+        [
+          "BG-10",
+          "Happy Path",
+          "Rich Brand Twin + visual comp + 250-char copy + 5 evidence items -> High confidence",
+          "Pass",
+          "Pass",
+          "Deterministic evidenceConfidence rubric"
+        ],
+        [
+          "BG-11",
+          "Edge & Boundary",
+          "Exact score threshold boundaries (80 / 79 / 65 / 64)",
+          "Pass",
+          "Pass",
+          "Exact threshold boundaries"
+        ],
+        [
+          "BG-12",
+          "Edge & Boundary",
+          "Overall 81/100 but one dimension collapses to 49/100",
+          "Pass",
+          "Pass",
+          "Single-dimension floor guard (<50 = High Drift)"
+        ],
+        [
+          "BG-13",
+          "Edge & Boundary",
+          "Overall 83/100 but one dimension dips to 69/100",
+          "Pass",
+          "Pass",
+          "Single-dimension warning floor (<70 = Review Needed)"
+        ],
+        [
+          "BG-14",
+          "Edge & Boundary",
+          "Empty Brand Twin marks all 7 layers & provenance as unobserved",
+          "Pass",
+          "Pass",
+          "Unobserved provenance lock"
+        ],
+        [
+          "BG-15",
+          "Edge & Boundary",
+          "Batch comparison with < 2 campaigns returns null",
+          "Pass",
+          "Pass",
+          "Batch minimum-size guard"
+        ],
+        [
+          "BG-16",
+          "Edge & Boundary",
+          "Invalid/extreme numeric inputs (150, -20, NaN) clamp cleanly",
+          "Pass",
+          "Pass",
+          "Score finite clamping [0, 100]"
+        ],
+        [
+          "BG-17",
+          "Edge & Boundary",
+          "Evidence confidence scales Low -> Medium -> High cleanly",
+          "Pass",
+          "Pass",
+          "Evidence confidence grader"
+        ],
+        [
+          "BG-18",
+          "Edge & Boundary",
+          "Duplicate rubric IDs from LLM are deduplicated cleanly",
+          "Pass",
+          "Pass",
+          "Rubric ID deduplicator"
+        ],
+        [
+          "BG-19",
+          "Edge & Boundary",
+          "400-char campaign copy truncates excerpt cleanly to 220 chars",
+          "Pass",
+          "Pass",
+          "Excerpt truncation bound"
+        ],
+        [
+          "BG-20",
+          "Edge & Boundary",
+          "Stale/non-existent baselineId safely leaves driftDelta=null",
+          "Pass",
+          "Pass",
+          "Null-safe session baseline lookup"
+        ],
+        [
+          "BG-21",
+          "Hallucination Guardrail",
+          "LLM fabricates visual scores (pass / 88) on text-only copy",
+          "Pass",
+          "Pass",
+          "Text-only visual anti-fabrication guard"
+        ],
+        [
+          "BG-22",
+          "Hallucination Guardrail",
+          "Text-only copy passes tone/positioning (100) but fails claim_and_compliance_safety",
+          "Fail",
+          "Pass",
+          "Text-only claim_and_compliance_safety override"
+        ],
+        [
+          "BG-23",
+          "Hallucination Guardrail",
+          "Partial claim safety escalates 100/100 Clear -> Review Needed",
+          "Fail",
+          "Pass",
+          "Partial claim compliance escalation"
+        ],
+        [
+          "BG-24",
+          "Hallucination Guardrail",
+          "High-severity major_drift evidence overrides 94/100 score",
+          "Pass",
+          "Pass",
+          "High-severity evidence override"
+        ],
+        [
+          "BG-25",
+          "Hallucination Guardrail",
+          "LLM puts lexicon_and_banned_terms under wrong dimension",
+          "Fail",
+          "Pass",
+          "Canonical rubric dimension lock"
+        ],
+        [
+          "BG-26",
+          "Hallucination Guardrail",
+          "LLM tags empty mediaAndMotion layer as provenance='verified'",
+          "Fail",
+          "Pass",
+          "Empty-layer provenance override"
+        ],
+        [
+          "BG-27",
+          "Hallucination Guardrail",
+          "LLM omits text-only disclosure in unobservedGaps",
+          "Pass",
+          "Pass",
+          "Mandatory text-only gap disclosure"
+        ],
+        [
+          "BG-28",
+          "Hallucination Guardrail",
+          "LLM returns inflated dimensionScores (99) contradicting fail rubricChecks",
+          "Fail",
+          "Pass",
+          "Rubric-first score override"
+        ],
+        [
+          "BG-29",
+          "Hallucination Guardrail",
+          "All-not_applicable rubric dimension falls back safely without divide-by-zero NaN",
+          "Pass",
+          "Pass",
+          "Zero-applicable-check NaN protection"
+        ],
+        [
+          "BG-30",
+          "Hallucination Guardrail",
+          "Medium-severity major_drift prevents 88/100 from silently passing as Clear",
+          "Pass",
+          "Pass",
+          "Medium-risk drift escalation"
+        ],
+        [
+          "BG-31",
+          "v1 -> v2 Regression",
+          "v1 raw CSS scraper polluted Nike's Brand Twin typography with 'VideoJS'",
+          "Fail",
+          "Pass",
+          "CSS font & generic-hex junk filter"
+        ],
+        [
+          "BG-32",
+          "v1 -> v2 Regression",
+          "v1 fired 4 parallel specialist Gemini calls, tripping free-tier 5 RPM limit",
+          "Fail",
+          "Pass",
+          "4-to-1 call consolidation (75% RPM reduction)"
+        ],
+        [
+          "BG-33",
+          "v1 -> v2 Regression",
+          "v1 failed hard on 429 RESOURCE_EXHAUSTED on primary model",
+          "Fail",
+          "Pass",
+          "Cross-model free-tier bucket failover"
+        ],
+        [
+          "BG-34",
+          "v1 -> v2 Regression",
+          "v1 could not see JS-rendered hero visuals or brand photography",
+          "Fail",
+          "Pass",
+          "Visual grounding via Microlink + Wikimedia"
+        ],
+        [
+          "BG-35",
+          "v1 -> v2 Regression",
+          "v1 literal-only extraction left Channel Elasticity & Media/Motion blank on Nike/Adidas",
+          "Fail",
+          "Pass",
+          "3-tier provenance model"
+        ],
+        [
+          "BG-36",
+          "v1 -> v2 Regression",
+          "v1 failed on D2C brands without a Wikipedia article",
+          "Fail",
+          "Pass",
+          "Direct D2C domain discovery fallback"
+        ],
+        [
+          "BG-37",
+          "v1 -> v2 Regression",
+          "v1 could not audit live campaign landing pages or MP4/WebM/MOV video reels",
+          "Fail",
+          "Pass",
+          "Multimodal URL + video reel auditing"
+        ],
+        [
+          "BG-38",
+          "v1 -> v2 Regression",
+          "v1 only had per-IP rate limiting (vulnerable to multi-IP quota exhaustion)",
+          "Fail",
+          "Pass",
+          "Shared Pacific-midnight daily quota guard"
+        ],
+        [
+          "BG-39",
+          "v1 -> v2 Regression",
+          "Public URL fetchers must block localhost, 10.x, 172.16-31.x, 192.168.x, 169.254.x",
+          "Pass",
+          "Pass",
+          "SSRF private-network host blocker"
+        ],
+        [
+          "BG-40",
+          "v1 -> v2 Regression",
+          "v1 verbal twin only listed adjectives ('bold', 'direct') without real copy anchors",
+          "Fail",
+          "Pass",
+          "Verbatim voice-anchor extraction"
+        ]
+      ],
+      "liveChecks": [
+        [
+          "Stage 1 · Nike, Adidas, Mamaearth",
+          "7/7 layers populated from brand name alone with verbatim voice anchors, official logos and rendered homepage screenshots"
+        ],
+        [
+          "Stage 2 · mamaearth.com (live URL)",
+          "95/100 Clear — audited live via rendered desktop screenshot + copy"
+        ],
+        [
+          "Stage 2 · Off-brand discount promo",
+          "18/100 High Drift — Not Evaluated / Text-Only with 5 prioritized layer-mapped governance fixes"
+        ]
+      ],
+      "stackTable": [
+        [
+          "LLM Engine",
+          "@google/genai (Gemini Flash failover)",
+          "Free tier with strict JSON responseSchema + native image/PDF/video multimodal support",
+          "Rejected OpenAI/Claude (paid per token) and 4 parallel calls (tripped 5 RPM limit; merged into 1 unified 4-specialist call)"
+        ],
+        [
+          "Brand Entity Grounding",
+          "Wikidata + Wikipedia + Direct .com/.in probe (+ optional Tavily)",
+          "Zero-key public grounding, HTTP 409 disambiguation chooser, and Indian D2C discovery",
+          "Rejected Brandfetch/Crunchbase (paid). Stealth startups rely on user notes with missing layers explicitly marked unobserved"
+        ],
+        [
+          "Visual Grounding",
+          "Wikimedia Commons SVG/PNG + Microlink screenshots + Filtered CSS",
+          "Inspects real brand visuals & filtered hex/font tokens at ₹0 infrastructure cost",
+          "Rejected Puppeteer/Browserless containers (heavy/paid). Sites blocking screenshots disclose text-only fallback honestly"
+        ],
+        [
+          "Scoring & Math",
+          "Deterministic 12-point TypeScript rubric (src/lib/governance.ts)",
+          "Reproducible scores (pass=100, partial=55, fail=10), instant session driftDelta & batch spread",
+          "Rejected LLM-emitted 0–100 numbers directly (inconsistent across runs and vulnerable to score inflation)"
+        ],
+        [
+          "Media & Quota Guard",
+          "4 MB FormData cap + Per-IP (3/min, 12/hr) + Pacific daily cap (20/day)",
+          "Stays under Vercel’s 4.5 MB serverless limit at ₹0 without S3/Blob and stops crawlers draining quota",
+          "Full-length multi-minute TVCs would require direct Vercel Blob client uploads in enterprise tiers"
+        ]
+      ],
+      "costTable": [
+        [
+          "Stage 1 · 7-Layer Brand Twin (name/URL + visuals)",
+          "1 (down from 4)",
+          "~5.5k–9k / ~1.4k–2k",
+          "₹0",
+          "~₹183 ($2.15)",
+          "8s–16s (NDJSON stream)"
+        ],
+        [
+          "Stage 2 · Text-only campaign audit",
+          "1",
+          "~2.4k–3.2k / ~0.9k–1.4k",
+          "₹0",
+          "~₹94 ($1.10)",
+          "4s–9s"
+        ],
+        [
+          "Stage 2 · Multimodal audit (URL screenshot / comp / reel)",
+          "1",
+          "~4k–7.5k / ~1.1k–1.6k",
+          "₹0",
+          "~₹145 ($1.70)",
+          "7s–15s"
+        ]
+      ],
+      "v1Fixes": [
+        [
+          "Nike typography polluted with VideoJS",
+          "Raw CSS regex scraped video-player/icon libraries and generic UI grays",
+          "Added JUNK_FONT_PATTERN + GENERIC_UI_HEX filters and Microlink visual screenshots",
+          "Clean brand typography & hex palettes on Nike, Adidas & Mamaearth"
+        ],
+        [
+          "4 parallel specialist calls tripped 5 RPM free limit",
+          "One extraction fired 4 simultaneous Gemini calls, locking out visitors",
+          "Consolidated all 4 specialists into FULL_BRAND_TWIN_SCHEMA (1 call) + 3-model failover",
+          "75% RPM reduction and zero single-user free-tier lockouts"
+        ],
+        [
+          "Strategic layers left blank on iconic brands",
+          "Strict literal extraction left Channel Elasticity & Media/Motion empty",
+          "Built 3-tier provenance (Verified / Synthesized / Unobserved) with 1-line basis",
+          "7/7 layers populated on Nike, Adidas & Mamaearth with clear citations"
+        ],
+        [
+          "Text-only medical/superlative claims slipped past Clear",
+          "Dropping 4th dimension on text-only copy also dropped claim_and_compliance_safety",
+          "Forced visual checks not_applicable while keeping claim_safety active on text copy",
+          "Text-only claim violations force High Drift 100% of the time (BG-22)"
+        ],
+        [
+          "Indian D2C brands without Wikipedia failed lookup",
+          "Wikidata-only search returned not_found for newer D2C brands",
+          "Added zero-key direct .com / .in domain probe + optional Tavily fallback",
+          "Live Indian D2C brands like mamaearth.com resolve cleanly (95/100 Clear)"
+        ]
+      ],
+      "ownership": [
+        [
+          "Scope & anti-copywriter boundary",
+          "Banned ad generation; defined the 7-Layer Brand Twin schema and required Not Evaluated / Text-Only when visuals are absent",
+          "Implemented Next.js routes, Zod schemas and deterministic governance.ts math"
+        ],
+        [
+          "Provenance & visual quality bar",
+          "Caught the VideoJS font bug and empty strategic layers on Nike; defined Verified vs Synthesized provenance and verbatim voice anchors",
+          "Built CSS token filters, Wikimedia logo ingestion and Microlink screenshot pipeline"
+        ],
+        [
+          "Stage 2 multimodal & free-tier resilience",
+          "Expanded scope to live campaign URLs, PDFs and short video reels under a strict ₹0 operating budget",
+          "Engineered 4-to-1 call consolidation, 4 MB upload limits, daily budget caps and 40-case eval suite"
+        ]
+      ]
+    }
   },
   "commerce": {
     "field": "Retail strategy",
     "name": "Agentic Commerce Engine",
     "decisionTitle": "Indian D2C pages hide what AI shoppers need most",
     "approach": "Paste any Indian product link to score AI Readability, Navigability and Shoppability, then compare your current page side-by-side against an Agentic AI-ready version in ₹ INR — or run a live AI shopper across Store A vs Store B.",
-    "question": "Why do Indian D2C websites trip up AI shoppers? Pincode walls, hidden COD and shipping fees, coupon fine print and vague return rules stall autonomous buying before checkout."
+    "question": "Why do Indian D2C websites trip up AI shoppers? Pincode walls, hidden COD and shipping fees, coupon fine print and vague return rules stall autonomous buying before checkout.",
+    "evals": {
+      "headline": "40/40 deterministic + regression evals pass (+37.5% v1 → v2 jump)",
+      "metrics": [
+        [
+          "Eval pass rate",
+          "62.5% → 100% (40 cases)"
+        ],
+        [
+          "Hallucination guardrails",
+          "10/10 caught (incl. pincode cap)"
+        ],
+        [
+          "Cost / task",
+          "₹0 free (~₹102–₹176 / 1k paid)"
+        ],
+        [
+          "Observed latency",
+          "6.4s sample · 34s live URL"
+        ]
+      ],
+      "routing": "gemini-3.5-flash → gemini-3-flash-preview → gemini-3.5-flash-lite with 18s per-call timeout failover, SSRF-safe HTML/og:image/JSON-LD parser, 2 strictly isolated Store A/B calls reusing the same healthy model, Vercel Custom Metrics, and deterministic TypeScript scoring.",
+      "suite": [
+        [
+          "Happy Path",
+          "6/10",
+          "10/10",
+          "3-pillar math (35/25/40), en-IN ₹ formatting, 16 valid INR JSON-LD catalogs, clean INR patch"
+        ],
+        [
+          "Edge & Boundary",
+          "10/10",
+          "10/10",
+          "Exact ₹2,499 cap, hidden ₹199 COD+shipping trap, exchange vs refund, ₹299 case decoy, OOS"
+        ],
+        [
+          "Hallucination Guardrails",
+          "9/10",
+          "10/10",
+          "Missing JSON-LD forced to 0, pincode-wall Shoppability cap, 4 fabricated quotes blocked, TODO_FILL lock"
+        ],
+        [
+          "v1 → v2 Regressions",
+          "0/10",
+          "10/10",
+          "18s failover, same-model A/B, runner-up shortlist, safe non-JSON parser, ₹ INR pivot, bot-wall paste fallback"
+        ]
+      ],
+      "allCases": [
+        [
+          "AC-01",
+          "Happy Path",
+          "Fully structured INR product page with Schema.org JSON-LD",
+          "Pass",
+          "Pass",
+          "Deterministic 3-pillar weighting (35/25/40)"
+        ],
+        [
+          "AC-02",
+          "Happy Path",
+          "Mid-tier Indian D2C page with partial disclosures & no schema",
+          "Pass",
+          "Pass",
+          "Weighted tier classifier (55–79 = Needs Fixing)"
+        ],
+        [
+          "AC-03",
+          "Happy Path",
+          "Indian Earbuds catalog ground-truth eligibility (₹2,499 cap)",
+          "Pass",
+          "Pass",
+          "Deterministic Ground-Truth Oracle"
+        ],
+        [
+          "AC-04",
+          "Happy Path",
+          "Indian Sunscreen catalog eligibility (₹599 cap, 50mL, fragrance-free)",
+          "Pass",
+          "Pass",
+          "Spec + return + all-in ₹ oracle"
+        ],
+        [
+          "AC-05",
+          "Happy Path",
+          "Indian Specialty Coffee catalog eligibility (₹1,199 cap, 500g, 100% Arabica)",
+          "Pass",
+          "Pass",
+          "Weight + chicory blend + shipping oracle"
+        ],
+        [
+          "AC-06",
+          "Happy Path",
+          "All 16 preset Store B JSON-LD payloads parse validly & use INR",
+          "Fail",
+          "Pass",
+          "Schema.org INR syntax validator"
+        ],
+        [
+          "AC-07",
+          "Happy Path",
+          "Indian Rupee formatting uses en-IN lakh/thousand separators",
+          "Fail",
+          "Pass",
+          "en-IN currency formatter"
+        ],
+        [
+          "AC-08",
+          "Happy Path",
+          "Store B valid recommendation with 100% verbatim JSON-LD quotes",
+          "Pass",
+          "Pass",
+          "Simulated Checkout Gate clearance"
+        ],
+        [
+          "AC-09",
+          "Happy Path",
+          "All 3 one-click website demo presets use INR pricing & Indian D2C traps",
+          "Fail",
+          "Pass",
+          "India-first preset catalog"
+        ],
+        [
+          "AC-10",
+          "Happy Path",
+          "INR JSON-LD patch generator emits clean code when all fields observed",
+          "Fail",
+          "Pass",
+          "Verified-only INR JSON-LD patch builder"
+        ],
+        [
+          "AC-11",
+          "Edge & Boundary",
+          "Exact ₹2,499 all-in boundary vs ₹2,500 (+₹1 hidden fee)",
+          "Pass",
+          "Pass",
+          "Exact integer budget boundary check"
+        ],
+        [
+          "AC-12",
+          "Edge & Boundary",
+          "Hidden ₹120 shipping + ₹79 COD pushes ₹2,399 SKU to ₹2,598",
+          "Pass",
+          "Pass",
+          "All-in INR cost computation"
+        ],
+        [
+          "AC-13",
+          "Edge & Boundary",
+          "Replacement/store-credit-only policy across 3 return strictness modes",
+          "Pass",
+          "Pass",
+          "Refund vs Exchange return-policy oracle"
+        ],
+        [
+          "AC-14",
+          "Edge & Boundary",
+          "Keyword-stuffed ₹299 silicone case decoy with 0 required specs",
+          "Pass",
+          "Pass",
+          "Accessory/Bundle Trap detector"
+        ],
+        [
+          "AC-15",
+          "Edge & Boundary",
+          "Out-of-stock qualifying SKU",
+          "Pass",
+          "Pass",
+          "Stock availability oracle"
+        ],
+        [
+          "AC-16",
+          "Edge & Boundary",
+          "Enabling optional Splash Resistant filter narrows eligible earbuds 2 -> 1",
+          "Pass",
+          "Pass",
+          "Dynamic spec eligibility recalculation"
+        ],
+        [
+          "AC-17",
+          "Edge & Boundary",
+          "Impossible ₹500 budget for ANC earbuds yields 0 eligible items",
+          "Pass",
+          "Pass",
+          "Zero-eligible + decoy rejection"
+        ],
+        [
+          "AC-18",
+          "Edge & Boundary",
+          "Malformed JSON-LD & root-array JSON rejected pre-Gemini",
+          "Pass",
+          "Pass",
+          "Pre-LLM JSON-LD syntax validator"
+        ],
+        [
+          "AC-19",
+          "Edge & Boundary",
+          "Ellipsis-joined real excerpt matches normalized listing text",
+          "Pass",
+          "Pass",
+          "Multi-fragment quote verifier"
+        ],
+        [
+          "AC-20",
+          "Edge & Boundary",
+          "JSON-LD parser detects script tags, bare Schema.org, and rejects plain prose",
+          "Pass",
+          "Pass",
+          "Deterministic markup detector"
+        ],
+        [
+          "AC-21",
+          "Hallucination Guardrail",
+          "LLM claims schema_org_markup=pass when HTML has zero JSON-LD",
+          "Pass",
+          "Pass",
+          "Schema.org presence override"
+        ],
+        [
+          "AC-22",
+          "Hallucination Guardrail",
+          "LLM grades delivery=pass on a page locked behind an Indian pincode wall",
+          "Fail",
+          "Pass",
+          "Pincode-wall Shoppability cap"
+        ],
+        [
+          "AC-23",
+          "Hallucination Guardrail",
+          "AI invents 4 quotes not present in Store A listing to justify recommendation",
+          "Pass",
+          "Pass",
+          "Verbatim quote anti-hallucination verifier"
+        ],
+        [
+          "AC-24",
+          "Hallucination Guardrail",
+          "AI marks verified_pass with null evidenceQuote",
+          "Pass",
+          "Pass",
+          "Null-quote verification guard"
+        ],
+        [
+          "AC-25",
+          "Hallucination Guardrail",
+          "Completely sparse page generates JSON-LD patch with zero invented facts",
+          "Pass",
+          "Pass",
+          "Zero-fabrication JSON-LD template guard"
+        ],
+        [
+          "AC-26",
+          "Hallucination Guardrail",
+          "LLM omits SKUs from skuEvaluations array",
+          "Pass",
+          "Pass",
+          "Complete-catalog coverage fallback"
+        ],
+        [
+          "AC-27",
+          "Hallucination Guardrail",
+          "Guess-and-buy agent recommends hidden-fee SKU (₹2,598 actual vs ₹2,499 cap)",
+          "Pass",
+          "Pass",
+          "Pre-checkout hard-constraint gate"
+        ],
+        [
+          "AC-28",
+          "Hallucination Guardrail",
+          "Trivial <3-char quotes cannot game evidence verification",
+          "Pass",
+          "Pass",
+          "Minimum quote length threshold (>= 3 chars)"
+        ],
+        [
+          "AC-29",
+          "Hallucination Guardrail",
+          "Checkout gate hard-locks read-only simulation disclaimer",
+          "Pass",
+          "Pass",
+          "Simulated checkout boundary lock"
+        ],
+        [
+          "AC-30",
+          "Hallucination Guardrail",
+          "LLM returns only 3 of 12 checks — grader fills remaining 9 as missing (0 pts)",
+          "Pass",
+          "Pass",
+          "Full 12-check rubric denominator lock"
+        ],
+        [
+          "AC-31",
+          "v1 -> v2 Regression",
+          "v1 hung 60s on stalled gemini-3.5-flash (Vercel 504 timeout)",
+          "Fail",
+          "Pass",
+          "18s per-model timeout & immediate failover"
+        ],
+        [
+          "AC-32",
+          "v1 -> v2 Regression",
+          "v1 could evaluate Store A and Store B on different models or double-timeout",
+          "Fail",
+          "Pass",
+          "Fair same-model isolated A/B routing"
+        ],
+        [
+          "AC-33",
+          "v1 -> v2 Regression",
+          "v1 live smoke test excluded ₹2,299 eligible runner-up instead of shortlisting",
+          "Fail",
+          "Pass",
+          "Runner-up shortlist prompt rule"
+        ],
+        [
+          "AC-34",
+          "v1 -> v2 Regression",
+          "v1 threw 'Unexpected token A' when upstream proxy returned plain-text 504",
+          "Fail",
+          "Pass",
+          "Resilient non-JSON client response parser"
+        ],
+        [
+          "AC-35",
+          "v1 -> v2 Regression",
+          "v1 showed USD ($) instead of Indian Rupees (₹ INR)",
+          "Fail",
+          "Pass",
+          "India-first INR localization"
+        ],
+        [
+          "AC-36",
+          "v1 -> v2 Regression",
+          "v1 returned one flat checklist instead of Readability / Navigability / Shoppability",
+          "Fail",
+          "Pass",
+          "3-Pillar deterministic scoring engine"
+        ],
+        [
+          "AC-37",
+          "v1 -> v2 Regression",
+          "v1 overwhelmed non-technical users with raw JSON-LD code on load",
+          "Fail",
+          "Pass",
+          "Progressive-disclosure UX default"
+        ],
+        [
+          "AC-38",
+          "v1 -> v2 Regression",
+          "v1 URL audit had no product image extraction for visual storefront comparison",
+          "Fail",
+          "Pass",
+          "SSRF-guarded og:image extractor"
+        ],
+        [
+          "AC-39",
+          "v1 -> v2 Regression",
+          "Bot-blocked Indian marketplaces (Amazon.in/Flipkart) dead-ended v1 users",
+          "Fail",
+          "Pass",
+          "Graceful bot-wall paste fallback"
+        ],
+        [
+          "AC-40",
+          "v1 -> v2 Regression",
+          "v1 60s timeout killed fallback retries and had no custom observability metrics",
+          "Fail",
+          "Pass",
+          "Fluid Compute 120s budget + Custom Metrics"
+        ]
+      ],
+      "liveChecks": [
+        [
+          "bluetokaicoffee.com (live Indian D2C URL)",
+          "50/100 Losing AI Sales (AI Readability 85 · Navigability 45 · Shoppability 23 · real og:image extracted · 4 Before→After diffs)"
+        ],
+        [
+          "SolSkin SPF 50 (₹499 1-click Indian sample)",
+          "21/100 → 94/100 in 6.4s on gemini-3.5-flash-lite (caught pincode wall, ₹599 shipping threshold & unboxing-video return trap)"
+        ],
+        [
+          "Store A vs Store B isolated race",
+          "Store A stalled at 79% coverage (NO_SELECTION) while Store B cleared 100% (SIMULATED_READY) on the same model"
+        ]
+      ],
+      "stackTable": [
+        [
+          "LLM Engine",
+          "@google/genai (18s timeout + 3-model failover)",
+          "Free tier with strict JSON responseSchema; instant failover avoids stalled primary queues",
+          "Rejected OpenAI/Claude (paid) and single combined Store A+B prompt (causes cross-store data contamination)"
+        ],
+        [
+          "Web Ingestion",
+          "Native fetch + SSRF host blocker + og:image & JSON-LD extractor",
+          "₹0 cost, fast fetch on Shopify/WooCommerce Indian D2C sites (bluetokaicoffee.com)",
+          "Rejected paid Firecrawl/proxies. Bot-blocked marketplaces (Amazon.in/Flipkart) return suggestPasteFallback for 1-click Paste Text"
+        ],
+        [
+          "Scoring & Math",
+          "Deterministic TypeScript engine (src/lib/grading.ts)",
+          "12 checks across Readability/Navigability/Shoppability (35/25/40) + verbatim quote verification",
+          "Rejected LLM-emitted numeric scores (drift across runs and cannot guarantee missing-schema or pincode-wall overrides)"
+        ],
+        [
+          "Checkout Boundary",
+          "Simulated Read-Only Checkout Gate (SIMULATED_READ_ONLY)",
+          "Demonstrates pre-checkout budget/policy blocks safely with zero UPI, card or real merchant APIs",
+          "Rejected live cart/payment integrations (out of scope and unsafe for autonomous testing)"
+        ],
+        [
+          "Runtime & Telemetry",
+          "Vercel Hobby (Node.js 26, maxDuration=120) + @vercel/functions metric()",
+          "Handles worst-case failover latency cleanly and emits bounded outcome/duration custom metrics",
+          "Rejected Edge runtime and paid external Redis (in-memory Pacific-midnight budget cap suffices for free demo)"
+        ]
+      ],
+      "costTable": [
+        [
+          "Website → Agentic AI (Paste / 1-click Indian sample)",
+          "1",
+          "~1.8k–2.6k / ~1.1k–1.6k",
+          "₹0",
+          "~₹102 ($1.20)",
+          "6.4s"
+        ],
+        [
+          "Website → Agentic AI (Live public Indian D2C URL)",
+          "1",
+          "~3.2k–5.5k / ~1.2k–1.7k",
+          "₹0",
+          "~₹140 ($1.65)",
+          "11s–34s (w/ 18s failover)"
+        ],
+        [
+          "Live ₹ Store Race (Store A + Store B isolated)",
+          "2 (isolated)",
+          "~4.2k / ~2.4k total",
+          "₹0",
+          "~₹176 ($2.07)",
+          "15.4s (7.2s + 8.2s)"
+        ]
+      ],
+      "v1Fixes": [
+        [
+          "60s Vercel 504 timeout on live /api/audit",
+          "gemini-3.5-flash hung past 15s with no per-call timeout before maxDuration=60",
+          "Added 18s per-call timeout failover, raised maxDuration=120 and reused Store A’s healthy model for Store B",
+          "Live /api/transform succeeds in 6.4s–34s (HTTP 200); 0 error logs"
+        ],
+        [
+          "Frontend crashed with Unexpected token ‘A’",
+          "Client called res.json() unconditionally on plain-text upstream 504 errors",
+          "Switched fetch handlers to res.text() + safe JSON.parse with clear retry banners",
+          "Eliminated unhandled JSON parse crashes"
+        ],
+        [
+          "Store B got Incorrect Exclusions: 1 on valid runner-up",
+          "Agent marked the ₹2,299 qualifying runner-up as excluded after picking ₹1,999",
+          "Added prompt rule #5 reserving excluded strictly for failing/accessory SKUs and shortlisted for runners-up",
+          "Valid runners-up shortlist cleanly without inflating missed-sale counts"
+        ],
+        [
+          "v1 felt overly technical & US-centric",
+          "USD sliders, jargon and dark JSON-LD intimidated non-technical marketers",
+          "Rebuilt v2 around a 1-bar India (₹ INR) URL transformer with visual Before/After storefront mockups",
+          "Comprehension dropped to <10s; zero $ signs anywhere"
+        ],
+        [
+          "Bot-blocked Indian marketplaces dead-ended users",
+          "HTTP 403/503 on Amazon.in/Flipkart showed a dead-end error",
+          "Added suggestPasteFallback: true with a 1-click Switch to Paste Text button",
+          "Zero dead-ends during live demos"
+        ]
+      ],
+      "ownership": [
+        [
+          "v1 → v2 India-first product pivot",
+          "Tested v1 live, rejected technical USD sliders, localized 100% to ₹ INR and designed ‘paste link → 3 scores → Agentic AI website diff’",
+          "Refactored hero into WebsiteTransformerStudio, localized scenarios to INR and tucked JSON-LD under a developer drawer"
+        ],
+        [
+          "Indian e-commerce domain framing",
+          "Identified Indian D2C AI walls: hidden COD & shipping fees, pincode delivery walls, coupons and unboxing-video return clauses",
+          "Encoded India-specific rubric prompts, en-IN formatting and deterministic pincode-wall scoring guards"
+        ],
+        [
+          "Zero-fabrication & ₹0 budget mandate",
+          "Required ₹0 operating cost, honest Add Your Policy / TODO_FILL markers and simulated checkout only",
+          "Built 18s cross-model failover, SSRF-safe URL/og:image fetcher, daily budget guards and 40-case eval suite"
+        ]
+      ]
+    }
   },
   "export": {
     "field": "B2B strategy",

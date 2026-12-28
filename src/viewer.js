@@ -75,6 +75,81 @@ function projectVisual(p,s){
   for(const [label,slug] of s.actions||[])create(actions,'a',label+' ↗',{href:'demo/'+slug+'/',target:'_blank',rel:'noopener'})
   if(sample&&p.url)create(actions,'a','Open '+p.title+' ↗',{href:p.url,target:'_blank',rel:'noopener noreferrer'})
 }
+function renderTable(parent,headers,rows,className='evalTable'){
+  const tableWrap=create(parent,'div',null,{className:'evalTableWrap'})
+  const table=create(tableWrap,'table',null,{className})
+  const thead=create(table,'thead')
+  const hr=create(thead,'tr')
+  for(const h of headers)create(hr,'th',h)
+  const tbody=create(table,'tbody')
+  for(const row of rows){
+    const tr=create(tbody,'tr')
+    for(const cell of row)create(tr,'td',String(cell))
+  }
+  return tableWrap
+}
+function renderEvalsSection(e){
+  if(!e)return
+  const wrap=create(copy,'section',null,{className:'evalSection'})
+  create(wrap,'h3','Evals & System Decisions')
+  if(e.headline)create(wrap,'b',e.headline,{className:'evalHeadline'})
+  if(e.metrics?.length){
+    const grid=create(wrap,'div',null,{className:'evalGrid'})
+    for(const [label,val] of e.metrics){
+      const tile=create(grid,'div',null,{className:'evalTile'})
+      create(tile,'span',label)
+      create(tile,'strong',val)
+    }
+  }
+  const addDetail=(title,build,open=false)=>{
+    const d=create(wrap,'details',null,{className:'note evalNote',open})
+    create(d,'summary',title)
+    build(d)
+  }
+  if(e.suite?.length){
+    addDetail('1 · 40-case eval benchmark & live checks',d=>{
+      renderTable(d,['Category','v1','v2','What it validates'],e.suite)
+      if(e.liveChecks?.length){
+        create(d,'p','Live production checks:',{className:'evalSubhead'})
+        const ul=create(d,'ul',null,{className:'evalList'})
+        for(const [name,obs] of e.liveChecks){
+          const li=create(ul,'li')
+          create(li,'strong',name+': ')
+          li.append(document.createTextNode(obs))
+        }
+      }
+      if(e.allCases?.length){
+        const sub=create(d,'details',null,{className:'evalSubDetails'})
+        create(sub,'summary','Inspect all '+e.allCases.length+' individual test cases (ID · v1 → v2 · guardrail)')
+        renderTable(sub,['ID','Category','Scenario','v1','v2','Guardrail'],e.allCases,'evalTable evalCasesTable')
+      }
+    },true)
+  }
+  if(e.routing||e.stackTable?.length){
+    addDetail('2 · Model routing, API stack & trade-offs',d=>{
+      if(e.routing)create(d,'p',e.routing,{className:'evalRouting'})
+      if(e.stackTable?.length){
+        renderTable(d,['Layer','Chosen','Why chosen','Rejected & trade-off'],e.stackTable,'evalTable evalWideTable')
+      }
+    })
+  }
+  if(e.costTable?.length){
+    addDetail('3 · Token economics, cost per task & observed latency',d=>{
+      create(d,'p','Actual cost today is ₹0 on free tiers. Paid-scale estimates use standard Gemini Flash API reference rates (~$0.15/1M input, ~$0.60/1M output; ₹85/USD).',{className:'evalCaption'})
+      renderTable(d,['Workflow','Calls','Est. tokens (in / out)','Free cost','Paid / 1k runs','Observed latency'],e.costTable,'evalTable evalWideTable')
+    })
+  }
+  if(e.v1Fixes?.length){
+    addDetail('4 · What broke in v1 → how I fixed it',d=>{
+      renderTable(d,['Incident in v1','Root cause','v2 fix','Measured result'],e.v1Fixes,'evalTable evalWideTable')
+    })
+  }
+  if(e.ownership?.length){
+    addDetail('5 · Ownership log: what I decided vs what AI built',d=>{
+      renderTable(d,['Decision area','What I decided (PM)','What AI executed'],e.ownership,'evalTable evalWideTable')
+    })
+  }
+}
 function projectStory(p){
   const s=stories[p.id]
   const concept=p.status==='Planned'
@@ -101,6 +176,7 @@ function projectStory(p){
   section('In progress',p.current)
   section('Try this',s.experiment)
   section('Next experiment',p.planned)
+  renderEvalsSection(s.evals)
   if(s.evidence)create(copy,'p',s.evidence,{className:'evidence'})
   addMedia(p,!!s.shots)
   const share=create(links,'button','Copy project link')

@@ -160,3 +160,29 @@ nav [data-open="field-notes"]{color:var(--mint)}
 .note p{font-size:.91em}
 .note button{font-size:.9em;text-decoration:underline;margin-bottom:10px}
 #copy:has(.note){margin-bottom:14px}
+
+.evalSection .evalHeadline{display:block;font-size:1.06em;letter-spacing:-.03em;line-height:1.25;margin-bottom:14px}
+.evalGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+.evalTile{border:1px solid #211e3045;border-radius:10px;padding:11px 13px;background:#ffffff2e}
+.evalTile span{display:block;font:600 11px/1.3 Arial;letter-spacing:.08em;text-transform:uppercase;opacity:.78}
+.evalTile strong{display:block;margin-top:4px;font:700 clamp(14px,1.08vw,17px)/1.25 Arial;font-variant-numeric:tabular-nums}
+.evalNote{margin-top:2px}
+.evalTableWrap{overflow-x:auto;margin:10px 0 8px}
+.evalTable{width:100%;border-collapse:collapse;font-size:.78em;line-height:1.38;text-align:left}
+.evalTable th,.evalTable td{border-bottom:1px solid #211e3033;padding:7px 10px 7px 0;vertical-align:top}
+.evalTable th{font-size:.82em;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.evalTable td:nth-child(2),.evalTable td:nth-child(3){white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:700}
+.evalWideTable td:nth-child(2),.evalWideTable td:nth-child(3){white-space:normal;font-weight:400}
+.evalWideTable td:first-child{font-weight:700;min-width:110px}
+.evalCasesTable{font-size:.73em}
+.evalCasesTable td:nth-child(1){white-space:nowrap;font-weight:700;font-variant-numeric:tabular-nums}
+.evalCasesTable td:nth-child(2),.evalCasesTable td:nth-child(3){white-space:normal;font-weight:400}
+.evalCasesTable td:nth-child(4),.evalCasesTable td:nth-child(5){white-space:nowrap;font-weight:700}
+.evalSubDetails{margin:10px 0 14px;border:1px solid #211e3038;border-radius:10px;padding:0 12px;background:#ffffff24}
+.evalSubDetails summary{border:0!important;font-size:.8em!important;padding:10px 0!important}
+.evalCaption{font-size:.78em!important;opacity:.82;margin:8px 0 4px!important}
+.evalSubhead{font-weight:700;font-size:.82em!important;text-transform:uppercase;letter-spacing:.06em;margin:12px 0 4px!important}
+.evalRouting{font-size:.84em!important;border-left:2px solid #211e3066;padding-left:10px;margin:8px 0 10px!important}
+.evalList{margin:8px 0 12px;padding-left:18px;font-size:.85em;line-height:1.45}
+.evalList li{margin:6px 0}
+@media(max-width:520px){.evalGrid{grid-template-columns:1fr}}
