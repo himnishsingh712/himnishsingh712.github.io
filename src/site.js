@@ -255,6 +255,7 @@ function show(id,trigger){
     create(links,'button','Agentic Commerce ↗',{onclick:()=>show('commerce')})
     create(links,'button','AI Market Simulation ↗',{onclick:()=>show('market-simulation')})
     create(links,'a','Email ↗',{href:'mailto:himnishsingh@gmail.com'})
+    create(links,'a','LinkedIn ↗',{href:'https://www.linkedin.com/in/himnishsingh',target:'_blank',rel:'noopener noreferrer'})
     create(links,'a','GitHub ↗',{href:'https://github.com/himnishsingh712',target:'_blank',rel:'noopener noreferrer'})
     create(copy,'p','I keep a bucket list. On this site, every project you visit adds a layer to a print you can take with you.')
     create(links,'button','See my print ↗',{onclick:()=>show('print')})
