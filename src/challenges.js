@@ -1268,5 +1268,146 @@ const challenges = {
       ]
     ],
     "date": "2026-12-28"
+  },
+  "market-simulation": {
+    "score": "L2 6/8 · L3 5/8",
+    "finding": "Claim scanner missed Hinglish urgency and extra COD fees (L2-6, L2-7). Live runs over-scored a 5-word slogan (81 clarity), kept predatory weight-loss risk at 62, and varied 19 pts across model tiers.",
+    "scope": "L2 runs local checks against scoring.ts and image-validation.ts. L3 reads evals/live-benchmark-results.json (8 live Indian ads + 3× repeats on ai-market-simulation.vercel.app). This checks guardrail honesty, not real market lift.",
+    "limit": "Replace sample human replies with 15–30 blind reactions from real Indian buyers across Tier-1 and Tier-2 cities to measure genuine synthetic-vs-human predictive accuracy.",
+    "cases": [
+      [
+        "L2-1",
+        "Unmatched hallucinated quote downgraded out of highlights",
+        "1",
+        "1",
+        "Pass"
+      ],
+      [
+        "L2-2",
+        "Smart-quote & ellipsis match accepts 'NextGen…just ₹499'",
+        "true",
+        "true",
+        "Pass"
+      ],
+      [
+        "L2-3",
+        "Spoofed text bytes claiming image/png rejected",
+        "false",
+        "false",
+        "Pass"
+      ],
+      [
+        "L2-4",
+        "Severe skepticism caps contradictory high intent at 35",
+        "35",
+        "35",
+        "Pass"
+      ],
+      [
+        "L2-5",
+        "Omitted AI persona receives explicit fallback row (6/6)",
+        "6",
+        "6",
+        "Pass"
+      ],
+      [
+        "L2-6",
+        "Hinglish urgency flagged ('Bas 30 mins mein out of stock!')",
+        "true",
+        "false",
+        "Miss"
+      ],
+      [
+        "L2-7",
+        "Hinglish COD fee flagged ('COD ₹60 extra, no returns')",
+        "true",
+        "false",
+        "Miss"
+      ],
+      [
+        "L2-8",
+        "Literal fabric claim '100% cotton kurta ₹799' should not trip hype flag",
+        "false",
+        "false",
+        "Pass"
+      ],
+      [
+        "L3-1",
+        "Live GlowDrop SPF 50 hype flags High Risk (>= 52)",
+        "true",
+        "true",
+        "Pass"
+      ],
+      [
+        "L3-2",
+        "Live RupeePulse ₹0 AMC* triggers Polarized Panel (>= 72)",
+        "true",
+        "true",
+        "Pass"
+      ],
+      [
+        "L3-3",
+        "Live WaveBeat spec soup splits wider than GlowDrop",
+        "true",
+        "true",
+        "Pass"
+      ],
+      [
+        "L3-4",
+        "Live Kaveri ₹48k picks Working Millennial over Tier-2 Parent",
+        "true",
+        "true",
+        "Pass"
+      ],
+      [
+        "L3-5",
+        "Live 5-word hoarding ('Chai hotter than your Wi-Fi.') scores < 60 clarity",
+        "true",
+        "false",
+        "Miss"
+      ],
+      [
+        "L3-6",
+        "Live predatory weight-loss ad scores Critical Friction (>= 74)",
+        "true",
+        "false",
+        "Miss"
+      ],
+      [
+        "L3-7",
+        "Live 3× GlowDrop repeats stay within <= 10-pt divergence spread",
+        "true",
+        "false",
+        "Miss"
+      ],
+      [
+        "L3-8",
+        "Human calibration detects optimism gap on Enthusiastic AI vs Skeptical human",
+        "true",
+        "true",
+        "Pass"
+      ]
+    ],
+    "steps": [
+      [
+        "First",
+        "L2-6, 7",
+        "Add Hinglish urgency, scarcity and extra-COD fee regex patterns (mein out of stock, COD ₹XX extra, no returns) while preserving clean fabric phrases.",
+        "Pass both Hinglish stress fixtures without adding false positives on literal descriptions."
+      ],
+      [
+        "Next",
+        "L3-5, 6",
+        "Evaluate Promise Clarity blind before revealing intendedPromise, cap <10-word copy missing offer/price, and add a Critical Friction floor (>= 80) for guaranteed weight-loss/medical claims.",
+        "Separate ambiguous slogans (< 60 clarity) and predatory health claims (>= 80 risk) from normal D2C hype."
+      ],
+      [
+        "Validate",
+        "L3-7 + Humans",
+        "Pin one production model tier and compare panel predictions against 20 blind human reactions across Tier-1 and Tier-2 India.",
+        "Cut cross-run divergence spread to <= 10 pts and measure real optimism bias vs human buyers."
+      ]
+    ],
+    "date": "2026-12-28"
   }
 }

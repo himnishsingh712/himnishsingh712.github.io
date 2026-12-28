@@ -80,11 +80,14 @@ const projects = [
   {
     "id": "market-simulation",
     "category": "work",
-    "status": "Planned",
+    "status": "Ready",
     "title": "AI Market Simulation",
     "utility": "Would two audiences read the same ad differently?",
     "summary": "A billboard can make perfect sense to the team that wrote it and leave a passer-by with an entirely different promise. Could a simulated audience expose that gap early?",
-    "planned": "Compare interpretations against a small human panel. Look for the misunderstandings the simulation misses before considering any use in campaign planning."
+    "url": "https://ai-market-simulation.vercel.app/",
+    "done": "Built PulsePanel India (INR), where you drop any ad copy or poster onto 6 customizable Indian consumer profiles to get deterministic Promise Clarity, Divergence Spread, Skepticism Risk and Segment Winner metrics, isolated A/B testing, exports, and a Human Panel Calibration lab.",
+    "decision": "Banned AI-invented numeric scores and quotes. TypeScript handles all scoring, verbatim phrase checks, fine-print floors and human blind-spot detection. Consolidating 6 personas into 1 call with 18s failover keeps the live demo free while exposing where AI overestimates real buyers.",
+    "planned": "Fix three gaps caught in the live benchmark: grade short slogans blind without target-promise context, expand Hinglish urgency and COD fee flags, and raise the risk floor on predatory weight-loss claims."
   },
   {
     "id": "multiverse",

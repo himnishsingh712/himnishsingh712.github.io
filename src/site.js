@@ -181,6 +181,11 @@ function show(id,trigger){
     }
     const group=title=>create(copy,'h3',title,{className:'noteGroup'})
     group('Build diaries')
+    note('AI Market Simulation · When a 5-word chai slogan fooled the panel',[
+      'I built PulsePanel India to answer a simple marketing question in Indian Rupees (₹): would a Tier-1 Gen-Z buyer, a Tier-2 parent, a working millennial and a skeptical veteran read the same ad differently? Every numeric score and verbatim phrase check runs deterministically in TypeScript, never invented by the model.',
+      'Adding Human Panel Calibration changed how honest the tool feels. On the live GlowDrop SPF 50 test, sample human replies hit 59% agreement with a +22-point AI optimism bias and three explicit blind spots — reminding marketers not to treat synthetic personas as real research.',
+      'The unfiltered 8-ad live stress test caught three flaws my 40/40 deterministic suite missed: a 5-word slogan (“Chai hotter than your Wi-Fi.”) scored 81/100 clarity because I passed the intended promise in context, Hinglish urgency/COD lines slipped past English regexes, and a predatory weight-loss claim barely scored higher risk than normal skincare hype (62 vs 58).'
+    ],'market-simulation')
     note('Agentic Commerce · From USD sliders to an Indian D2C URL checkup',[
       'My first version opened with dollar sliders, technical rubric labels and dark Schema.org JSON-LD boxes. When I stepped back as a marketer, it read like an engineer’s console rather than a tool an Indian brand manager would actually try.',
       'I rebuilt v2 around one URL bar in Indian Rupees (₹): paste any Indian D2C link to get deterministic AI Readability, Navigability and Shoppability scores plus a visual Before vs After Agentic storefront diff catching COD fees, pincode walls and unboxing-video return clauses.',
