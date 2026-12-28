@@ -96,8 +96,10 @@ const stories = {
   },
   "commerce": {
     "field": "Retail strategy",
-    "approach": "Build a small fictional catalogue. Give an agent a budget, a delivery deadline and a return requirement. Compare its shortlist with the qualifying products.",
-    "question": "Should an agent assume a missing return policy is favourable? I would make it surface uncertainty and ask the buyer before taking action."
+    "name": "Agentic Commerce Engine",
+    "decisionTitle": "Normal website copy lost sales to an AI shopper",
+    "approach": "Give the same AI shopper a strict budget, delivery deadline and return rule, then send it separately into a normal-copy store and an AI-ready structured store. Compare missed sales, wrong buys and the simulated checkout gate.",
+    "question": "Should an agent assume a missing return policy is favourable? I let visitors toggle between Ask Before Buying and Guess & Buy Fast so they can watch both failure modes live."
   },
   "export": {
     "field": "B2B strategy",

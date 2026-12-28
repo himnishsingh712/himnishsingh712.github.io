@@ -51,7 +51,7 @@ const projects = [
   {
     "id": "commerce",
     "category": "work",
-    "status": "Planned",
+    "status": "Ready",
     "title": "Agentic Commerce Engine",
     "lines": [
       "Agentic",
@@ -59,7 +59,10 @@ const projects = [
     ],
     "utility": "How does a store change when the shopper is an AI agent?",
     "summary": "Two stores can sell the same product and describe delivery, returns and variants in completely different ways. Can a shopping agent recognise which offer meets a buyer’s actual constraints?",
-    "planned": "Run the same shopping task against free text and structured listings. Track incorrect exclusions and unsupported recommendations. Keep checkout simulated."
+    "done": "Built a side-by-side store simulator comparing normal website copy against AI-ready product facts under identical buyer constraints, with simulated checkout and deterministic TypeScript grading. Added a listing checkup tool that audits pasted copy or a public product link and builds a verified-only Schema.org patch.",
+    "decision": "Store A and Store B run in separate AI calls so structured facts never leak into free-text reasoning. An 18-second failover switches models smoothly on free-tier limits, and I replaced developer jargon with plain-English product cards while keeping raw JSON-LD behind a technical toggle.",
+    "planned": "Compare cautious versus optimistic buyer modes across twenty real D2C product pages with a human merchandiser checking which flagged copy errors actually hurt conversion.",
+    "url": "https://agentic-commerce-eosin.vercel.app/"
   },
   {
     "id": "export",
