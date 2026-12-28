@@ -26,6 +26,7 @@ function createFlow(board,canvas) {
     draw()
   }
   function draw(){
+    if(!samples.length)return
     ctx.clearRect(0,0,w,h)
     const t=elapsed*.001,s=scale(),phase=(elapsed-burst)/1100
     const wave=phase<1?Math.sin(phase*Math.PI):0

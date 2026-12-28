@@ -2,6 +2,21 @@
 Approved release · AI Field Notes includes six build diaries (including Brand Twin Studio), a verified handoff exercise, a GEO comparison and a comparison playbook. All three first implementations passed eight checks. Codex needed a second launch with verified HTML on standard input after the first file read failed. Claude and Gemini were not rerun. Test copies stay local. No changes to the six print layers.
 Static site for GitHub Pages. The Lab shares the main stage with five work projects. Each destination adds a graphic layer to a session-only print. Personal Builds and About use the same accessible detail view. No visitor account or external API.
 
+## 28 December 2026 · audit fixes
+A full audit of the site found eight defects. Seven are fixed and published.
+
+- `src/flow.js` — the homepage thread animation threw on its first frame and never started, on the live site and locally. `draw()` ran before the `ResizeObserver` had sampled the path, so it indexed an empty array, and the throw killed the `requestAnimationFrame` loop permanently. `draw()` now returns early until the samples exist. Verified animating at 320, 390, 1024 and 1440 pixels with no console errors.
+- `demo/island/index.html`, `demo/campus/index.html` — neither demo had any link back to the site, so a visitor who opened one had to use the browser's back button. Both now carry a "← Portfolio" link in the header card, pointing at `../../#project/civilisation`, matching the GEO demo's existing pattern. The link collapses to the arrow alone below 840 pixels and keeps a 44-pixel touch target.
+- `src/viewer.js` — the enlarged screenshot opened scrolled to the far left, which on a narrow screen showed only the source capture's empty page margin. The zoom view now centres itself horizontally when it opens.
+- `manage.html` — the editor loaded `src/projects.js?v=stories1` while `index.html` loaded `?v=notes2`, so the editor could read a stale registry from the browser cache and quietly discard newer entries. Both now use `?v=notes2`.
+- `manage.html` — the page's Content-Security-Policy omitted `'self'` from `img-src`, so an existing approved cover could never be previewed. Added.
+- `manage.html` — a screenshot could be saved with blank or whitespace-only alt text, producing a `projects.js` that fails `scripts/check.mjs`. The editor now refuses to continue and focuses the field, and trims the text it saves.
+- `demo/island/assets/index-CS4_czqe.css`, `demo/campus/assets/index-Db0gBbJm.css` — the island demo's header overflowed the viewport at 390 pixels and clipped the "God powers" control. A small override block, appended after the generated rules and marked as such, narrows the pace selector and the tool buttons below 440 pixels. The header now ends inside the viewport.
+
+Not fixed: the campus demo has no journal Expand control, while the island demo has one. The campus bundle contains no reference to it in either its JavaScript or its stylesheet, so the feature was added to the island app after the campus snapshot was built. Adding the button to the HTML would produce a control that does nothing. Fixing it properly requires rebuilding the campus demo from its source project, which is not in this repository.
+
+`node scripts/check.mjs` passes: 12 projects, 1956 nonempty routes, minimum palette contrast 7.88:1. The owner reviewed the local preview and approved publishing on 28 December 2026.
+
 ## 26 December 2026
 Updated `brand` (Brand Twin Studio, live at `https://brand-governance-seven.vercel.app/`) with Stage 2 live URL/screenshot auditing, short video/reel support, verbatim voice anchors, prioritized layer-mapped governance fixes, and a matching Build Diary in AI Field Notes (`src/site.js`). Bumped asset cache query to `?v=notes2` in `index.html`.
 

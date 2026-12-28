@@ -64,6 +64,7 @@ function projectVisual(p,s){
         zoom.querySelector('img').src=image.firstChild.src
         zoom.querySelector('img').alt=desc
         zoom.showModal()
+        zoom.scrollLeft=(zoom.scrollWidth-zoom.clientWidth)/2
       }
     }else example(screen,p.id)
   }

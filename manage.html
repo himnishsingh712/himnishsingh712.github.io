@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; form-action 'none'; base-uri 'none'">
 <title>Update projects · Himnish Singh</title>
 <style>
 body{background:#211e30;color:#faf4ef;max-width:720px;padding:24px;margin:auto;font:17px/1.5 Arial,sans-serif}
@@ -31,7 +31,7 @@ button,input,textarea,select{font:inherit;color:inherit;background:#302d42;borde
 <p><small>Never include passwords, private health data, personal records or confidential material. New work appears below the featured cutouts.</small></p>
 <button>Prepare project update</button></form>
 <div id="result" hidden aria-live="polite"></div>
-<script src="src/projects.js?v=stories1"></script>
+<script src="src/projects.js?v=notes2"></script>
 <script>
 const form=document.querySelector('form'),select=document.querySelector('#existing')
 const result=document.querySelector('#result'),shot=document.querySelector('#shot')
@@ -77,7 +77,8 @@ form.onsubmit=e=>{
  if(!item.url)delete item.url
  if(item.url){const link=new URL(item.url);if(link.username||link.password||link.protocol!=='https:'){alert('Use a public HTTPS address without login details.');return}}
  if(old?.title!==item.title)delete item.lines
- if(cover||item.cover)item.cover={src:cover||item.cover.src,alt:alt.value}
+ if((cover||item.cover)&&!alt.value.trim()){alert('Describe the screenshot in a few words before publishing it.');alt.focus();return}
+ if(cover||item.cover)item.cover={src:cover||item.cover.src,alt:alt.value.trim()}
  const list=old?projects.map(p=>p===old?item:p):[...projects,item]
  if(list.filter(p=>p.category==='work').length<5){alert('Keep at least five featured projects in Work.');return}
  const source='const projects = '+JSON.stringify(list,null,2)+'\n'
