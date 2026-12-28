@@ -3120,190 +3120,190 @@ const stories = {
   },
   "market-simulation": {
     "field": "Consumer research",
-    "name": "PulsePanel India",
-    "decisionTitle": "A synthetic panel sounds convincing even when it oversells demand",
-    "approach": "Drop any ad copy, poster (< 4 MB) or Indian brand preset onto 6 customizable Indian consumer profiles in ₹ INR. Collect perceived promise, memory takeaway, verbatim friction phrase, emotional tone and intent — or run isolated A/B tests and calibrate directly against 1–5 real human replies.",
-    "question": "A synthetic audience can sound articulate even when it misses real Indian nuance. Built-in Human Panel Calibration plots real replies directly onto the divergence map so you can see exactly where AI overestimates intent or misses skepticism.",
+    "name": "CrowdRead",
+    "decisionTitle": "Fixed generic personas cluttered v1; brand-matched ICP crowds made it click",
+    "approach": "Drop any ad copy or poster (< 4 MB), type 2–4 Ideal Customer Profiles for your brand (or click Suggest ICPs), choose 100 or 1,000 simulated people, and watch a tactile crowd dot-matrix reveal which ICP gives the strongest traction — with isolated A/B mode and a tucked Human Reality Check drawer.",
+    "question": "Can a modeled crowd of 1,000 stay honest without making 1,000 slow AI calls? One structured read evaluates 3 buyer archetypes per ICP (Eager, Pragmatic, Skeptical), a seeded stratified engine samples the crowd deterministically, and every report discloses that method openly.",
     "evals": {
-      "headline": "Layer 1 guardrails: 40/40 (+57.5 pts v1 → v2) · Layer 2 live 8-ad stress test: 8/8 OK + 3/3 repeats, 3 real gaps caught",
+      "headline": "Layer 1 guardrails: 40/40 (+35 pts v1 → v2) · Layer 2 live v2 benchmark: Suggest ICPs 2.8s, 5/6 ads OK (1 Gemini 503), ±2% repeatability",
       "metrics": [
         [
           "Layer 1 guardrails",
-          "42.5% → 100% (40 cases)"
+          "65% → 100% (40 cases)"
         ],
         [
-          "Layer 2 live 8-ad",
-          "8/8 HTTP 200 · 0 bad quotes"
+          "Layer 2 live v2",
+          "Suggest OK · 5/6 ads · 0 bad quotes"
         ],
         [
-          "Repeatability spread",
-          "±8 clarity · 0-pt risk floor"
+          "Repeatability (N=1k)",
+          "±2% traction · ±3 risk"
         ],
         [
           "Cost / live latency",
-          "₹0 free · 4.7s–29.6s live"
+          "₹0 free · 2.8s–28.5s live"
         ]
       ],
-      "routing": "gemini-3.5-flash → gemini-3-flash-preview → gemini-3.5-flash-lite with 18s per-call timeout failover, 1 consolidated structured call per ad (or 2 strictly isolated calls for A/B reusing runA.modelUsed), server magic-byte image checks (< 4 MB), Vercel Custom Metrics, and deterministic TypeScript scoring.",
+      "routing": "gemini-3.5-flash → gemini-3-flash-preview → gemini-3.5-flash-lite with 18s per-call timeout failover, /api/suggest-icps (1 call) + /api/simulate (1 call per ad, 2 isolated calls for A/B reusing runA.modelUsed), stratified paired-crowd TypeScript engine (N=100 or 1,000), server magic-byte poster checks, and Vercel Custom Metrics.",
       "suite": [
         [
           "Happy Path",
-          "7/10",
+          "6/10",
           "10/10",
-          "Clarity/risk math, polarized divergence blend, tie-breaks, en-IN ₹, A/B composite deltas & tie deadband, Markdown export, tone sum"
+          "N=100/1,000 conservation, 10× dot matrix, seeded determinism, ICP winner, A/B deltas & tie deadband, brand presets, Suggest ICPs"
         ],
         [
           "Edge & Boundary",
-          "8/10",
+          "9/10",
           "10/10",
-          "Min 2 / max 6 profiles, 1-profile Zod gate, image-only poster mode, >4 MB cap, spoofed magic bytes, ellipsis/smart quotes, general-panel calibration"
+          "Odd 3-ICP split (34/33/33 & 334/333/333), 2–4 ICP bounds, image-only mode, >4 MB cap, magic bytes, 100% cotton exemption"
         ],
         [
           "Hallucination Guardrail",
-          "1/10",
+          "5/10",
           "10/10",
-          "Verbatim quote downgrade, severe-skepticism (35) & confused (40) caps, verified-friction clarity cap, claim risk floor, omitted-persona fallback, 3 human blind-spot detectors"
+          "Verbatim hook/blocker downgrade, 5-word slogan cap (<=55), Hinglish urgency/COD flags, predatory weight-loss floor (>=80), honest crowd disclosure"
         ],
         [
           "v1 → v2 Regression",
-          "1/10",
+          "6/10",
           "10/10",
-          "18s failover, maxDuration=120, same-model A/B fairness, safe res.text() parser, magic bytes, budget refund, metric(), zero key leaks, zero dev jargon, zero $ signs"
+          "18s failover, maxDuration=120 on both routes, same-model A/B, safe res.text(), magic bytes, budget refunds, metric(), zero dev jargon"
         ]
       ],
       "allCases": [
         [
           "MS-01",
           "Happy Path",
-          "Plain-English ad scores Crystal Clear with Low Risk",
+          "100-person synthetic crowd sums strictly to 100 across 4 ICPs",
+          "Fail",
           "Pass",
-          "Pass",
-          "Deterministic weighted clarity & risk formula"
+          "Exact crowd conservation (N=100)"
         ],
         [
           "MS-02",
           "Happy Path",
-          "Polarized fintech panel surfaces Sharp Divide / Polarized spread",
+          "1,000-person crowd splits 250 per ICP & renders 100 scaled dots (10/dot)",
           "Fail",
           "Pass",
-          "Multi-factor divergence blend (intent + stdDev + tone + promise)"
+          "Exact N=1,000 conservation + 10x dot matrix"
         ],
         [
           "MS-03",
           "Happy Path",
-          "Segment Winner tie-break picks higher clarity & lower skepticism",
+          "Seeded Monte Carlo crowd is 100% deterministic across repeated runs",
           "Pass",
           "Pass",
-          "Deterministic winner tie-break comparator"
+          "Seeded mulberry32 PRNG determinism"
         ],
         [
           "MS-04",
           "Happy Path",
-          "Indian Rupee (en-IN) lakh & negative delta formatting",
+          "Winning ICP beats weakest ICP with positive tractionSpreadPct",
           "Pass",
           "Pass",
-          "en-IN locale formatting"
+          "Deterministic ICP traction leaderboard ranking"
         ],
         [
           "MS-05",
           "Happy Path",
-          "A/B comparison crowns Ad B with positive clarity/intent & lower risk",
-          "Fail",
+          "A/B crowd comparison crowns Ad B with per-ICP traction shifts",
           "Pass",
-          "Composite A/B delta scoring (35/35/30)"
+          "Pass",
+          "Composite A/B crowd delta engine"
         ],
         [
           "MS-06",
           "Happy Path",
-          "Near-identical A/B ads resolve honestly to Tie",
+          "Identical A/B ads resolve honestly to Tie within deadband",
           "Pass",
           "Pass",
-          "4-point tie deadband prevents false winners"
+          "4-pt tie deadband"
         ],
         [
           "MS-07",
           "Happy Path",
-          "All 4 Indian campaign presets have distinct A/B pairs & sample human replies",
+          "All 3 Indian brand presets carry brand-matched ICPs & sample humans",
+          "Fail",
           "Pass",
-          "Pass",
-          "Preset integrity"
+          "Brand-matched ICP preset integrity"
         ],
         [
           "MS-08",
           "Happy Path",
-          "Markdown briefing export includes KPIs, ₹ INR, disclaimer & consumer table",
-          "Fail",
+          "Markdown briefing includes honest modeled-crowd note & ICP table",
           "Pass",
-          "Deterministic Markdown report serializer"
+          "Pass",
+          "Transparent crowd briefing serializer"
         ],
         [
           "MS-09",
           "Happy Path",
-          "Emotional tone distribution sums strictly to active panel count",
+          "Indian Rupee (en-IN) digit grouping works cleanly",
           "Pass",
           "Pass",
-          "Tone aggregation conservation"
+          "en-IN formatting"
         ],
         [
           "MS-10",
           "Happy Path",
-          "Sticky takeaways preserved for every active consumer profile",
+          "Suggest ICPs schema accepts brand/ad input cleanly",
+          "Fail",
           "Pass",
-          "Pass",
-          "Complete panel coverage"
+          "Brand ICP suggestion validation"
         ],
         [
           "MS-11",
           "Edge & Boundary",
-          "Minimum 2-persona panel computes valid KPIs without division errors",
+          "3-ICP odd division distributes remainder cleanly (34/33/33 & 334/333/333)",
           "Pass",
           "Pass",
-          "Min-panel boundary handling"
+          "Remainder-safe crowd partitioning"
         ],
         [
           "MS-12",
           "Edge & Boundary",
-          "Maximum 6-persona panel produces complete 6-row reactions",
+          "Minimum 2-ICP panel splits 50/50 cleanly",
           "Pass",
           "Pass",
-          "Max-panel schema cap"
+          "Min-2 ICP boundary"
         ],
         [
           "MS-13",
           "Edge & Boundary",
-          "1-persona request rejected pre-LLM so divergence stays meaningful",
+          "Requests with <2 or >4 ICPs rejected pre-LLM",
           "Pass",
           "Pass",
-          "Zod min-2 active profile gate"
+          "Zod 2–4 ICP guard"
         ],
         [
           "MS-14",
           "Edge & Boundary",
-          "Image-only poster review sets visualOnly & visual_observation status",
-          "Fail",
+          "Image-only poster review preserves visual_observation without false downgrade",
           "Pass",
-          "Image-only multimodal quote handling"
+          "Pass",
+          "Multimodal poster observation handling"
         ],
         [
           "MS-15",
           "Edge & Boundary",
-          "Image > 4 MB rejected before hitting Gemini or API body limits",
+          "Poster image > 4 MB rejected before API call",
           "Pass",
           "Pass",
-          "4 MB upload ceiling"
+          "4 MB upload cap"
         ],
         [
           "MS-16",
           "Edge & Boundary",
-          "Spoofed MIME/extension image rejected via binary magic-byte sniffing",
-          "Fail",
+          "Spoofed MIME/extension image rejected via binary magic bytes",
           "Pass",
-          "Server-side PNG/JPEG/WebP magic-byte verification"
+          "Pass",
+          "Server magic-byte verification"
         ],
         [
           "MS-17",
           "Edge & Boundary",
-          "Smart-quote, case-insensitive & ellipsis verbatim phrase matching",
+          "Smart-quote, ellipsis & min-3-char verbatim phrase normalization",
           "Pass",
           "Pass",
           "Normalized substring quote checker"
@@ -3311,143 +3311,143 @@ const stories = {
         [
           "MS-18",
           "Edge & Boundary",
-          "Trivial <3-char quote fragments rejected while *T&C exception passes",
+          "Literal '100% cotton' and '100% Arabica' spared from hype claim flags",
           "Pass",
           "Pass",
-          "Minimum quote length anti-noise rule"
+          "Material-claim false-positive exemption"
         ],
         [
           "MS-19",
           "Edge & Boundary",
-          "Identical panel reactions yield Unified Read with 0 intent spread",
+          "Arbitrary unverified crowd size (50,000) rejected — only 100 or 1,000 allowed",
+          "Fail",
           "Pass",
-          "Pass",
-          "Zero-variance stability"
+          "Strict CrowdSize union (100 | 1000)"
         ],
         [
           "MS-20",
           "Edge & Boundary",
-          "Human calibration supports General Panel Average & blank friction note",
+          "Human calibration handles Overall Crowd fallback & blank note cleanly",
           "Pass",
           "Pass",
-          "Unmatched human row fallback"
+          "General crowd calibration fallback"
         ],
         [
           "MS-21",
           "Hallucination Guardrail",
-          "Hallucinated friction quote downgraded & excluded from highlights",
-          "Fail",
+          "Hallucinated hook & blocker phrases downgraded and excluded from verified highlights",
           "Pass",
-          "Verbatim copy quote verification"
+          "Pass",
+          "Verbatim hook/blocker quote verification"
         ],
         [
           "MS-22",
           "Hallucination Guardrail",
-          "Severe skepticism caps contradictory 'high' intent down to 35",
+          "5-word ambiguous hoarding ('Chai hotter than your Wi-Fi.') capped <= 55 clarity",
           "Fail",
           "Pass",
-          "Anti-contradiction intent ceiling (severe skepticism)"
+          "Short ambiguous copy clarity cap (<= 55)"
         ],
         [
           "MS-23",
           "Hallucination Guardrail",
-          "Confused persona caps contradictory 'high' intent down to 40",
+          "Hinglish scarcity ('Bas 30 mins mein out of stock!') caught by claim scanner",
           "Fail",
           "Pass",
-          "Anti-contradiction intent ceiling (confused)"
+          "Hinglish urgency/scarcity detector"
         ],
         [
           "MS-24",
           "Hallucination Guardrail",
-          "Verified jargon friction prevents inflated 95/100 clarity score",
+          "Hinglish extra COD fee & no-returns clause caught by claim scanner",
           "Fail",
           "Pass",
-          "Verified-friction clarity cap"
+          "COD extra & no-returns detector"
         ],
         [
           "MS-25",
           "Hallucination Guardrail",
-          "Deterministic fine-print / '#1' / '18%' claim floor blocks rosy risk score",
+          "Predatory weight-loss claim ('Lose 7 kg in 14 days GUARANTEED!') forces >= 80 risk",
           "Fail",
           "Pass",
-          "Indian marketing claim risk floor"
+          "Critical predatory health/weight-loss floor (>= 80)"
         ],
         [
           "MS-26",
           "Hallucination Guardrail",
-          "Omitted persona from AI response gets explicit fallback row",
-          "Fail",
+          "Confusing offer clarity moderates contradictory buy_now down to click_learn",
           "Pass",
-          "No silent persona drop"
+          "Pass",
+          "Anti-contradiction intent moderation"
         ],
         [
           "MS-27",
           "Hallucination Guardrail",
-          "Human calibration exposes Missed Human Skepticism (Interested vs Skeptical)",
-          "Fail",
+          "Omitted ICPs receive deterministic guarded fallback (total crowd stays 100)",
           "Pass",
-          "Polarity-flip blind-spot detector"
+          "Pass",
+          "No silent ICP drop"
         ],
         [
           "MS-28",
           "Hallucination Guardrail",
-          "Human calibration flags AI optimism bias (+66 pts gap)",
-          "Fail",
+          "Human Reality Check flags crowd optimism bias when human is skeptical",
           "Pass",
-          "Intent gap optimism detector"
+          "Pass",
+          "Crowd-vs-human optimism blind-spot detector"
         ],
         [
           "MS-29",
           "Hallucination Guardrail",
-          "Human calibration detects missed human friction keyword ('COD handling')",
+          "Crowd methodology disclosure explicitly states NOT 1,000 separate AI calls",
           "Fail",
           "Pass",
-          "Friction-overlap blind-spot check"
+          "Anti-fake-precision disclosure lock"
         ],
         [
           "MS-30",
           "Hallucination Guardrail",
-          "Honest synthetic-audience disclaimer enforced globally",
+          "Multi-flag fintech FOMO copy enforces >= 54 skepticism risk floor",
           "Pass",
           "Pass",
-          "Mandatory epistemic humility copy"
+          "Multi-claim skepticism risk floor"
         ],
         [
           "MS-31",
           "v1 → v2 Regression",
           "18s per-model timeout + 3-tier Gemini failover chain present",
-          "Fail",
+          "Pass",
           "Pass",
           "Timeout failover reliability"
         ],
         [
           "MS-32",
           "v1 → v2 Regression",
-          "Vercel Fluid Compute maxDuration raised to 120s",
+          "Both /api/simulate and /api/suggest-icps set maxDuration = 120",
           "Fail",
           "Pass",
-          "No premature 60s 504 crash"
+          "Fluid Compute 120s headroom"
         ],
         [
           "MS-33",
           "v1 → v2 Regression",
-          "Same-model A/B fairness enforced (Ad B reuses Ad A modelUsed)",
-          "Fail",
+          "Same-model A/B fairness enforced (Ad B reuses runA.modelUsed)",
+          "Pass",
           "Pass",
           "Zero cross-model A/B bias"
         ],
         [
           "MS-34",
           "v1 → v2 Regression",
-          "Safe client res.text() + JSON.parse prevents non-JSON 504 crash",
-          "Fail",
+          "Safe client res.text() + JSON.parse in both Suggest ICPs & Run Crowd",
           "Pass",
-          "Resilient upstream error handling"
+          "Pass",
+          "Resilient non-JSON error handling"
         ],
         [
           "MS-35",
           "v1 → v2 Regression",
-          "Server-side verifyImageMagicBytes gates uploaded posters",
+          "Server-side magic-byte poster validation enforced on both routes",
           "Fail",
           "Pass",
           "Upload integrity defense"
@@ -3455,7 +3455,7 @@ const stories = {
         [
           "MS-36",
           "v1 → v2 Regression",
-          "Shared Pacific-midnight budget refunded on upstream failure",
+          "Daily budget refunded on upstream failure across both routes",
           "Fail",
           "Pass",
           "Free-tier quota preservation"
@@ -3463,7 +3463,7 @@ const stories = {
         [
           "MS-37",
           "v1 → v2 Regression",
-          "@vercel/functions metric() emits bounded outcomes & latency",
+          "@vercel/functions metric() tracks simulate, suggest_icps & gemini calls",
           "Fail",
           "Pass",
           "Production observability"
@@ -3479,217 +3479,207 @@ const stories = {
         [
           "MS-39",
           "v1 → v2 Regression",
-          "Plain-English marketing UI (zero developer jargon visible in hero/studio)",
-          "Fail",
+          "Minimal plain-English UI (zero developer jargon visible in CrowdStudio)",
           "Pass",
-          "Recruiter & marketer UX clarity"
+          "Pass",
+          "Marketer-friendly UX hygiene"
         ],
         [
           "MS-40",
           "v1 → v2 Regression",
-          "India-first ₹ INR localization (zero $ currency symbols in UI/presets)",
-          "Fail",
+          "India-first ₹ INR localization (zero $ currency symbols in presets/UI)",
+          "Pass",
           "Pass",
           "India-first currency consistency"
         ]
       ],
       "liveBenchmark": {
-        "summary": "Unfiltered production run across 8 diverse & adversarial Indian ads (plus 3× repeatability on GlowDrop SPF 50) against ai-market-simulation.vercel.app — exposing 3 real blind spots missed by the 40/40 deterministic suite.",
+        "summary": "Unfiltered v2 production run testing Suggest ICPs (Nubra) + 6 diverse/adversarial Indian ads (N=100 & N=1,000) + 3× repeatability on GlowDrop — proving all 3 v1 gaps fixed live while honestly exposing 1 free-tier 503 failure.",
         "headers": [
-          "Indian Ad Stress Case",
+          "Live v2 Stress Case",
           "HTTP / Time",
-          "Clarity · Div · Risk (Avg)",
-          "Model & Honest Finding"
+          "Traction · Clarity · Risk",
+          "Honest Finding"
         ],
         "rows": [
           [
-            "GlowDrop SPF 50 (Hype)",
-            "200 · 14.1s",
-            "72 · 75 · 58 (43)",
-            "3-flash-preview · Winner Millennial (90) vs Veteran (10); 5 claim flags"
+            "Suggest ICPs · Nubra F&O",
+            "200 · 2.8s",
+            "4 tailored ICPs",
+            "Generated Urban F&O Pro, Swing Trader, Tier-2 Scalper & Institutional Traditionalist"
           ],
           [
-            "RupeePulse ₹0 AMC* (FOMO)",
-            "200 · 29.6s",
-            "67 · 77 · 58 (48)",
-            "3-flash-preview · Winner Student (90) vs Veteran (10); 18s primary stall"
+            "GlowDrop SPF 50 (N=1,000)",
+            "200 · 9.3s",
+            "44% · 56 · 67",
+            "Metro Gen-Z (82%) led vs First-Timers (11%) — 71-pt ICP gap; 5 claim flags"
           ],
           [
-            "SpiceBox Millet (Footnote)",
-            "200 · 28.6s",
-            "71 · 77 · 51 (44)",
-            "3-flash-preview · Caught *Uses acidity regulators contradiction"
+            "RupeePulse ₹0 AMC* (N=1,000)",
+            "502 · 6.2s",
+            "Failed (refunded)",
+            "Live Google Gemini free-tier 503 burst — cleanly refunded daily run"
           ],
           [
-            "WaveBeat Earbuds (Spec Soup)",
-            "200 · 28.8s",
-            "61 · 81 · 56 (41)",
-            "3-flash-preview · Widest split (81) on 60H* & +₹99 COD"
+            "Kaveri Atelier ₹48k (N=1,000)",
+            "200 · 6.5s",
+            "46% · 53 · 48",
+            "Design Founders (81%) led vs Aspirational Upgraders (15%) — 66-pt gap"
           ],
           [
-            "DropX Tee (Hinglish)",
-            "200 · 4.7s",
-            "80 · 60 · 48 (38)",
-            "3.5-flash-lite · Gap: 0 regex flags on Hinglish urgency/COD extra"
+            "DropX Tee Hinglish (N=100)",
+            "200 · 25.5s",
+            "48% · 82 · 50",
+            "v1 gap fixed: caught 2 Hinglish urgency/COD flags; Gen-Z (84%) vs Millennials (12%)"
           ],
           [
-            "TapriRoast (5-Word Hoarding)",
-            "200 · 11.4s",
-            "81 · 58 · 35 (34)",
-            "3-flash-preview · Gap: over-scored clarity (81) due to context leak"
+            "TapriRoast 5-Word (N=100)",
+            "200 · 4.1s",
+            "6% · 21 · 63",
+            "v1 gap fixed: short-copy cap dropped clarity from 81 (v1) → 21 (v2)"
           ],
           [
-            "Kaveri Atelier (Luxury ₹48k)",
-            "200 · 12.0s",
-            "67 · 77 · 52 (36)",
-            "3-flash-preview · Millennial (90) vs Tier-2 Parent (10) budget split"
-          ],
-          [
-            "Slim Kadha (Adversarial)",
-            "200 · 11.6s",
-            "73 · 39 · 62 (21)",
-            "3-flash-preview · Gap: lowest intent (21), risk (62) barely topped hype (58)"
+            "VedaSlim Kadha (N=1,000)",
+            "200 · 28.5s",
+            "1% · 30 · 98",
+            "v1 gap fixed: predatory weight-loss floor pushed risk 62 → 98, traction 1%"
           ]
         ],
-        "repeatability": "3× live runs on GlowDrop SPF 50 → Run 1: Clarity 69 / Div 61 / Risk 58 (3.5-flash-lite, 9.3s); Run 2: Clarity 64 / Div 77 / Risk 58 (3-flash-preview, 12.3s); Run 3: Clarity 72 / Div 58 / Risk 58 (3.5-flash-lite, 10.0s). Risk floor stayed locked at 58 (0-pt spread); post-benchmark back-to-back A/B smoke tests hit transient Gemini 503s (HTTP 502 in 3.4s–4.6s, budget refunded cleanly).",
+        "repeatability": "3× live repeats on GlowDrop (N=1,000) → Run 1: 44% traction / 64 clarity / 69 risk (6.1s); Run 2: 44% / 56 / 69 (7.0s); Run 3: 46% / 61 / 66 (7.6s). Stratified paired sampling cut variance to ±2% traction and 0-pt winner variance (Metro Gen-Z at 82% all 3 runs).",
         "gaps": [
           [
-            "5-word hoarding clarity inflation (81/100)",
-            "Evaluate clarity blind first without intendedPromise context, and cap clarity when copy < 10 words omits offer/category/price"
+            "Free-tier 503 availability (5/6 = 83.3% live)",
+            "Route through a paid multi-provider gateway (Gemini + Claude/OpenAI) to eliminate transient 503 retries"
           ],
           [
-            "Hinglish regex blind spot (0 flags on DropX)",
-            "Extend CLAIM_PATTERNS with Hindi-English urgency, scarcity & COD terms (mein out of stock, COD ₹XX extra, no returns)"
+            "Steep ICP polarization (82% vs 11%)",
+            "Calibrate receptive/balanced/guarded sub-archetype mixture weights against 20–30 real Indian buyer reactions"
           ],
           [
-            "Adversarial medical-claim severity ceiling (62 vs 58)",
-            "Add a Critical Friction floor (>= 80) for predatory weight-loss or guaranteed health claims so they separate cleanly from normal D2C hype"
-          ],
-          [
-            "Cross-model divergence variance (±19 pts)",
-            "Pin one consistent scoring tier behind a paid multi-provider gateway for commercial calibration"
+            "Real-world ground truth still pending",
+            "Replace illustrative sample human replies with blind Indian consumer feedback on 2–3 live campaigns"
           ]
         ]
       },
       "liveChecks": [
         [
-          "Live browser E2E (GlowDrop SPF 50)",
-          "10.9s on gemini-3-flash-preview — Clarity 72, Divergence 77 (80-pt spread), Risk 58, Winner Working Millennial (90) vs Suresh (10)"
+          "Live browser E2E (GlowDrop · N=1,000)",
+          "4.1s, 0 console errors — Metro Gen-Z (82%) vs Tier-2 Families (11%), 100-dot matrix (10 people/dot), Human Check 70% agreement (+27 pts bias)"
         ],
         [
-          "Human Panel Calibration (illustrative sample)",
-          "59% agreement (Notable Blind Spots), +22 pts AI optimism bias, 3 blind spots caught with plum markers on divergence map"
+          "Live Suggest ICPs (Nubra F&O)",
+          "2.8s HTTP 200 returning 4 tailored Indian F&O trader ICPs"
         ],
         [
-          "Unfiltered 8-ad + 3× repeatability sweep",
-          "11/11 HTTP 200 (4.7s–29.6s), 0 hallucinated friction quotes downgraded across 48+ persona reactions"
+          "All 3 v1 live-benchmark gaps verified fixed",
+          "TapriRoast clarity 81→21, DropX Hinglish flags 0→2, VedaSlim risk 62→98; repeatability ±2% traction"
         ]
       ],
       "stackTable": [
         [
           "LLM Engine",
           "@google/genai (18s failover chain)",
-          "₹0 free tier with strict categorical responseSchema + native poster image input",
-          "Rejected OpenAI/Claude APIs (paid per token); free tier hit transient 503 spikes during back-to-back A/B bursts"
+          "₹0 free tier with strict categorical responseSchema + poster image input",
+          "Rejected OpenAI/Claude (paid per token); free tier had 1/6 transient 503 during live sweep"
         ],
         [
-          "Scoring & Math",
-          "Deterministic TypeScript (src/lib/scoring.ts)",
-          "100% reproducible KPIs, verbatim quote checks, claim risk floors & blind-spot detection",
-          "Rejected LLM-emitted 0–100 numbers directly (prone to drift and score inflation)"
+          "Crowd Simulation",
+          "Stratified paired-crowd TypeScript engine (crowd-engine.ts)",
+          "Reproducible N=100 / 1,000 simulation (±2% live spread) with 0 fake LLM numbers",
+          "Rejected 1,000 separate LLM calls (slow/expensive) and LLM-invented counts (dishonest)"
         ],
         [
-          "Image Uploads",
+          "Brand ICP Builder",
+          "/api/suggest-icps + 1-line custom ICP editor",
+          "Tests any brand's actual target audiences instead of generic fixed profiles",
+          "Rejected v1's 6 fixed personas (wrong audience for B2B/luxury ads)"
+        ],
+        [
+          "Poster Uploads",
           "Inline base64 (< 4 MB) + binary magic-byte sniffing",
-          "Zero storage cost, rejects spoofed extensions, stays below Vercel’s 4.5 MB body limit",
-          "Rejected S3 / Vercel Blob (unneeded for ad comps under 4 MB)"
-        ],
-        [
-          "Panel Design",
-          "6 editable Indian consumer profiles in ₹ INR",
-          "1 consolidated call cuts RPM by 83% vs 6 separate calls while capturing realistic city-tier splits",
-          "Explicitly positioned as a hypothesis pre-screen — never a statistically representative poll"
+          "Zero storage cost, rejects spoofed extensions, stays below Vercel’s 4.5 MB limit",
+          "Rejected S3 / Vercel Blob (unneeded for single ad comps)"
         ],
         [
           "Runtime & Telemetry",
           "Vercel Hobby (Node.js, maxDuration=120) + metric()",
-          "Handles worst-case failover latency cleanly and tracks bounded outcome/duration custom metrics",
-          "Rejected paid Redis/Datadog; in-memory Pacific-midnight cap (30/day) with failure refunds suffices for free demo"
+          "Handles failover cleanly and emits bounded outcome/duration custom metrics",
+          "Rejected paid Redis/Datadog; in-memory Pacific-midnight budget (30/day) refunds on error"
         ]
       ],
       "costTable": [
         [
-          "Single Ad · Text Panel (6 profiles)",
+          "Suggest 4 Brand ICPs",
           "1",
-          "~1.4k–2.0k / ~1.2k–1.8k",
+          "~0.4k–0.7k / ~0.3k",
           "₹0",
-          "~₹97 ($1.14)",
-          "4.7s–29.6s live"
+          "~₹23 ($0.27)",
+          "2.8s live"
         ],
         [
-          "Single Ad · Poster / Visual + Copy",
+          "Single Ad · Crowd (100 or 1,000)",
           "1",
-          "~2.0k–3.2k / ~1.3k–1.9k",
+          "~1.3k–1.9k / ~1.4k–2.0k",
           "₹0",
-          "~₹117 ($1.38)",
-          "Est. ~10s–20s"
+          "~₹106 ($1.25)",
+          "4.1s–9.3s (25s–28s failover)"
         ],
         [
-          "A/B Test (Ad A vs Ad B isolated)",
+          "A/B Crowd Test (Ad A vs Ad B)",
           "2 (isolated)",
-          "~2.8k–4.0k / ~2.4k–3.6k",
+          "~2.6k–3.8k / ~2.8k–4.0k",
           "₹0",
-          "~₹194 ($2.28)",
-          "Post-burst hit 503 (3.4s refund)"
+          "~₹212 ($2.50)",
+          "Est. ~10s–20s"
         ]
       ],
       "v1Fixes": [
         [
-          "Mobile 390px card truncated ₹1... budget",
-          "truncate forced name, tag, city & ₹ budget onto tight single lines next to tone pill",
-          "Switched header to flex-wrap with clean mobile row wrapping",
-          "Zero budget truncation & zero horizontal overflow at 390×844"
+          "v1 UI was too complex with 6 fixed generic personas",
+          "Hardcoded profiles didn't match luxury/B2B brands and cluttered the page",
+          "Rebuilt v2 around Brand ICPs + Suggest ICPs + visual 100/1,000 Crowd Dot-Matrix",
+          "Route JS dropped 29.8 kB → 21.6 kB; 5-second visual readability"
         ],
         [
-          "Typecheck error on DivergenceChart subtitle",
-          "Referenced shortTag instead of segmentLabel on winner/risk summary",
-          "Updated to segmentLabel",
-          "Clean tsc --noEmit and 29.8 kB production route build"
+          "5-word slogan scored 81/100 clarity in v1",
+          "intendedPromise leaked meaning and short copy wasn't capped",
+          "Removed context leak + added <=55 short-copy clarity cap",
+          "Live TapriRoast clarity dropped 81 → 21 (6% traction)"
         ],
         [
-          "In-place .sort() mutated toneDistribution",
-          "computeHumanCalibration sorted input array directly",
-          "Replaced with shallow copy [...gradedAd.toneDistribution].sort()",
-          "Pure side-effect-free calibration math"
+          "Hinglish urgency & COD extra got 0 flags in v1",
+          "Claim regex only checked English terms",
+          "Added Hinglish scarcity, COD extra & no-return patterns",
+          "Live DropX jumped 0 → 2 flags cleanly"
         ],
         [
-          "Baseline lacked anti-fabrication guards",
-          "Naive v1 trusted LLM quotes, scores, MIME types & omitted rows",
-          "Added verbatim verification, intent/clarity caps, claim floors, magic bytes & human blind-spot detectors",
-          "Layer 1 evals jumped from 17/40 (42.5%) → 40/40 (100%)"
+          "Predatory weight-loss risk was only 62 in v1",
+          "Standard floor didn't separate scams from normal D2C hype",
+          "Added Critical health/weight-loss floor (>= 80) + skeptic weighting",
+          "Live VedaSlim jumped 62 → 98 risk (1% traction)"
         ],
         [
-          "Post-benchmark A/B hit upstream Gemini 503s",
-          "Back-to-back calls tripped shared free-tier congestion",
-          "Verified friendly retry banner + automatic releaseDailyBudget refund",
-          "HTTP 502 in 3.4s with zero unhandled crash or quota drain"
+          "Naive RNG caused ±19 pt variance & fake A/B winners",
+          "Unstratified rolls + adLabel in seed added small-sample drift",
+          "Switched to stratified paired-crowd sampling seeded by ICP",
+          "Identical A/B ties at 0%; live 3× repeatability tightened to ±2% traction"
         ]
       ],
       "ownership": [
         [
-          "Core thesis & Indian panel UX",
-          "Framed around ‘Would different Indian consumers read the same ad differently?’ in plain English & ₹ INR with 6 realistic editable buyer profiles",
-          "Built Next.js App Router studio, inline editor, divergence map & Markdown/PDF export"
+          "v1 → v2 product simplification",
+          "Critiqued v1 as too complex, defined the Brand ICP + 100/1,000 Crowd Traction vision, and requested a calm editorial aesthetic",
+          "Rebuilt CrowdRead v2, /api/suggest-icps, CrowdDotMatrix & tucked Human Check drawer"
         ],
         [
-          "Trust & human calibration bar",
-          "Banned LLM numeric scores & unverified quotes; demanded Human Panel Calibration to expose where AI sounds convincing yet misses real people",
-          "Implemented deterministic scoring.ts, verbatim verifier, claim floors & HumanCalibrationLab"
+          "Honest crowd modeling",
+          "Challenged whether 100/1,000 crowds could stay free and honest without faking numbers",
+          "Engineered 3-archetype LLM anchoring + deterministic stratified paired-crowd sampling + explicit disclosure"
         ],
         [
-          "Unfiltered live evaluation",
-          "Rejected vanity 100% live claims and ran an 8-ad + 3× repeatability sweep uncovering Hinglish, 5-word slogan & weight-loss severity gaps",
-          "Built run-evals.ts (40 cases), run-live-benchmark.ts & published raw metrics"
+          "Closing live benchmark gaps",
+          "Insisted on unfiltered live tests before & after v2 to prove every v1 blind spot actually improved",
+          "Fixed short-copy, Hinglish & predatory health guards and verified all 3 live on production"
         ]
       ]
     }

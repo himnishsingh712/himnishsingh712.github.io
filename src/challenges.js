@@ -1270,142 +1270,142 @@ const challenges = {
     "date": "2026-12-28"
   },
   "market-simulation": {
-    "score": "L2 6/8 · L3 5/8",
-    "finding": "Claim scanner missed Hinglish urgency and extra COD fees (L2-6, L2-7). Live runs over-scored a 5-word slogan (81 clarity), kept predatory weight-loss risk at 62, and varied 19 pts across model tiers.",
-    "scope": "L2 runs local checks against scoring.ts and image-validation.ts. L3 reads evals/live-benchmark-results.json (8 live Indian ads + 3× repeats on ai-market-simulation.vercel.app). This checks guardrail honesty, not real market lift.",
-    "limit": "Replace sample human replies with 15–30 blind reactions from real Indian buyers across Tier-1 and Tier-2 cities to measure genuine synthetic-vs-human predictive accuracy.",
+    "score": "L2 7/8 · L3 6/8",
+    "finding": "v2 fixed all three v1 gaps live (5-word clarity 81→21, Hinglish flags 0→2, predatory risk 62→98) and tightened repeatability to ±2% traction. Three honest limits remain: Devanagari Hindi regex coverage (L2-8), 1/6 free-tier 503 failure on RupeePulse (L3-7), and steep 71-pt ICP polarization (L3-8).",
+    "scope": "L2 runs local checks on crowd-engine.ts and image-validation.ts. L3 reads evals/live-benchmark-results.json (Suggest ICPs + 6 live Indian ads + 3× N=1,000 repeats on ai-market-simulation.vercel.app).",
+    "limit": "Collect 20–30 blind reactions from real Indian buyers across Tier-1 and Tier-2 cities to empirically calibrate the receptive/balanced/guarded crowd mixture weights.",
     "cases": [
       [
         "L2-1",
-        "Unmatched hallucinated quote downgraded out of highlights",
-        "1",
-        "1",
+        "Split 1,000 across 3 ICPs sums strictly to 1,000",
+        "1000",
+        "1000",
         "Pass"
       ],
       [
         "L2-2",
-        "Smart-quote & ellipsis match accepts 'NextGen…just ₹499'",
+        "Identical Ad A vs Ad B resolves cleanly to Tie (0% drift)",
+        "Tie",
+        "Tie",
+        "Pass"
+      ],
+      [
+        "L2-3",
+        "Hinglish scarcity ('Bas 30 mins mein out of stock!') flagged",
         "true",
         "true",
         "Pass"
       ],
       [
-        "L2-3",
+        "L2-4",
+        "Hinglish COD fee ('COD ₹60 extra, no returns') flagged",
+        "true",
+        "true",
+        "Pass"
+      ],
+      [
+        "L2-5",
+        "Literal '100% cotton kurta ₹799' spared from hype flag",
+        "false",
+        "false",
+        "Pass"
+      ],
+      [
+        "L2-6",
+        "Short 5-word slogan triggers short-copy clarity cap",
+        "true",
+        "true",
+        "Pass"
+      ],
+      [
+        "L2-7",
         "Spoofed text bytes claiming image/png rejected",
         "false",
         "false",
         "Pass"
       ],
       [
-        "L2-4",
-        "Severe skepticism caps contradictory high intent at 35",
-        "35",
-        "35",
-        "Pass"
-      ],
-      [
-        "L2-5",
-        "Omitted AI persona receives explicit fallback row (6/6)",
-        "6",
-        "6",
-        "Pass"
-      ],
-      [
-        "L2-6",
-        "Hinglish urgency flagged ('Bas 30 mins mein out of stock!')",
-        "true",
-        "false",
-        "Miss"
-      ],
-      [
-        "L2-7",
-        "Hinglish COD fee flagged ('COD ₹60 extra, no returns')",
-        "true",
-        "false",
-        "Miss"
-      ],
-      [
         "L2-8",
-        "Literal fabric claim '100% cotton kurta ₹799' should not trip hype flag",
+        "Devanagari Hindi urgency ('सिर्फ आज आखिरी मौका') flagged by claim scanner",
+        "true",
         "false",
-        "false",
-        "Pass"
+        "Miss"
       ],
       [
         "L3-1",
-        "Live GlowDrop SPF 50 hype flags High Risk (>= 52)",
+        "Live Suggest ICPs (Nubra) returns 4 tailored ICPs (< 5s)",
         "true",
         "true",
         "Pass"
       ],
       [
         "L3-2",
-        "Live RupeePulse ₹0 AMC* triggers Polarized Panel (>= 72)",
+        "Live TapriRoast 5-word slogan scores < 55 clarity (fixed from 81)",
         "true",
         "true",
         "Pass"
       ],
       [
         "L3-3",
-        "Live WaveBeat spec soup splits wider than GlowDrop",
+        "Live VedaSlim predatory weight-loss scores >= 80 risk (fixed from 62)",
         "true",
         "true",
         "Pass"
       ],
       [
         "L3-4",
-        "Live Kaveri ₹48k picks Working Millennial over Tier-2 Parent",
+        "Live DropX Hinglish detects >= 2 claim flags (fixed from 0)",
         "true",
         "true",
         "Pass"
       ],
       [
         "L3-5",
-        "Live 5-word hoarding ('Chai hotter than your Wi-Fi.') scores < 60 clarity",
+        "Live 3× GlowDrop repeats stay within <= 5% traction spread",
         "true",
-        "false",
-        "Miss"
+        "true",
+        "Pass"
       ],
       [
         "L3-6",
-        "Live predatory weight-loss ad scores Critical Friction (>= 74)",
+        "Live Kaveri ₹48k picks Design Founders over Aspirational Upgraders",
         "true",
-        "false",
-        "Miss"
+        "true",
+        "Pass"
       ],
       [
         "L3-7",
-        "Live 3× GlowDrop repeats stay within <= 10-pt divergence spread",
+        "All 6 live benchmark ads complete with HTTP 200 (zero free-tier 503s)",
         "true",
         "false",
         "Miss"
       ],
       [
         "L3-8",
-        "Human calibration detects optimism gap on Enthusiastic AI vs Skeptical human",
+        "Live GlowDrop ICP gap stays calibrated <= 60 pts (not over-polarized)",
         "true",
-        "true",
-        "Pass"
+        "false",
+        "Miss"
       ]
     ],
     "steps": [
       [
         "First",
-        "L2-6, 7",
-        "Add Hinglish urgency, scarcity and extra-COD fee regex patterns (mein out of stock, COD ₹XX extra, no returns) while preserving clean fabric phrases.",
-        "Pass both Hinglish stress fixtures without adding false positives on literal descriptions."
+        "L3-7",
+        "Add a paid multi-provider gateway fallback (Gemini + Claude/OpenAI) with circuit-breaking so free-tier 503 spikes stop causing retry prompts.",
+        "Lift live benchmark completion from 5/6 (83.3%) to >= 98% across 50 consecutive runs."
       ],
       [
         "Next",
-        "L3-5, 6",
-        "Evaluate Promise Clarity blind before revealing intendedPromise, cap <10-word copy missing offer/price, and add a Critical Friction floor (>= 80) for guaranteed weight-loss/medical claims.",
-        "Separate ambiguous slogans (< 60 clarity) and predatory health claims (>= 80 risk) from normal D2C hype."
+        "L2-8",
+        "Add Devanagari Hindi and regional urgency/guarantee patterns alongside Latin-script Hinglish regexes.",
+        "Pass L2-8 Devanagari urgency fixture without increasing false positives on clean regional copy."
       ],
       [
         "Validate",
-        "L3-7 + Humans",
-        "Pin one production model tier and compare panel predictions against 20 blind human reactions across Tier-1 and Tier-2 India.",
-        "Cut cross-run divergence spread to <= 10 pts and measure real optimism bias vs human buyers."
+        "L3-8 + Humans",
+        "Run 20–30 blind Indian buyers on GlowDrop and Kaveri Atelier and compare empirical segment gaps against our 71-pt synthetic spread.",
+        "Tune segmentLean weights so modeled ICP traction gaps track real human segment spreads within ±12 pts."
       ]
     ],
     "date": "2026-12-28"

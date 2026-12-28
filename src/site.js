@@ -181,10 +181,10 @@ function show(id,trigger){
     }
     const group=title=>create(copy,'h3',title,{className:'noteGroup'})
     group('Build diaries')
-    note('AI Market Simulation · When a 5-word chai slogan fooled the panel',[
-      'I built PulsePanel India to answer a simple marketing question in Indian Rupees (₹): would a Tier-1 Gen-Z buyer, a Tier-2 parent, a working millennial and a skeptical veteran read the same ad differently? Every numeric score and verbatim phrase check runs deterministically in TypeScript, never invented by the model.',
-      'Adding Human Panel Calibration changed how honest the tool feels. On the live GlowDrop SPF 50 test, sample human replies hit 59% agreement with a +22-point AI optimism bias and three explicit blind spots — reminding marketers not to treat synthetic personas as real research.',
-      'The unfiltered 8-ad live stress test caught three flaws my 40/40 deterministic suite missed: a 5-word slogan (“Chai hotter than your Wi-Fi.”) scored 81/100 clarity because I passed the intended promise in context, Hinglish urgency/COD lines slipped past English regexes, and a predatory weight-loss claim barely scored higher risk than normal skincare hype (62 vs 58).'
+    note('AI Market Simulation · Cutting a complex v1 into Brand ICP Crowds',[
+      'My first version forced six fixed generic Indian profiles and dense KPI cards onto every ad. Stepping back, a real brand manager wants something much simpler: drop your ad, enter or auto-suggest your brand’s own Ideal Customer Profiles, and watch a crowd of 100 or 1,000 people split by traction.',
+      'To keep 1,000-person crowds honest and ₹0 without running 1,000 slow API calls or faking numbers, one structured Gemini call evaluates three real archetypes per ICP (Eager, Pragmatic, Skeptical) while a deterministic stratified TypeScript engine models the paired crowd — with that method disclosed right under the dot matrix.',
+      'Re-testing live verified all three v1 blind spots fixed (a 5-word chai slogan fell from 81 to 21 clarity, Hinglish urgency/COD fees jumped from 0 to 2 flags, predatory weight-loss risk climbed from 62 to 98) and tightened 3× repeatability on N=1,000 from ±19 pts down to ±2% traction.'
     ],'market-simulation')
     note('Agentic Commerce · From USD sliders to an Indian D2C URL checkup',[
       'My first version opened with dollar sliders, technical rubric labels and dark Schema.org JSON-LD boxes. When I stepped back as a marketer, it read like an engineer’s console rather than a tool an Indian brand manager would actually try.',
