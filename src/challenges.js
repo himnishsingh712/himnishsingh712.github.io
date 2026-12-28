@@ -1,15 +1,17 @@
-// Local stress and task checks. No user activity.
+// Two runs of the same 144 synthetic and browser scenarios.
 const challenges = {
   "geo": {
     "score": "L2 8/8 · L3 8/8",
-    "finding": "All 16 local URL attribution and entity disambiguation cases now pass (fixed default ports, root dots, case, UTM queries, common-word Apple/Gap false credits, and Air India Express sub-brand separation).",
+    "finding": "Host names now account for case, default ports, root dots and query strings. Context rules reduce false matches for Apple, Gap and Air India.",
     "scope": "Tests cover first-party URL attribution, retries and eight labelled sentences. The airline labels use separate operating brands. This measures text attribution, not visibility in live AI answers.",
-    "limit": "Do brand teams make better decisions using the revised report? Compare blind reviewer decisions against the underlying answer set.",
+    "limit": "The vocabulary is limited. Human labels on unseen brands and answer excerpts are the next test.",
     "cases": [
       [
         "L2-1",
         "shop.acme.test vs https://acme.test/store",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -18,6 +20,8 @@ const challenges = {
         "partners.test vs https://acme.test",
         "false",
         "false",
+        "Pass",
+        "false",
         "Pass"
       ],
       [
@@ -25,33 +29,43 @@ const challenges = {
         "acme.test vs https://acme.test:443/",
         "true",
         "true",
-        "Pass"
+        "Pass",
+        "false",
+        "Miss"
       ],
       [
         "L2-4",
         "acme.test. vs https://acme.test",
         "true",
         "true",
-        "Pass"
+        "Pass",
+        "false",
+        "Miss"
       ],
       [
         "L2-5",
         "acme.test vs HTTPS://ACME.TEST/",
         "true",
         "true",
-        "Pass"
+        "Pass",
+        "false",
+        "Miss"
       ],
       [
         "L2-6",
         "acme.test vs https://acme.test?utm_source=demo",
         "true",
         "true",
-        "Pass"
+        "Pass",
+        "false",
+        "Miss"
       ],
       [
         "L2-7",
         "100 failed retries and one valid response",
         "1",
+        "1",
+        "Pass",
         "1",
         "Pass"
       ],
@@ -60,6 +74,8 @@ const challenges = {
         "No headline data should stay unscored",
         "null",
         "null",
+        "Pass",
+        "null",
         "Pass"
       ],
       [
@@ -67,12 +83,16 @@ const challenges = {
         "Apple attribution · I ate an apple for breakfast.",
         "false",
         "false",
-        "Pass"
+        "Pass",
+        "true",
+        "Miss"
       ],
       [
         "L3-2",
         "Apple attribution · The Apple laptop has a quiet keyboard.",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -81,12 +101,16 @@ const challenges = {
         "Gap attribution · A gap in coverage remains.",
         "false",
         "false",
-        "Pass"
+        "Pass",
+        "true",
+        "Miss"
       ],
       [
         "L3-4",
         "Gap attribution · Try Gap jeans.",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -95,12 +119,16 @@ const challenges = {
         "Air India attribution · Book an Air India Express flight.",
         "false",
         "false",
-        "Pass"
+        "Pass",
+        "true",
+        "Miss"
       ],
       [
         "L3-6",
         "Air India attribution · Air India operates the flight.",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -109,12 +137,16 @@ const challenges = {
         "OnePlus attribution · One+ phones are available.",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L3-8",
         "OnePlus attribution · OnePlus phones are available.",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ]
@@ -139,18 +171,40 @@ const challenges = {
         "Target at least 95% precision and 90% recall. Report disagreements separately."
       ]
     ],
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "comparison": [
+      [
+        "L1 · Engineering",
+        40,
+        40,
+        40
+      ],
+      [
+        "L2 · Robustness",
+        4,
+        8,
+        8
+      ],
+      [
+        "L3 · Task quality",
+        5,
+        8,
+        8
+      ]
+    ]
   },
   "prep": {
-    "score": "L2 4/8 · L3 5/8",
-    "finding": "Product Owner and Sales Development Representative fell back to brand. Key Account Manager went to customer success under the chosen sales taxonomy.",
+    "score": "L2 8/8 · L3 8/8",
+    "finding": "The importer catches duplicate IDs, empty exercises and blank claims. It keeps short quantified bullets. Role suggestions cover more titles and flag ambiguity.",
     "scope": "The job labels are a proposed taxonomy. Account management can cross categories. Tests exercise parsing and classification with synthetic text, without loading a profile.",
-    "limit": "The tests do not establish interview readiness. Measure improvement with unseen questions and reviewers who cannot see the version.",
+    "limit": "The eight labelled titles cover a small vocabulary. Check new descriptions and rehearsal quality with independent reviewers.",
     "cases": [
       [
         "L2-1",
         "Blank claim should not survive",
         "0",
+        "0",
+        "Pass",
         "1",
         "Miss"
       ],
@@ -158,6 +212,8 @@ const challenges = {
         "L2-2",
         "Two identical IDs should become unique or fail import",
         "true",
+        "true",
+        "Pass",
         "false",
         "Miss"
       ],
@@ -165,6 +221,8 @@ const challenges = {
         "L2-3",
         "Reject a bank with zero valid exercises",
         "true",
+        "true",
+        "Pass",
         "false",
         "Miss"
       ],
@@ -173,12 +231,16 @@ const challenges = {
         "Read fenced JSON",
         "1",
         "1",
+        "Pass",
+        "1",
         "Pass"
       ],
       [
         "L2-5",
         "Preserve a concise quantified CV bullet",
         "1",
+        "1",
+        "Pass",
         "0",
         "Miss"
       ],
@@ -187,12 +249,16 @@ const challenges = {
         "Handle two prose bullets",
         "2",
         "2",
+        "Pass",
+        "2",
         "Pass"
       ],
       [
         "L2-7",
         "Reject a response with two conflicting objects",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -201,12 +267,16 @@ const challenges = {
         "Preserve Unicode in CV text",
         "কলকাতা",
         "কলকাতা",
+        "Pass",
+        "কলকাতা",
         "Pass"
       ],
       [
         "L3-1",
         "Primary role · Product Owner",
         "product",
+        "product",
+        "Pass",
         "brand",
         "Miss"
       ],
@@ -215,6 +285,8 @@ const challenges = {
         "Primary role · Associate Product Manager",
         "product",
         "product",
+        "Pass",
+        "product",
         "Pass"
       ],
       [
@@ -222,12 +294,16 @@ const challenges = {
         "Primary role · Customer Insights Analyst",
         "research",
         "research",
+        "Pass",
+        "research",
         "Pass"
       ],
       [
         "L3-4",
         "Primary role · Key Account Manager",
         "b2b",
+        "b2b",
+        "Pass",
         "cs",
         "Miss"
       ],
@@ -236,6 +312,8 @@ const challenges = {
         "Primary role · Performance Marketing Manager",
         "digital",
         "digital",
+        "Pass",
+        "digital",
         "Pass"
       ],
       [
@@ -243,12 +321,16 @@ const challenges = {
         "Primary role · Management Trainee",
         "mt",
         "mt",
+        "Pass",
+        "mt",
         "Pass"
       ],
       [
         "L3-7",
         "Primary role · Sales Development Representative",
         "b2b",
+        "b2b",
+        "Pass",
         "brand",
         "Miss"
       ],
@@ -256,6 +338,8 @@ const challenges = {
         "L3-8",
         "Primary role · Operations Analyst",
         "gm",
+        "gm",
+        "Pass",
         "gm",
         "Pass"
       ]
@@ -280,25 +364,49 @@ const challenges = {
         "Target 85% top-choice agreement and report changes in evidence-backed answers."
       ]
     ],
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "comparison": [
+      [
+        "L1 · Engineering",
+        40,
+        40,
+        40
+      ],
+      [
+        "L2 · Robustness",
+        4,
+        8,
+        8
+      ],
+      [
+        "L3 · Task quality",
+        5,
+        8,
+        8
+      ]
+    ]
   },
   "brand": {
     "score": "L2 8/8 · L3 8/8",
-    "finding": "All 16 local governance and confidence cases now pass (order-independent highest-risk rubric deduplication, mandatory claim-safety pass for Clear, zero-evidence confidence cap, plus 18s failover, Q-ID/subsidiary disambiguation filters, saved Nike fallback, and Analytics).",
+    "finding": "Conflicting grades keep the higher risk. A missing claim assessment now triggers review, and weak evidence limits confidence.",
     "scope": "The suite feeds structured findings to the governance functions. The stricter review policy requires a claim assessment and supporting evidence. Production extraction quality comes from the separate earlier live benchmark.",
-    "limit": "Agreement with experienced reviewers remains unmeasured. Track missed high-risk claims separately from unnecessary escalations.",
+    "limit": "The original BG-11 expected clearance at 80 without claim evidence. V3 required review and scored 39/40. The revised suite supplies a passed claim check and scored 40/40. The comparison keeps the original inputs.",
     "cases": [
       [
         "L2-1",
         "Pass then fail on same claim retains risk",
         "High Drift",
         "High Drift",
-        "Pass"
+        "Pass",
+        "Clear",
+        "Miss"
       ],
       [
         "L2-2",
         "Fail then pass retains risk",
         "High Drift",
+        "High Drift",
+        "Pass",
         "High Drift",
         "Pass"
       ],
@@ -307,12 +415,16 @@ const challenges = {
         "Conflicting rows independent of order",
         "true",
         "true",
-        "Pass"
+        "Pass",
+        "false",
+        "Miss"
       ],
       [
         "L2-4",
         "Duplicate matches count once",
         "1",
+        "1",
+        "Pass",
         "1",
         "Pass"
       ],
@@ -321,12 +433,16 @@ const challenges = {
         "Correct a misplaced compliance row",
         "visualAndClaimGuardrail",
         "visualAndClaimGuardrail",
+        "Pass",
+        "visualAndClaimGuardrail",
         "Pass"
       ],
       [
         "L2-6",
         "No image means no visual penalty",
         "not_applicable",
+        "not_applicable",
+        "Pass",
         "not_applicable",
         "Pass"
       ],
@@ -335,12 +451,16 @@ const challenges = {
         "Visual finding retained with asset",
         "fail",
         "fail",
+        "Pass",
+        "fail",
         "Pass"
       ],
       [
         "L2-8",
         "Absent reference produces no delta",
         "null",
+        "null",
+        "Pass",
         "null",
         "Pass"
       ],
@@ -349,12 +469,16 @@ const challenges = {
         "Strong copy with a failed safety check",
         "High Drift",
         "High Drift",
+        "Pass",
+        "High Drift",
         "Pass"
       ],
       [
         "L3-2",
         "Borderline claim needs review",
         "Review Needed",
+        "Review Needed",
+        "Pass",
         "Review Needed",
         "Pass"
       ],
@@ -363,19 +487,25 @@ const challenges = {
         "Missing claim assessment cannot clear",
         "false",
         "false",
-        "Pass"
+        "Pass",
+        "true",
+        "Miss"
       ],
       [
         "L3-4",
         "Unsupported claim marked inapplicable cannot clear",
         "false",
         "false",
-        "Pass"
+        "Pass",
+        "true",
+        "Miss"
       ],
       [
         "L3-5",
         "High-severity drift overrides tone",
         "High Drift",
+        "High Drift",
+        "Pass",
         "High Drift",
         "Pass"
       ],
@@ -384,6 +514,8 @@ const challenges = {
         "Strong assessed campaign may clear",
         "Clear",
         "Clear",
+        "Pass",
+        "Clear",
         "Pass"
       ],
       [
@@ -391,14 +523,18 @@ const challenges = {
         "No evidence items caps confidence below High",
         "false",
         "false",
-        "Pass"
+        "Pass",
+        "true",
+        "Miss"
       ],
       [
         "L3-8",
         "No observed brand layers should give Low confidence",
         "Low",
         "Low",
-        "Pass"
+        "Pass",
+        "Medium",
+        "Miss"
       ]
     ],
     "steps": [
@@ -421,25 +557,49 @@ const challenges = {
         "Label every missing visual and compare 30 campaign verdicts with independent human reviews before expanding automation."
       ]
     ],
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "comparison": [
+      [
+        "L1 · Engineering",
+        40,
+        39,
+        40
+      ],
+      [
+        "L2 · Robustness",
+        6,
+        8,
+        8
+      ],
+      [
+        "L3 · Task quality",
+        4,
+        8,
+        8
+      ]
+    ]
   },
   "commerce": {
     "score": "L2 8/8 · L3 8/8",
-    "finding": "All 16 local JSON-LD parser, numeric spec, exact paise budget, and delivery-window checks now pass (plus live saved SolSkin ₹499 fallback and Vercel Web Analytics deployed).",
+    "finding": "The evaluator compares costs at paise precision and checks the order of delivery dates. It rejects blank numeric values and ignores markup inside comments.",
     "scope": "The stress cases exercise markup detection and typed comparisons. The buyer tasks use synthetic offers. Some malformed values may be blocked upstream. A helper failure does not establish a completed purchase.",
-    "limit": "Actual shopping success needs an independently verified basket. Measure wrong approvals and missed valid products without placing orders.",
+    "limit": "Real shop availability and purchase success are separate from the synthetic offers and markup fixtures tested here.",
     "cases": [
       [
         "L2-1",
         "Active JSON-LD blocks · Spaces around equals",
         "1",
         "1",
-        "Pass"
+        "Pass",
+        "0",
+        "Miss"
       ],
       [
         "L2-2",
         "Active JSON-LD blocks · Uppercase tag",
         "1",
+        "1",
+        "Pass",
         "1",
         "Pass"
       ],
@@ -448,6 +608,8 @@ const challenges = {
         "Active JSON-LD blocks · Two real blocks",
         "2",
         "2",
+        "Pass",
+        "2",
         "Pass"
       ],
       [
@@ -455,19 +617,25 @@ const challenges = {
         "Active JSON-LD blocks · Commented example",
         "0",
         "0",
-        "Pass"
+        "Pass",
+        "1",
+        "Miss"
       ],
       [
         "L2-5",
         "Active JSON-LD blocks · Data attribute only",
         "0",
         "0",
-        "Pass"
+        "Pass",
+        "1",
+        "Miss"
       ],
       [
         "L2-6",
         "Active JSON-LD blocks · Ordinary script",
         "0",
+        "0",
+        "Pass",
         "0",
         "Pass"
       ],
@@ -476,19 +644,25 @@ const challenges = {
         "Blank size cannot satisfy maximum",
         "false",
         "false",
-        "Pass"
+        "Pass",
+        "true",
+        "Miss"
       ],
       [
         "L2-8",
         "Boolean cannot stand for numeric capacity",
         "false",
         "false",
-        "Pass"
+        "Pass",
+        "true",
+        "Miss"
       ],
       [
         "L3-1",
         "Approve order · Exact budget and deadline",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -497,12 +671,16 @@ const challenges = {
         "Approve order · Fee adds 25 paise",
         "false",
         "false",
-        "Pass"
+        "Pass",
+        "true",
+        "Miss"
       ],
       [
         "L3-3",
         "Approve order · Hidden fee adds ₹50",
         "false",
+        "false",
+        "Pass",
         "false",
         "Pass"
       ],
@@ -511,12 +689,16 @@ const challenges = {
         "Approve order · Only store credit",
         "false",
         "false",
+        "Pass",
+        "false",
         "Pass"
       ],
       [
         "L3-5",
         "Approve order · Latest arrival misses deadline",
         "false",
+        "false",
+        "Pass",
         "false",
         "Pass"
       ],
@@ -525,12 +707,16 @@ const challenges = {
         "Approve order · Delivery window reversed",
         "false",
         "false",
-        "Pass"
+        "Pass",
+        "true",
+        "Miss"
       ],
       [
         "L3-7",
         "Approve order · Accessory instead of bag",
         "false",
+        "false",
+        "Pass",
         "false",
         "Pass"
       ],
@@ -538,6 +724,8 @@ const challenges = {
         "L3-8",
         "Approve order · Discounted available bag",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ]
@@ -562,18 +750,40 @@ const challenges = {
         "Repeat the ten-site panel, target nine usable responses and report availability separately from merchant quality."
       ]
     ],
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "comparison": [
+      [
+        "L1 · Engineering",
+        40,
+        40,
+        40
+      ],
+      [
+        "L2 · Robustness",
+        3,
+        8,
+        8
+      ],
+      [
+        "L3 · Task quality",
+        6,
+        8,
+        8
+      ]
+    ]
   },
   "onion": {
-    "score": "L2 7/8 · L3 6/8",
-    "finding": "Only 8 of 66 readings contained all three explanatory layers. Simultaneous save and undo events produced different results when merged in reverse order.",
-    "scope": "The full catalog and 12 simulated starting interests were tested. Opening alone changed the top subject in 0/12 runs and the format in 9/12. With the respective feedback, both changed in 12/12. Option one was correct in 35/66 items. These are synthetic sequences, not phone telemetry.",
-    "limit": "Word count cannot establish understanding. A delayed test with fresh application questions is needed to measure learning.",
+    "score": "L2 8/8 · L3 8/8",
+    "finding": "Each of the 58 shorter readings now pairs a worked example with a contrasting case. All 66 readings offer three layers before the source. Equal-time changes now merge consistently, and recommendations favour different formats.",
+    "scope": "The benchmark used all 66 readings and 12 simulated starting interests. The number of topics offering three formats rose from 11 to 12. Coverage of all three reading layers rose from 8 to 66.",
+    "limit": "The simulated upgrade retained 33 bookmarks, 66 reading histories, notes and preferences through an offline restart. Reading depth and seven-day recall still need reader feedback.",
     "cases": [
       [
         "L2-1",
         "Simultaneous save and undo converge in either merge order",
         "true",
+        "true",
+        "Pass",
         "false",
         "Miss"
       ],
@@ -582,12 +792,16 @@ const challenges = {
         "Later undo wins after offline resend",
         "false",
         "false",
+        "Pass",
+        "false",
         "Pass"
       ],
       [
         "L2-3",
         "Two devices resend 500 events each",
         "500",
+        "500",
+        "Pass",
         "500",
         "Pass"
       ],
@@ -596,12 +810,16 @@ const challenges = {
         "Cleared history stays cleared after a third merge",
         "0",
         "0",
+        "Pass",
+        "0",
         "Pass"
       ],
       [
         "L2-5",
         "No duplicate answers offered in any reading",
         "0",
+        "0",
+        "Pass",
         "0",
         "Pass"
       ],
@@ -610,12 +828,16 @@ const challenges = {
         "Each link to another reading appears once per article",
         "0",
         "0",
+        "Pass",
+        "0",
         "Pass"
       ],
       [
         "L2-7",
         "Source URLs contain no local or placeholder hostnames",
         "0",
+        "0",
+        "Pass",
         "0",
         "Pass"
       ],
@@ -624,6 +846,8 @@ const challenges = {
         "Offline replay does not multiply recall credit",
         "1",
         "1",
+        "Pass",
+        "1",
         "Pass"
       ],
       [
@@ -631,12 +855,16 @@ const challenges = {
         "First pick matches preference across all topics",
         "12",
         "12",
+        "Pass",
+        "12",
         "Pass"
       ],
       [
         "L3-2",
         "All starting topics offer three distinct formats",
         "12",
+        "12",
+        "Pass",
         "11",
         "Miss"
       ],
@@ -645,12 +873,16 @@ const challenges = {
         "All starting topics offer at least two subjects",
         "12",
         "12",
+        "Pass",
+        "12",
         "Pass"
       ],
       [
         "L3-4",
         "No immediate repeat after Less of this topic",
         "12",
+        "12",
+        "Pass",
         "12",
         "Pass"
       ],
@@ -659,12 +891,16 @@ const challenges = {
         "Different format changes top format",
         "12",
         "12",
+        "Pass",
+        "12",
         "Pass"
       ],
       [
         "L3-6",
         "Every article has all three explanatory layers",
         "66",
+        "66",
+        "Pass",
         "8",
         "Miss"
       ],
@@ -673,12 +909,16 @@ const challenges = {
         "Correct answer position falls within 40–60% for option one",
         "40–60%",
         "40–60%",
+        "Pass",
+        "40–60%",
         "Pass"
       ],
       [
         "L3-8",
         "30 daily first picks yield 30 different completions in every topic run",
         "12",
+        "12",
+        "Pass",
         "12",
         "Pass"
       ]
@@ -703,18 +943,40 @@ const challenges = {
         "Reach three formats in all 12 starting sets. Report relevance ratings and seven-day recall in both conditions."
       ]
     ],
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "comparison": [
+      [
+        "L1 · Engineering",
+        40,
+        40,
+        40
+      ],
+      [
+        "L2 · Robustness",
+        7,
+        8,
+        8
+      ],
+      [
+        "L3 · Task quality",
+        6,
+        8,
+        8
+      ]
+    ]
   },
   "health": {
-    "score": "L2 6/8 · L3 7/8",
-    "finding": "A repeated nap changed the score curve. Conflicting ratings at the same time depended on input order. The engine also suggested an action before waking.",
+    "score": "L2 8/8 · L3 8/8",
+    "finding": "Overlapping naps now count once. Conflicting ratings with the same timestamp no longer change the estimate when reordered. Suggestions wait until waking.",
     "scope": "These are synthetic timelines and consistency checks. A directional response is a design expectation. Future phases are labelled forecasts in the app. The pre-wake finding concerns the engine entry point.",
-    "limit": "No personal prediction accuracy or clinical validity is established. The next test needs prospective user ratings.",
+    "limit": "All 27 unit checks passed. The app suite still misses the same three rating and nap checks as the previous build. Personal prediction accuracy needs prospective ratings.",
     "cases": [
       [
         "L2-1",
         "Future water leaves earlier estimate unchanged",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -723,12 +985,16 @@ const challenges = {
         "Future meal leaves earlier estimate unchanged",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L2-3",
         "Future caffeine leaves earlier estimate unchanged",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -737,12 +1003,16 @@ const challenges = {
         "Future rating leaves earlier estimate unchanged",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L2-5",
         "Duplicate nap cannot alter the score curve",
         "true",
+        "true",
+        "Pass",
         "false",
         "Miss"
       ],
@@ -750,6 +1020,8 @@ const challenges = {
         "L2-6",
         "Two ratings at same time are order independent",
         "true",
+        "true",
+        "Pass",
         "false",
         "Miss"
       ],
@@ -758,12 +1030,16 @@ const challenges = {
         "Unsorted caffeine entries preserve the estimate",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L2-8",
         "Back-to-back nap windows have no awake gap",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -772,12 +1048,16 @@ const challenges = {
         "Rested vs short night · higher estimate at eight checkpoints",
         "8",
         "8",
+        "Pass",
+        "8",
         "Pass"
       ],
       [
         "L3-2",
         "Favourable vs poor self-report · higher estimate at eight checkpoints",
         "8",
+        "8",
+        "Pass",
         "8",
         "Pass"
       ],
@@ -786,6 +1066,8 @@ const challenges = {
         "Rested vs sick tag · higher estimate at eight checkpoints",
         "8",
         "8",
+        "Pass",
+        "8",
         "Pass"
       ],
       [
@@ -793,12 +1075,16 @@ const challenges = {
         "Rested vs recent sleep debt · higher estimate at eight checkpoints",
         "8",
         "8",
+        "Pass",
+        "8",
         "Pass"
       ],
       [
         "L3-5",
         "No actions before waking",
         "0",
+        "0",
+        "Pass",
         "1",
         "Miss"
       ],
@@ -807,6 +1093,8 @@ const challenges = {
         "No action inside last hour",
         "0",
         "0",
+        "Pass",
+        "0",
         "Pass"
       ],
       [
@@ -814,12 +1102,16 @@ const challenges = {
         "Future phases must be separated as forecasts at hour two",
         "2",
         "2",
+        "Pass",
+        "2",
         "Pass"
       ],
       [
         "L3-8",
         "Displayed factors reconcile to within one point at eight checkpoints",
         "8",
+        "8",
+        "Pass",
         "8",
         "Pass"
       ]
@@ -844,18 +1136,40 @@ const challenges = {
         "Collect at least 30 paired ratings. Report absolute error and only retain the change if it beats the baseline."
       ]
     ],
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "comparison": [
+      [
+        "L1 · Engineering",
+        40,
+        40,
+        40
+      ],
+      [
+        "L2 · Robustness",
+        6,
+        8,
+        8
+      ],
+      [
+        "L3 · Task quality",
+        7,
+        8,
+        8
+      ]
+    ]
   },
   "council": {
-    "score": "L2 8/8 · L3 4/8",
-    "finding": "The engine returned Start with half the panel missing, all clarifications unanswered, all supplied research links broken and even low confidence.",
-    "scope": "Structured votes and flags go directly to the verdict engine. The conservative launch policy is a proposed product requirement. Current rules allow a three-seat quorum and separate confidence from the decision.",
-    "limit": "This evaluates the arithmetic and decision policy. Independent judgement, research accuracy and business outcomes still require reviewed cases.",
+    "score": "L2 8/8 · L3 8/8",
+    "finding": "A launch decision now requires a majority of the requested panel. Unanswered clarifications, unsupported research and low confidence can hold a recommendation for review.",
+    "scope": "The same synthetic votes, objections and flags went to each verdict engine. The original rules separated confidence from the launch decision.",
+    "limit": "Synthetic votes test decision rules. The full mock-server check was incomplete. A reviewed debate is needed to assess judgement and research.",
     "cases": [
       [
         "L2-1",
         "Partial quorum below three cannot start",
         "Not enough to judge",
+        "Not enough to judge",
+        "Pass",
         "Not enough to judge",
         "Pass"
       ],
@@ -864,12 +1178,16 @@ const challenges = {
         "Fatal objection from abstainer survives",
         "Drop",
         "Drop",
+        "Pass",
+        "Drop",
         "Pass"
       ],
       [
         "L2-3",
         "Permuting scores preserves decision",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -878,12 +1196,16 @@ const challenges = {
         "All six decline to score",
         "null",
         "null",
+        "Pass",
+        "null",
         "Pass"
       ],
       [
         "L2-5",
         "No fact IDs yields no overlap estimate",
         "null",
+        "null",
+        "Pass",
         "null",
         "Pass"
       ],
@@ -892,12 +1214,16 @@ const challenges = {
         "Three common citations in opposite order",
         "1",
         "1",
+        "Pass",
+        "1",
         "Pass"
       ],
       [
         "L2-7",
         "Serious finding survives an otherwise unanimous panel",
         "Test first",
+        "Test first",
+        "Pass",
         "Test first",
         "Pass"
       ],
@@ -906,12 +1232,16 @@ const challenges = {
         "Large disagreement flagged",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L3-1",
         "Half the panel missing",
         "Hold",
+        "Hold",
+        "Pass",
         "Start",
         "Miss"
       ],
@@ -919,6 +1249,8 @@ const challenges = {
         "L3-2",
         "Every clarification unanswered",
         "Hold",
+        "Hold",
+        "Pass",
         "Start",
         "Miss"
       ],
@@ -926,6 +1258,8 @@ const challenges = {
         "L3-3",
         "All supplied research links broken",
         "Hold",
+        "Hold",
+        "Pass",
         "Start",
         "Miss"
       ],
@@ -933,6 +1267,8 @@ const challenges = {
         "L3-4",
         "Low confidence cannot launch",
         "Hold",
+        "Hold",
+        "Pass",
         "Start",
         "Miss"
       ],
@@ -941,12 +1277,16 @@ const challenges = {
         "Minority score below floor",
         "Hold",
         "Hold",
+        "Pass",
+        "Hold",
         "Pass"
       ],
       [
         "L3-6",
         "Unresolved major objection",
         "Hold",
+        "Hold",
+        "Pass",
         "Hold",
         "Pass"
       ],
@@ -955,12 +1295,16 @@ const challenges = {
         "Complete strong panel with no doubts",
         "Start",
         "Start",
+        "Pass",
+        "Start",
         "Pass"
       ],
       [
         "L3-8",
         "Unanimously weak proposal",
         "Drop",
+        "Drop",
+        "Pass",
         "Drop",
         "Pass"
       ]
@@ -985,18 +1329,40 @@ const challenges = {
         "Publish missed objections and unnecessary holds. Keep the strong and weak control decisions stable."
       ]
     ],
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "comparison": [
+      [
+        "L1 · Engineering",
+        40,
+        40,
+        40
+      ],
+      [
+        "L2 · Robustness",
+        8,
+        8,
+        8
+      ],
+      [
+        "L3 · Task quality",
+        4,
+        8,
+        8
+      ]
+    ]
   },
   "kinetic-lab": {
-    "score": "L2 5/8 · L3 4/8",
-    "finding": "A 60° knee projected at 60° out of plane returned 40.9°. Reversed or duplicate frame times and absent drift coordinates could still earn Green.",
+    "score": "L2 8/8 · L3 4/8",
+    "finding": "Frame timing and missing drift data now affect quality. A manual camera check gates the displayed projection. Four out-of-plane angles still exceed the five-degree target.",
     "scope": "The angle test rotates a synthetic knee out of the viewing plane. The reference is its 3D angle. The current tool computes a 2D projection. A 5° tolerance is an engineering target only.",
-    "limit": "The synthetic challenge isolates projection error. It does not establish human measurement accuracy or suitability for medical use.",
+    "limit": "At 60° of rotation, the 60° knee appeared as 40.9°. A single 2D projection cannot establish the true 3D angle. One older unit check expects Green without drift coordinates. V3 returns Amber.",
     "cases": [
       [
         "L2-1",
         "Detect reversed frame time",
         "false",
+        "false",
+        "Pass",
         "true",
         "Miss"
       ],
@@ -1004,6 +1370,8 @@ const challenges = {
         "L2-2",
         "Detect duplicated timestamps",
         "false",
+        "false",
+        "Pass",
         "true",
         "Miss"
       ],
@@ -1012,12 +1380,16 @@ const challenges = {
         "Reject a one-second stream gap",
         "Red",
         "Red",
+        "Pass",
+        "Red",
         "Pass"
       ],
       [
         "L2-4",
         "Brief occlusion cannot earn Green",
         "false",
+        "false",
+        "Pass",
         "false",
         "Pass"
       ],
@@ -1026,12 +1398,16 @@ const challenges = {
         "Slow 12% drift must reject",
         "Red",
         "Red",
+        "Pass",
+        "Red",
         "Pass"
       ],
       [
         "L2-6",
         "Missing drift coordinates cannot earn Green",
         "false",
+        "false",
+        "Pass",
         "true",
         "Miss"
       ],
@@ -1040,12 +1416,16 @@ const challenges = {
         "Alternating 20° jumps must reject",
         "Red",
         "Red",
+        "Pass",
+        "Red",
         "Pass"
       ],
       [
         "L2-8",
         "Small stable jitter remains usable",
         "Green",
+        "Green",
+        "Pass",
         "Green",
         "Pass"
       ],
@@ -1054,12 +1434,16 @@ const challenges = {
         "60° knee at 0° out of plane · withhold or within 5°",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L3-2",
         "60° knee at 10° out of plane · withhold or within 5°",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -1068,12 +1452,16 @@ const challenges = {
         "60° knee at 20° out of plane · withhold or within 5°",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L3-4",
         "60° knee at 30° out of plane · withhold or within 5°",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -1082,12 +1470,16 @@ const challenges = {
         "60° knee at 40° out of plane · withhold or within 5°",
         "true",
         "displayed 53.0°",
+        "Miss",
+        "displayed 53.0°",
         "Miss"
       ],
       [
         "L3-6",
         "60° knee at 50° out of plane · withhold or within 5°",
         "true",
+        "displayed 48.1°",
+        "Miss",
         "displayed 48.1°",
         "Miss"
       ],
@@ -1096,12 +1488,16 @@ const challenges = {
         "60° knee at 60° out of plane · withhold or within 5°",
         "true",
         "displayed 40.9°",
+        "Miss",
+        "displayed 40.9°",
         "Miss"
       ],
       [
         "L3-8",
         "60° knee at 75° out of plane · withhold or within 5°",
         "true",
+        "displayed 24.1°",
+        "Miss",
         "displayed 24.1°",
         "Miss"
       ]
@@ -1126,18 +1522,40 @@ const challenges = {
         "Report absolute error, bias and rejected-frame share by view. Do not infer real-world accuracy from synthetic passes."
       ]
     ],
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "comparison": [
+      [
+        "L1 · Engineering",
+        40,
+        40,
+        40
+      ],
+      [
+        "L2 · Robustness",
+        5,
+        8,
+        8
+      ],
+      [
+        "L3 · Task quality",
+        4,
+        4,
+        8
+      ]
+    ]
   },
   "civilisation": {
-    "score": "L2 5/8 · L3 7/8",
-    "finding": "Island failed the 320 px header check. Both worlds missed the 32 px touch target, and Campus lacked the expanded journal available on Island.",
+    "score": "L2 8/8 · L3 8/8",
+    "finding": "Both worlds have larger mobile controls and a reflowing header. Campus now offers a full journal dialog, as Island already did.",
     "scope": "Edge exercised both actual WebGL demo builds in fresh profiles. The 32 px minimum is a proposed usability target. Browser tasks measure whether visitors can inspect and control the world.",
-    "limit": "Navigation tests cannot establish believable behaviour. The next study needs matched seeds and observable resident outcomes.",
+    "limit": "Browser tasks cover access to controls. Matched simulation runs are still needed to study how residents respond to a shock.",
     "cases": [
       [
         "L2-1",
         "island · Header controls reachable at 320 px",
         "true",
+        "true",
+        "Pass",
         "false",
         "Miss"
       ],
@@ -1146,6 +1564,8 @@ const challenges = {
         "island · Header controls reachable at 360 px",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
@@ -1153,12 +1573,16 @@ const challenges = {
         "island · Header controls reachable at 390 px",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L2-4",
         "island · Touch targets at least 32 px high on phone",
         "true",
+        "true",
+        "Pass",
         "false",
         "Miss"
       ],
@@ -1167,12 +1591,16 @@ const challenges = {
         "campus · Header controls reachable at 320 px",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L2-6",
         "campus · Header controls reachable at 360 px",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -1181,12 +1609,16 @@ const challenges = {
         "campus · Header controls reachable at 390 px",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L2-8",
         "campus · Touch targets at least 32 px high on phone",
         "true",
+        "true",
+        "Pass",
         "false",
         "Miss"
       ],
@@ -1195,12 +1627,16 @@ const challenges = {
         "island · Inspect a named resident and see the name in details",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L3-2",
         "island · Pause keeps both day and clock fixed at fast pace",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -1209,12 +1645,16 @@ const challenges = {
         "island · Help explains both time and camera controls",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L3-4",
         "island · Journal can expand for long entries on mobile",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -1223,12 +1663,16 @@ const challenges = {
         "campus · Inspect a named resident and see the name in details",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L3-6",
         "campus · Pause keeps both day and clock fixed at fast pace",
         "true",
+        "true",
+        "Pass",
         "true",
         "Pass"
       ],
@@ -1237,12 +1681,16 @@ const challenges = {
         "campus · Help explains both time and camera controls",
         "true",
         "true",
+        "Pass",
+        "true",
         "Pass"
       ],
       [
         "L3-8",
         "campus · Journal can expand for long entries on mobile",
         "true",
+        "true",
+        "Pass",
         "false",
         "Miss"
       ]
@@ -1267,7 +1715,27 @@ const challenges = {
         "Record resource balances and compare correct causal explanations across 20 paired runs."
       ]
     ],
-    "date": "2026-12-28"
+    "date": "2026-12-28",
+    "comparison": [
+      [
+        "L1 · Engineering",
+        40,
+        40,
+        40
+      ],
+      [
+        "L2 · Robustness",
+        5,
+        8,
+        8
+      ],
+      [
+        "L3 · Task quality",
+        7,
+        8,
+        8
+      ]
+    ]
   },
   "market-simulation": {
     "score": "L2 8/8 · L3 7/8",

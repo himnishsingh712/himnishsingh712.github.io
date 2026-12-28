@@ -196,3 +196,9 @@ nav [data-open="field-notes"]{color:var(--mint)}
 .challenge .step strong,.challenge .caseRow b{font:700 13px/1.35 Arial;letter-spacing:.015em}
 .challenge .miss{border-left:4px solid currentColor;padding-left:7px}
 .challenge small{display:block;line-height:1.5;font-variant-numeric:tabular-nums}
+
+.scoreCompare{margin:0 0 1em;border-top:2px solid currentColor}
+.scoreCompare>div{display:flex;justify-content:space-between;align-items:baseline;gap:.35em;flex-wrap:wrap;padding:.7em 0;border-bottom:1px solid #211e3045}
+.scoreCompare span{font-size:.9em}
+.scoreCompare strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+#copy .allBuilds p{font-size:.9em;line-height:1.5}

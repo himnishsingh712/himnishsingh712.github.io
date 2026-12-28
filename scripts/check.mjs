@@ -64,3 +64,21 @@ for(const [id,s] of Object.entries(stories)){
   }).join(' · ')
   assert.equal(review.score,expected,id+' score must match its case ledger')
 }
+
+const pairs=Object.values(challenges).filter(c=>c.comparison)
+assert.equal(pairs.length,9)
+for(const c of pairs){
+  for(const row of c.cases)assert.equal(row[6],row[5]===row[2]?'Pass':'Miss')
+  for(const [i,[level,a,b,total]] of c.comparison.entries()){
+    assert.equal(total,i===0?40:8)
+    if(i){
+      const cases=c.cases.filter(r=>r[0].startsWith(level.slice(0,2)))
+      assert.equal(a,cases.filter(r=>r[6]==='Pass').length)
+      assert.equal(b,cases.filter(r=>r[4]==='Pass').length)
+    }
+  }
+}
+for(const [i,a,b] of [[0,360,359],[1,48,72],[2,48,68]]){
+  assert.equal(pairs.reduce((n,c)=>n+c.comparison[i][1],0),a)
+  assert.equal(pairs.reduce((n,c)=>n+c.comparison[i][2],0),b)
+}

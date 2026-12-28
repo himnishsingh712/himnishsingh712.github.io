@@ -1,7 +1,25 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>MICA · Civilisation · Provisional map</title>  <script type="module" crossorigin src="./assets/index-Dk6oBnkV.js"></script>
   <link rel="stylesheet" crossorigin href="./assets/index-Db0gBbJm.css">
-</head>
+<style>
+ @media(max-width:840px){#pause,#runs,#powers,#pace{min-height:36px} header .tools button{min-width:36px}}
+ @media(max-width:600px){
+ header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px;align-items:center}
+ header .brand{grid-area:1/1;width:max-content}
+ header .time{grid-area:2/1/3/3;justify-self:center}
+ header .tools{grid-area:1/2;justify-self:end}
+ header .brand svg{display:none}
+ header .brand div{display:block}
+ header .brand strong{font-size:14px}
+ header .brand small{display:none}
+ #summary,.layers{top:121px}
+ #flags,aside#inspect{top:180px}
+ }
+ .journalToggle{display:flex;align-items:center}
+ .journalToggle #expand{padding:6px;background:transparent;color:inherit}
+ #longJournal{color:var(--ink);max-height:80vh;width:100%;overflow:auto;padding:20px}
+ #longJournal p{border-bottom:1px solid #8886;padding:10px 0;white-space:pre-wrap}
+ </style></head>
 <body>
 <canvas tabindex="0" aria-label="Campus. Drag or use arrows to pan, Q and E orbit, plus and minus zoom. Open Inspect to select by name."></canvas>
 <div id="tags" aria-hidden="true"></div><div id="names" aria-hidden="true"></div>
@@ -25,7 +43,7 @@
 <div class="layers card"><select id="layer" aria-label="Map layer"><option value="World">Campus map</option><option>Claims</option><option>Homes</option><option>Trade</option><option>Condition</option><option>Alliances</option></select><small id="legend" hidden></small></div>
 <div id="flags"></div>
 <section class="news card">
- <button id="toggle" aria-expanded="true"><b><i></i>Campus journal</b><span>−</span></button>
+ <div class="journalToggle"><button id="toggle" aria-expanded="true"><b><i></i>Campus journal</b><span>−</span></button><button id="expand" aria-haspopup="dialog">Expand ↗</button></div>
  <div id="newsBody"><div class="tabs"><button id="all" aria-pressed="true">Decisions</button><button id="high">Turning points</button><button id="recap">Recap</button></div><div id="events"></div></div>
 </section>
 <aside id="inspect" class="card" hidden><button id="close" aria-label="Close inspector">×</button><div id="details"></div><button id="follow"></button></aside>
@@ -38,4 +56,22 @@
 <div id="saveState" role="status"></div>
 <footer id="notice"></footer>
 <dialog><button id="dismiss" aria-label="Close panel">×</button><article></article></dialog>
-<div id="boot" role="status">Opening the campus…</div></body></html>
+<div id="boot" role="status">Opening the campus…</div>
+<script>
+document.getElementById('expand').addEventListener('click',()=>{
+ const modal=document.querySelector('dialog')
+ const list=document.createElement('div')
+ list.id='longJournal'
+ const heading=document.createElement('h2')
+ heading.textContent='Campus journal'
+ modal.querySelector('article').replaceChildren(heading,list)
+ const entries=Array.from(document.getElementById('events').children,el=>el.innerText.trim()).filter(Boolean)
+ list.replaceChildren()
+ for(const text of entries.length?entries:['No entries in this view yet.']){
+  const p=document.createElement('p')
+  p.textContent=text
+  list.append(p)
+ }
+ modal.showModal()
+})
+</script></body></html>

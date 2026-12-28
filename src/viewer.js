@@ -97,11 +97,25 @@ function renderEvalsSection(e,review){
   create(wrap,'h3','Evals & System Decisions')
   if(review){
     const box=create(wrap,'div',null,{className:'challenge'})
-    create(box,'b',review.score+' · '+review.date,{className:'evalHeadline'})
+    if(review.comparison){
+      create(box,'h4','V2 → V3 · Same cases, two builds',{className:'evalHeadline'})
+      const scores=create(box,'div',null,{className:'scoreCompare'})
+      for(const [label,oldValue,newValue,total] of review.comparison){
+        const line=create(scores,'div')
+        create(line,'span',label)
+        create(line,'strong',oldValue+'/'+total+' → '+newValue+'/'+total)
+      }
+      const all=create(box,'details',null,{className:'note allBuilds'})
+      create(all,'summary','All nine projects · 96/144 → 140/144')
+      create(all,'p','The same 144 stress and task checks ran twice with matching results. L2 improved from 48 to 72 out of 72. L3 improved from 48 to 68 out of 72. L1 is separate and went from 360 to 359 out of 360 on the original inputs.')
+      const rows=projects.filter(p=>challenges[p.id]?.comparison).map(p=>[p.title,...challenges[p.id].comparison.map(([,a,b])=>a+' → '+b)])
+      renderTable(all,['Project','L1 /40','L2 /8','L3 /8'],rows,'evalTable evalWideTable')
+      create(all,'p','The tests target known issues. They do not measure success on unseen tasks or rank the products. CrowdRead has its own benchmark and is outside this comparison.')
+    }else create(box,'b',review.score+' · '+review.date,{className:'evalHeadline'})
     create(box,'p',review.finding)
     create(box,'p','L2 tests robustness. L3 checks task quality. Each case counts once. These small samples do not estimate success rates in everyday use.',{className:'evalCaption'})
-    const plan=create(box,'details',null,{className:'note roadmap',open:true})
-    create(plan,'summary','V3 roadmap · proposed changes')
+    const plan=create(box,'details',null,{className:'note roadmap',open:!review.comparison})
+    create(plan,'summary',review.comparison?'Original V3 roadmap and targets':'V3 roadmap · proposed changes')
     for(const [order,basis,action,target] of review.steps){
       const step=create(plan,'div',null,{className:'step'})
       create(step,'strong',order+' · '+basis)
@@ -112,16 +126,16 @@ function renderEvalsSection(e,review){
       const rows=review.cases.filter(row=>row[0].startsWith(level))
       const details=create(box,'details',null,{className:'note challenges'})
       create(details,'summary',level+' · '+name+' · '+rows.filter(r=>r[4]==='Pass').length+'/8 passed')
-      for(const [code,label,expected,actual,result] of rows){
+      for(const [code,label,expected,actual,result,previous,priorResult] of rows){
         const item=create(details,'div',null,{className:'caseRow'})
-        create(item,'b',code+' · '+result,{className:result==='Miss'?'miss':''})
+        create(item,'b',code+' · '+(priorResult?priorResult+' → ':'')+result,{className:result==='Miss'?'miss':''})
         create(item,'p',label)
-        create(item,'small','Expected '+expected+' · Observed '+actual)
+        create(item,'small','Expected '+expected+(priorResult?' · V2 '+previous+' · V3 ':' · Observed ')+actual)
       }
     }
     create(box,'p',review.scope,{className:'evalCaption'})
     create(box,'p',review.limit)
-    create(wrap,'h3',e.local?'L1 · Implementation checks':'Earlier engineering and live results')
+    create(wrap,'h3',review.comparison?'Original V2 scorecard and notes':e.local?'L1 · Implementation checks':'Earlier engineering and live results')
   }
   if(e.headline)create(wrap,'b',e.headline,{className:'evalHeadline'})
   if(e.metrics?.length){
@@ -220,7 +234,7 @@ function projectStory(p){
   let jump
   if(s.evals){
     const item=create(create(copy,'ul',null,{className:'evalList'}),'li')
-    jump=create(item,'button','Evaluation check · '+(review?review.score+' · V3 roadmap':s.evals.headline),{className:'evalJump'})
+    jump=create(item,'button','Evaluation check · '+(review?.comparison?'V2 → V3 · '+review.comparison.slice(1).map(([n,a,b])=>n.slice(0,2)+' '+a+'/8 → '+b+'/8').join(' · '):review?review.score+' · V3 roadmap':s.evals.headline),{className:'evalJump'})
   }
   const section=(title,body)=>{
     if(!body)return
@@ -243,7 +257,7 @@ function projectStory(p){
   const sectionEl=renderEvalsSection(s.evals,review)
   if(jump)jump.onclick=()=>{
     const summary=sectionEl.querySelector('summary')
-    summary.parentElement.open=true
+    if(!summary.closest('.allBuilds'))summary.parentElement.open=true
     summary.focus({preventScroll:true})
     sectionEl.scrollIntoView({block:'start'})
   }

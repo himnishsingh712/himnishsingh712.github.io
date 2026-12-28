@@ -138,7 +138,7 @@ const projects = [
     "utility": "How far do I want to follow an idea?",
     "summary": "A reading starts with a familiar situation. Each layer adds an explanation, an objection or a source.",
     "done": "The reader holds 60 experiences and six book briefings. It supports saved readings, delayed recall and personalised suggestions.",
-    "current": "Checking how reading activity merges between devices while notes remain local."
+    "current": "All 66 readings have three layers and a source. Testing delayed recall and recommendations over longer reading sessions."
   },
   {
     "id": "health",

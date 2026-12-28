@@ -2,6 +2,9 @@
 Approved release · AI Field Notes includes six build diaries (including Brand Twin Studio), a verified handoff exercise, a GEO comparison and a comparison playbook. All three first implementations passed eight checks. Codex needed a second launch with verified HTML on standard input after the first file read failed. Claude and Gemini were not rerun. Test copies stay local. No changes to the six print layers.
 Static site for GitHub Pages. The Lab shares the main stage with five work projects. Each destination adds a graphic layer to a session-only print. Personal Builds and About use the same accessible detail view. No visitor account or external API.
 
+## 28 December 2026 · V2 and V3 comparison
+Nine projects now show before and after results on the same inputs. Robustness rose from 48/72 to 72/72 and task checks from 48/72 to 68/72. The four remaining misses concern out-of-plane projection. The original engineering cases moved from 360/360 to 359/360 because Brand Governance now requires a claim assessment for clearance. A revised fixture is identified separately. The earlier live benchmarks and CrowdRead remain separate. Both Civilisation demos now have larger mobile controls. Campus also has an expanded journal.
+
 ## 28 December 2026 · Stress tests and V3 review
 Nine review entries now lead with L2 robustness and L3 task checks. Each shows eight cases per level, individual expectations, observations, limits and three proposed V3 steps. Across the two repeat runs, 48/72 cases passed at each level. These are scoped scenarios, with synthetic inputs and browser tasks. No production accounts or fresh model generations were used. The earlier Brand and Commerce live evidence is separate. The fixture audit corrected Onion event order and HimFit forecast handling. All V3 changes remain proposals. Owner approved publication of the scorecards.
 
