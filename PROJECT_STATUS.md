@@ -2,6 +2,12 @@
 Approved release · AI Field Notes includes six build diaries (including Brand Twin Studio), a verified handoff exercise, a GEO comparison and a comparison playbook. All three first implementations passed eight checks. Codex needed a second launch with verified HTML on standard input after the first file read failed. Claude and Gemini were not rerun. Test copies stay local. No changes to the six print layers.
 Static site for GitHub Pages. The Lab shares the main stage with five work projects. Each destination adds a graphic layer to a session-only print. Personal Builds and About use the same accessible detail view. No visitor account or external API.
 
+## 28 December 2026 · Stress tests and V3 review
+Nine review entries now lead with L2 robustness and L3 task checks. Each shows eight cases per level, individual expectations, observations, limits and three proposed V3 steps. Across the two repeat runs, 48/72 cases passed at each level. These are scoped scenarios, with synthetic inputs and browser tasks. No production accounts or fresh model generations were used. The earlier Brand and Commerce live evidence is separate. The fixture audit corrected Onion event order and HimFit forecast handling. All V3 changes remain proposals. Owner approved publication of the scorecards.
+
+## 28 December 2026 · Evaluation review
+Seven additional project views include 40 local cases each, with category scores, observed timings, scope limits and interview questions. The evaluation bullet opens the evidence in all nine implemented projects. Earlier builds were available for HimFit, Prep Only and the two Civilisation demos. The four concept entries remain unscored. This review proposes Onion as a Lab entry and updates AI Council to In development based on its runnable verdict engine. No private inputs or suite source are included. The six print layers are unchanged. Approved with the evaluation release.
+
 ## 28 December 2026 · Level-2 live stress benchmarks
 Added unfiltered **Level 2 Live Production Benchmarks & Honest Gaps** inside both `commerce` (10 live Indian D2C brands: 6/10 HTTP 200, 4/10 live Gemini 503 spikes, 24/100 homepage avg, ±23-pt cross-model spread) and `brand` (5 live Stage 1 extractions: 3/5 direct, 2/5 disambiguated exposing Zomato Portugal & raw Q9589 bug; 4/4 Stage 2 directional pass, 0-pt same-model spread, 1/6 Microlink screenshots). Bumped `stories.js` and `viewer.js` to `?v=notes6`.
 

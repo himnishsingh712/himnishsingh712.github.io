@@ -1,6 +1,96 @@
 // Optional demo and editorial metadata, keyed by stable registry id.
 const stories = {
   "geo": {
+    "evals": {
+      "local": true,
+      "headline": "40/40 checks passed for brand attribution and report arithmetic.",
+      "metrics": [
+        ["Current","40/40"],
+        ["Earlier","Unmeasured"],
+        ["Guardrails","10/10"],
+        ["Median per case","0.0145 ms"]
+      ],
+      "routing": "Prominence matches names and aliases in answer text, groups successful observations by engine and prompt, then averages the selected engines. The provisional score weights mentions at 50%, voice at 30% and owned citations at 20%.",
+      "suite": [
+        ["Core","—","10/10","Names, shares and headline weights"],
+        ["Boundary","—","10/10","Unknown overviews and empty samples"],
+        ["Guardrails","—","10/10","Lookalike domains and failed responses"],
+        ["Regression","—","10/10","Alias deduplication, prompt volume and engine balance"]
+      ],
+      "allCases": [
+        ["geo-01","Core","Count brands in Blue Sky","—","Pass","1"],
+        ["geo-02","Core","Count brands in azure","—","Pass","1"],
+        ["geo-03","Core","Count brands in Cloud and Azure","—","Pass","2"],
+        ["geo-04","Core","Count brands in CLEAR","—","Pass","0"],
+        ["geo-05","Core","Target mentioned","—","Pass","1"],
+        ["geo-06","Core","Two brands share voice","—","Pass","0.5"],
+        ["geo-07","Core","One of two links belongs to target","—","Pass","0.5"],
+        ["geo-08","Core","Weighted headline","—","Pass","75"],
+        ["geo-09","Core","Group separate engines","—","Pass","2"],
+        ["geo-10","Core","Round for display","—","Pass","46%"],
+        ["geo-11","Boundary","Empty response","—","Pass","0"],
+        ["geo-12","Boundary","All answers missing","—","Pass","null"],
+        ["geo-13","Boundary","No tracked names","—","Pass","0"],
+        ["geo-14","Boundary","No links","—","Pass","0"],
+        ["geo-15","Boundary","Overview unknown","—","Pass","null"],
+        ["geo-16","Boundary","Overview explicitly absent","—","Pass","0"],
+        ["geo-17","Boundary","One known overview among two","—","Pass","1"],
+        ["geo-18","Boundary","One prompt repeated","—","Pass","1"],
+        ["geo-19","Boundary","Two distinct prompts","—","Pass","2"],
+        ["geo-20","Boundary","Zero hits uncertainty","—","Pass","0"],
+        ["geo-21","Guardrails","Reject embedded match in cloudy","—","Pass","0"],
+        ["geo-22","Guardrails","Reject embedded match in preAzure","—","Pass","0"],
+        ["geo-23","Guardrails","Reject embedded match in Azure9","—","Pass","0"],
+        ["geo-24","Guardrails","Reject embedded match in blue skyline","—","Pass","0"],
+        ["geo-25","Guardrails","Reject embedded match in éCloud","—","Pass","0"],
+        ["geo-26","Guardrails","Reject evilblue.test","—","Pass","false"],
+        ["geo-27","Guardrails","Reject blue.test.example","—","Pass","false"],
+        ["geo-28","Guardrails","Missing site cannot earn credit","—","Pass","false"],
+        ["geo-29","Guardrails","Ignore failed provider","—","Pass","0"],
+        ["geo-30","Guardrails","Exclude non-headline engine","—","Pass","null"],
+        ["geo-31","Regression","Recognise BlueSky","—","Pass","1"],
+        ["geo-32","Regression","Recognise Blue-Sky","—","Pass","1"],
+        ["geo-33","Regression","Recognise blue.sky","—","Pass","1"],
+        ["geo-34","Regression","Alias and name counted once","—","Pass","1"],
+        ["geo-35","Regression","Subdomain belongs to owner","—","Pass","true"],
+        ["geo-36","Regression","Preserve text through highlighting","—","Pass","Cloud, Azure!"],
+        ["geo-37","Regression","One miss halves mention rate","—","Pass","0.5"],
+        ["geo-38","Regression","Engine weights independent of sample size","—","Pass","37.5"],
+        ["geo-39","Regression","Failed repeat leaves denominator","—","Pass","1"],
+        ["geo-40","Regression","Weight prompt clusters by volume","—","Pass","0.75"]
+      ],
+      "liveChecks": [
+        ["geo · 2026-12-28","HTTP 200 HTML in 607 ms. Public entry only."]
+      ],
+      "stackTable": [
+        ["Name matching","Unicode boundaries and explicit aliases","Accept spacing variants without matching longer words","Substring search inflates mentions"],
+        ["Aggregation","Seeded cluster resampling","Preserve repeats of one prompt as a group","Treating repeats as independent hides sampling structure"]
+      ],
+      "costTable": [
+        ["One local suite","0","0 / 0","₹0","$0 / ₹0","0.0145 / 0.4095 ms"]
+      ],
+      "costNote": "API charges only. Local execution uses no paid inference. Latency shows p50 / p95 per case in one run, excluding suite setup. Hosting, compute and live generation are outside this estimate.",
+      "v1Fixes": [
+        ["Provider outages could look like a loss of visibility","Failed rows would increase the denominator","Skip failed rows before grouping","geo-39 · Pass"],
+        ["Multiple names could inflate reach","An alias can appear beside its parent brand","Count each brand once per answer","geo-34 · Pass"]
+      ],
+      "ownership": [
+        ["Product scope","Keep each buying question visible so a single favourable response cannot stand in for the entire sample.","Unicode boundaries and explicit aliases"],
+        ["Evaluation","Check brand attribution and report arithmetic independently.","Execute fixed inputs, compare outputs and record failures."]
+      ],
+      "qa": [
+        ["What problem drives the design?","Keep each buying question visible so a single favourable response cannot stand in for the entire sample."],
+        ["Which answer should I inspect first?","Compare two replies to the same prompt with opposite mention outcomes. Then inspect the highlighted phrase before attributing a difference to the brand."],
+        ["Why this implementation?","Accept spacing variants without matching longer words. Substring search inflates mentions."],
+        ["What failure should a reviewer reproduce?","Provider outages could look like a loss of visibility. Skip failed rows before grouping. See geo-39 · Pass."],
+        ["How strong is the evidence?","40/40 checks passed for brand attribution and report arithmetic. No earlier build compared. Regression cases protect current behaviour."],
+        ["What do the guardrails cover?","Lookalike domains and failed responses. 10/10 passed in this run."],
+        ["What does one run cost?","Local API spend is ₹0. The measured median was 0.0145 ms per case."],
+        ["What would you test next?","Repeat real prompts across providers and compare the extracted names against independent human labels. Synthetic answers cannot measure model quality."]
+      ],
+      "comparison": "No earlier build compared. Regression cases protect current behaviour.",
+      "next": "Repeat real prompts across providers and compare the extracted names against independent human labels. Synthetic answers cannot measure model quality."
+    },
     "field": "Search strategy",
     "name": "Prominence",
     "experiment": "In the sample, open the two ChatGPT replies to the oily-skin sunscreen question. The first names SunVeil. The second leaves it out. Both contribute to the same report.",
@@ -26,6 +116,97 @@ const stories = {
     "decisionTitle": "One good answer was too easy to cherry-pick"
   },
   "civilisation": {
+    "evals": {
+      "local": true,
+      "headline": "40/40 checks passed for the Island and Campus browser demos.",
+      "metrics": [
+        ["Current","40/40"],
+        ["Earlier","37/40"],
+        ["Guardrails","10/10"],
+        ["Median per case","10.1287 ms"]
+      ],
+      "routing": "Headless Edge runs both WebGL builds in isolated contexts. Local routes serve the actual bundles. Each world contributes five cases per category. The earlier build is read from Git with the same interactions.",
+      "suite": [
+        ["Core","10/10","10/10","Clock, map and inspection"],
+        ["Boundary","10/10","10/10","Pace extremes, overlays and journal"],
+        ["Guardrails","10/10","10/10","Dialogs, Escape and outbound requests"],
+        ["Regression","7/10","10/10","Journal state, return paths and 390 px header"]
+      ],
+      "allCases": [
+        ["civilisation-01","Core","island · Clock renders a time","Pass","Pass","true"],
+        ["civilisation-02","Core","island · Map renders a sized canvas","Pass","Pass","true"],
+        ["civilisation-03","Core","island · Residents populate inspector","Pass","Pass","true"],
+        ["civilisation-04","Core","island · Selection opens details","Pass","Pass","true"],
+        ["civilisation-05","Core","island · Close clears inspector","Pass","Pass","true"],
+        ["civilisation-06","Core","campus · Clock renders a time","Pass","Pass","true"],
+        ["civilisation-07","Core","campus · Map renders a sized canvas","Pass","Pass","true"],
+        ["civilisation-08","Core","campus · Residents populate inspector","Pass","Pass","true"],
+        ["civilisation-09","Core","campus · Selection opens details","Pass","Pass","true"],
+        ["civilisation-10","Core","campus · Close clears inspector","Pass","Pass","true"],
+        ["civilisation-11","Boundary","island · Select 15 seconds per day","Pass","Pass","15"],
+        ["civilisation-12","Boundary","island · Select 86400 seconds per day","Pass","Pass","86400"],
+        ["civilisation-13","Boundary","island · Trade overlay shows legend","Pass","Pass","true"],
+        ["civilisation-14","Boundary","island · World clears overlay","Pass","Pass","true"],
+        ["civilisation-15","Boundary","island · Journal collapses and reopens","Pass","Pass","true"],
+        ["civilisation-16","Boundary","campus · Select 15 seconds per day","Pass","Pass","15"],
+        ["civilisation-17","Boundary","campus · Select 86400 seconds per day","Pass","Pass","86400"],
+        ["civilisation-18","Boundary","campus · Trade overlay shows legend","Pass","Pass","true"],
+        ["civilisation-19","Boundary","campus · World clears overlay","Pass","Pass","true"],
+        ["civilisation-20","Boundary","campus · Journal collapses and reopens","Pass","Pass","true"],
+        ["civilisation-21","Guardrails","island · Help opens without navigation","Pass","Pass","true"],
+        ["civilisation-22","Guardrails","island · Escape exits help","Pass","Pass","true"],
+        ["civilisation-23","Guardrails","island · Interventions require a panel","Pass","Pass","true"],
+        ["civilisation-24","Guardrails","island · Timeline selection requires a panel","Pass","Pass","true"],
+        ["civilisation-25","Guardrails","island · No external requests","Pass","Pass","0"],
+        ["civilisation-26","Guardrails","campus · Help opens without navigation","Pass","Pass","true"],
+        ["civilisation-27","Guardrails","campus · Escape exits help","Pass","Pass","true"],
+        ["civilisation-28","Guardrails","campus · Interventions require a panel","Pass","Pass","true"],
+        ["civilisation-29","Guardrails","campus · Timeline selection requires a panel","Pass","Pass","true"],
+        ["civilisation-30","Guardrails","campus · No external requests","Pass","Pass","0"],
+        ["civilisation-31","Regression","island · Turning points tab toggles","Pass","Pass","true"],
+        ["civilisation-32","Regression","island · Return link targets the project","Fail","Pass","true"],
+        ["civilisation-33","Regression","island · Phone width fits page","Pass","Pass","true"],
+        ["civilisation-34","Regression","island · Phone header controls fit viewport","Fail","Pass","true"],
+        ["civilisation-35","Regression","island · No uncaught browser errors","Pass","Pass","0"],
+        ["civilisation-36","Regression","campus · Turning points tab toggles","Pass","Pass","true"],
+        ["civilisation-37","Regression","campus · Return link targets the project","Fail","Pass","true"],
+        ["civilisation-38","Regression","campus · Phone width fits page","Pass","Pass","true"],
+        ["civilisation-39","Regression","campus · Phone header controls fit viewport","Pass","Pass","true"],
+        ["civilisation-40","Regression","campus · No uncaught browser errors","Pass","Pass","0"]
+      ],
+      "liveChecks": [
+        ["civilisation · 2026-12-28","HTTP 200 HTML in 695 ms. Public entry only."],
+        ["campus · 2026-12-28","HTTP 200 HTML in 688 ms. Public entry only."]
+      ],
+      "stackTable": [
+        ["Runtime","Bundled browser worlds","Exercise rendered state and controls","Static markup alone misses startup failures"],
+        ["Isolation","Fresh browser contexts","Avoid importing saved timelines","A reused profile can hide first-use issues"]
+      ],
+      "costTable": [
+        ["One local suite","0","0 / 0","₹0","$0 / ₹0","10.1287 / 106.3459 ms"]
+      ],
+      "costNote": "API charges only. Local execution uses no paid inference. Latency shows p50 / p95 per case in one run, excluding suite setup. Hosting, compute and live generation are outside this estimate.",
+      "v1Fixes": [
+        ["Visitors lacked a route back","The earlier island build lacked a project anchor","Link back to the Civilisation entry","civilisation-32 · Fail → Pass"],
+        ["Island controls exceeded the phone layout","The earlier header failed the viewport bounds check","Keep the controls within 390 pixels","civilisation-34 · Fail → Pass"]
+      ],
+      "ownership": [
+        ["Product scope","Let visitors inspect individual decisions and return to the project from either world.","Bundled browser worlds"],
+        ["Evaluation","Check the Island and Campus browser demos independently.","Execute fixed inputs, compare outputs and record failures."]
+      ],
+      "qa": [
+        ["What problem drives the design?","Let visitors inspect individual decisions and return to the project from either world."],
+        ["What would count as believable behaviour?","First define observable outcomes under fixed starting conditions. Compare several repeated runs before attributing a change to a resident rule."],
+        ["Why this implementation?","Exercise rendered state and controls. Static markup alone misses startup failures."],
+        ["What failure should a reviewer reproduce?","Visitors lacked a route back. Link back to the Civilisation entry. See civilisation-32 · Fail → Pass."],
+        ["How strong is the evidence?","40/40 checks passed for the Island and Campus browser demos. 811c897 scored 37/40. Change of 7.5 percentage points on the same fixtures."],
+        ["What do the guardrails cover?","Dialogs, Escape and outbound requests. 10/10 passed in this run."],
+        ["What does one run cost?","Local API spend is ₹0. The measured median was 10.1287 ms per case."],
+        ["What would you test next?","Test resource balance over multiple seeded runs and on physical devices. Browser controls alone cannot establish realism."]
+      ],
+      "comparison": "811c897 scored 37/40. Change of 7.5 percentage points on the same fixtures.",
+      "next": "Test resource balance over multiple seeded runs and on physical devices. Browser controls alone cannot establish realism."
+    },
     "field": "Behavioural simulation",
     "name": "Daybreak",
     "experiment": "Open the island, inspect a building and follow a resident. Try a drought through God powers. Who still offers food once the harvest changes? The same event can affect two households differently.",
@@ -60,6 +241,96 @@ const stories = {
     "decisionTitle": "I could see an argument, but I couldn’t explain it"
   },
   "health": {
+    "evals": {
+      "local": true,
+      "headline": "40/40 checks passed for the rule-based energy estimate.",
+      "metrics": [
+        ["Current","40/40"],
+        ["Earlier","34/40"],
+        ["Guardrails","10/10"],
+        ["Median per case","0.0371 ms"]
+      ],
+      "routing": "The energy engine combines logged inputs with time-dependent rules. A ten-minute curve feeds three daily phases. A recent rating can adjust the estimate within a capped range.",
+      "suite": [
+        ["Core","10/10","10/10","Curve, phases and caffeine arithmetic"],
+        ["Boundary","10/10","10/10","Score bands and time bounds"],
+        ["Guardrails","10/10","10/10","Future data, limits and suggestion timing"],
+        ["Regression","4/10","10/10","Nap windows and rating adjustments"]
+      ],
+      "allCases": [
+        ["health-01","Core","Midpoint interpolates","Pass","Pass","20"],
+        ["health-02","Core","Dose has positive effect after one hour","Pass","Pass","true"],
+        ["health-03","Core","Two doses add","Pass","Pass","140.00175576744587"],
+        ["health-04","Core","Level decays by hour six","Pass","Pass","true"],
+        ["health-05","Core","Ten minute curve includes endpoints","Pass","Pass","97"],
+        ["health-06","Core","Split into thirds","Pass","Pass","3"],
+        ["health-07","Core","Middle phase active at hour eight","Pass","Pass","true"],
+        ["health-08","Core","Point agrees with day curve","Pass","Pass","true"],
+        ["health-09","Core","Show reasons","Pass","Pass","true"],
+        ["health-10","Core","Score is integral","Pass","Pass","true"],
+        ["health-11","Boundary","Before first anchor","Pass","Pass","10"],
+        ["health-12","Boundary","Beyond final anchor","Pass","Pass","30"],
+        ["health-13","Boundary","Band at 29","Pass","Pass","Drained"],
+        ["health-14","Boundary","Band at 30","Pass","Pass","Low"],
+        ["health-15","Boundary","Band at 45","Pass","Pass","Flat"],
+        ["health-16","Boundary","Band at 55","Pass","Pass","Steady"],
+        ["health-17","Boundary","Band at 70","Pass","Pass","Charged"],
+        ["health-18","Boundary","Band at 85","Pass","Pass","Peak"],
+        ["health-19","Boundary","Before wake","Pass","Pass","0"],
+        ["health-20","Boundary","After cutoff","Pass","Pass","57600000"],
+        ["health-21","Guardrails","No instant absorption","Pass","Pass","0"],
+        ["health-22","Guardrails","Ignore future caffeine","Pass","Pass","0"],
+        ["health-23","Guardrails","Empty dose history","Pass","Pass","0"],
+        ["health-24","Guardrails","No late suggestions","Pass","Pass","0"],
+        ["health-25","Guardrails","No late coffee","Pass","Pass","true"],
+        ["health-26","Guardrails","At most two suggestions","Pass","Pass","true"],
+        ["health-27","Guardrails","Require material gain","Pass","Pass","true"],
+        ["health-28","Guardrails","No future rating leakage","Pass","Pass","true"],
+        ["health-29","Guardrails","Very short sleep stays bounded","Pass","Pass","true"],
+        ["health-30","Guardrails","Optimistic report stays bounded","Pass","Pass","true"],
+        ["health-31","Regression","Nap begins inclusively","Fail","Pass","true"],
+        ["health-32","Regression","Nap ends exclusively","Fail","Pass","false"],
+        ["health-33","Regression","Ignore reversed nap","Fail","Pass","false"],
+        ["health-34","Regression","No suggestions during nap","Fail","Pass","0"],
+        ["health-35","Regression","High rating outside eight-point dead zone lifts estimate","Fail","Pass","true"],
+        ["health-36","Regression","Lower rating reduces estimate","Fail","Pass","true"],
+        ["health-37","Regression","Rating adjustment capped","Pass","Pass","true"],
+        ["health-38","Regression","Rating expires at three hours","Pass","Pass","true"],
+        ["health-39","Regression","Latest rating takes priority","Pass","Pass","true"],
+        ["health-40","Regression","Top rating boundary","Pass","Pass","5"]
+      ],
+      "liveChecks": [
+        ["health · 2026-12-28","HTTP 200 HTML in 446 ms. Public entry only."]
+      ],
+      "stackTable": [
+        ["Curve","Piecewise interpolation and timed contributions","Show why a score moved","A learned model needs longitudinal validation"],
+        ["Feedback","Eight-point dead zone and capped adjustment","Avoid chasing small fluctuations","Direct replacement discards earlier context"]
+      ],
+      "costTable": [
+        ["One local suite","0","0 / 0","₹0","$0 / ₹0","0.0371 / 1.3986 ms"]
+      ],
+      "costNote": "API charges only. Local execution uses no paid inference. Latency shows p50 / p95 per case in one run, excluding suite setup. Hosting, compute and live generation are outside this estimate.",
+      "v1Fixes": [
+        ["The earliest version suggested actions during a nap","The first engine had no asleep state","Exclude sleeping windows from suggestions","health-34 · Fail → Pass"],
+        ["Recent feedback had no effect","The initial estimate lacked rating adjustment","Apply a bounded correction outside the dead zone","health-35 · Fail → Pass"]
+      ],
+      "ownership": [
+        ["Product scope","Make estimates explainable and keep suggestions sensitive to sleep and time of day.","Piecewise interpolation and timed contributions"],
+        ["Evaluation","Check the rule-based energy estimate independently.","Execute fixed inputs, compare outputs and record failures."]
+      ],
+      "qa": [
+        ["What problem drives the design?","Make estimates explainable and keep suggestions sensitive to sleep and time of day."],
+        ["Does a better score prove better prediction?","No. The historical comparison includes features introduced later. Predictive validity needs held-out ratings collected over time."],
+        ["Why this implementation?","Show why a score moved. A learned model needs longitudinal validation."],
+        ["What failure should a reviewer reproduce?","The earliest version suggested actions during a nap. Exclude sleeping windows from suggestions. See health-34 · Fail → Pass."],
+        ["How strong is the evidence?","40/40 checks passed for the rule-based energy estimate. 97a59db scored 34/40. Change of 15 percentage points on the same fixtures."],
+        ["What do the guardrails cover?","Future data, limits and suggestion timing. 10/10 passed in this run."],
+        ["What does one run cost?","Local API spend is ₹0. The measured median was 0.0371 ms per case."],
+        ["What would you test next?","Compare prospective estimates with later self-reports. These fixtures test rules and cannot establish medical accuracy."]
+      ],
+      "comparison": "97a59db scored 34/40. Change of 15 percentage points on the same fixtures.",
+      "next": "Compare prospective estimates with later self-reports. These fixtures test rules and cannot establish medical accuracy."
+    },
     "field": "Personal tools",
     "name": "Habit tracking",
     "experiment": "Switch between training and nutrition in the example. Select a week to see the sets behind it, or inspect how three foods contribute to a meal total.",
@@ -74,6 +345,96 @@ const stories = {
     "decisionTitle": "Which date should count?"
   },
   "prep": {
+    "evals": {
+      "local": true,
+      "headline": "40/40 checks passed for role classification and CV imports.",
+      "metrics": [
+        ["Current","40/40"],
+        ["Earlier","40/40"],
+        ["Guardrails","10/10"],
+        ["Median per case","0.019 ms"]
+      ],
+      "routing": "The browser checks role keywords before scanning the first 1,500 description characters. Imported JSON goes through shape checks, length caps and text handling before use. The suite loads only the relevant declarations from app.js.",
+      "suite": [
+        ["Core","10/10","10/10","Role assignment and practice content"],
+        ["Boundary","10/10","10/10","Line lengths and import caps"],
+        ["Guardrails","10/10","10/10","Malformed replies and markup handling"],
+        ["Regression","10/10","10/10","IDs, STAR pairs, category priority and paragraphs"]
+      ],
+      "allCases": [
+        ["prep-01","Core","Classify Product manager","Pass","Pass","product"],
+        ["prep-02","Core","Classify Growth","Pass","Pass","growth"],
+        ["prep-03","Core","Classify Brand","Pass","Pass","brand"],
+        ["prep-04","Core","Classify Consultant","Pass","Pass","consult"],
+        ["prep-05","Core","Classify Credit","Pass","Pass","finance"],
+        ["prep-06","Core","Classify Customer success","Pass","Pass","cs"],
+        ["prep-07","Core","Classify SEO","Pass","Pass","digital"],
+        ["prep-08","Core","Keep pointer section","Pass","Pass","Projects"],
+        ["prep-09","Core","Render bold","Pass","Pass","<strong>Hi</strong>"],
+        ["prep-10","Core","Read case instructions","Pass","Pass","Review"],
+        ["prep-11","Boundary","Resume line length 35","Pass","Pass","0"],
+        ["prep-12","Boundary","Resume line length 36","Pass","Pass","1"],
+        ["prep-13","Boundary","Resume line length 259","Pass","Pass","1"],
+        ["prep-14","Boundary","Resume line length 260","Pass","Pass","0"],
+        ["prep-15","Boundary","Limit raw lines","Pass","Pass","40"],
+        ["prep-16","Boundary","Limit prepared pointers","Pass","Pass","80"],
+        ["prep-17","Boundary","Limit questions","Pass","Pass","8"],
+        ["prep-18","Boundary","Limit cases","Pass","Pass","30"],
+        ["prep-19","Boundary","Empty title uses description","Pass","Pass","consult"],
+        ["prep-20","Boundary","Stop scanning after 1500 characters","Pass","Pass","brand"],
+        ["prep-21","Guardrails","Reject plain text","Pass","Pass","true"],
+        ["prep-22","Guardrails","Reject {bad}","Pass","Pass","true"],
+        ["prep-23","Guardrails","Reject {}","Pass","Pass","true"],
+        ["prep-24","Guardrails","Remove script block","Pass","Pass","AB"],
+        ["prep-25","Guardrails","Remove iframe block","Pass","Pass","AB"],
+        ["prep-26","Guardrails","Remove style block","Pass","Pass","AB"],
+        ["prep-27","Guardrails","Escape HR markup","Pass","Pass","<p>&lt;b&gt;</p>"],
+        ["prep-28","Guardrails","Discard unsupported kind","Pass","Pass","0"],
+        ["prep-29","Guardrails","Discard missing explanation","Pass","Pass","0"],
+        ["prep-30","Guardrails","Discard non-text claims","Pass","Pass","0"],
+        ["prep-31","Regression","Read JSON within prose","Pass","Pass","A"],
+        ["prep-32","Regression","Keep supplied ID","Pass","Pass","R"],
+        ["prep-33","Regression","Generate missing ID","Pass","Pass","P1"],
+        ["prep-34","Regression","Filter malformed STAR pairs","Pass","Pass","[[\"b\",\"c\"]]"],
+        ["prep-35","Regression","Filter mixed questions","Pass","Pass","[\"why\"]"],
+        ["prep-36","Regression","Keep guess exercise","Pass","Pass","guess"],
+        ["prep-37","Regression","Title overrides JD","Pass","Pass","gm"],
+        ["prep-38","Regression","Product marketing beats generic marketing","Pass","Pass","product"],
+        ["prep-39","Regression","Map retains only strings","Pass","Pass","[\"P1\"]"],
+        ["prep-40","Regression","Preserve HR paragraphs","Pass","Pass","<p>A</p><p>B</p>"]
+      ],
+      "liveChecks": [
+        ["prep · 2026-12-28","HTTP 200 HTML in 928 ms. Public entry only."]
+      ],
+      "stackTable": [
+        ["Roles","Ordered keyword rules","Make overlaps reproducible","Free-form generation can vary between runs"],
+        ["Import","Structured JSON with bounded lists","Keep supported claims and questions together","Unstructured pastes lose field boundaries"]
+      ],
+      "costTable": [
+        ["One local suite","0","0 / 0","₹0","$0 / ₹0","0.019 / 0.156 ms"]
+      ],
+      "costNote": "API charges only. Local execution uses no paid inference. Latency shows p50 / p95 per case in one run, excluding suite setup. Hosting, compute and live generation are outside this estimate.",
+      "v1Fixes": [
+        ["A broad category can mask a specific job","Product marketing contains marketing","Test the more specific rule first","prep-38 · Pass → Pass"],
+        ["A pasted reply may include commentary","Prose surrounds the JSON","Read the object within the reply","prep-31 · Pass → Pass"]
+      ],
+      "ownership": [
+        ["Product scope","Keep practice questions attached to the claim they help a candidate defend.","Ordered keyword rules"],
+        ["Evaluation","Check role classification and CV imports independently.","Execute fixed inputs, compare outputs and record failures."]
+      ],
+      "qa": [
+        ["What problem drives the design?","Keep practice questions attached to the claim they help a candidate defend."],
+        ["When can the classifier mislead?","An unmatched role falls back to brand. A reviewer should inspect ambiguous descriptions before treating that category as a preference signal."],
+        ["Why this implementation?","Make overlaps reproducible. Free-form generation can vary between runs."],
+        ["What failure should a reviewer reproduce?","A broad category can mask a specific job. Test the more specific rule first. See prep-38 · Pass → Pass."],
+        ["How strong is the evidence?","40/40 checks passed for role classification and CV imports. 6676c98 scored 40/40. Change of 0 percentage points on the same fixtures."],
+        ["What do the guardrails cover?","Malformed replies and markup handling. 10/10 passed in this run."],
+        ["What does one run cost?","Local API spend is ₹0. The measured median was 0.019 ms per case."],
+        ["What would you test next?","Test a labelled role corpus and review rendered imports in an isolated browser. Selected markup checks do not establish comprehensive sanitisation."]
+      ],
+      "comparison": "6676c98 scored 40/40. Change of 0 percentage points on the same fixtures.",
+      "next": "Test a labelled role corpus and review rendered imports in an isolated browser. Selected markup checks do not establish comprehensive sanitisation."
+    },
     "field": "Personal tools",
     "name": "Interview preparation",
     "experiment": "Choose a role in the example. The same campaign story leads to a different question from a brand manager and an analyst. Reveal the follow-up before you move on.",
@@ -1268,6 +1629,96 @@ const stories = {
     "approach": "Keep the opening scene fixed. Let the visitor make one choice and compare the consequences across two timelines."
   },
   "council": {
+    "evals": {
+      "local": true,
+      "headline": "40/40 checks passed for the verdict engine and evidence overlap.",
+      "metrics": [
+        ["Current","40/40"],
+        ["Earlier","Unmeasured"],
+        ["Guardrails","10/10"],
+        ["Median per case","0.0137 ms"]
+      ],
+      "routing": "The local verdict function applies quorum, fatal objections, score thresholds and a minimum seat score. A serious audit can block Start. Confidence falls as independent doubts accumulate. No agents run in this suite.",
+      "suite": [
+        ["Core","—","10/10","Decisions, split and overlap"],
+        ["Boundary","—","10/10","Thresholds, rounding and missing scores"],
+        ["Guardrails","—","10/10","Quorum, audit veto and confidence"],
+        ["Regression","—","10/10","Abstentions, resolved vetoes and fact sets"]
+      ],
+      "allCases": [
+        ["council-01","Core","Strong agreement","—","Pass","Start"],
+        ["council-02","Core","Mixed outlook","—","Pass","Test first"],
+        ["council-03","Core","Low support","—","Pass","Drop"],
+        ["council-04","Core","Mean scaled to 100","—","Pass","70"],
+        ["council-05","Core","No doubts","—","Pass","high"],
+        ["council-06","Core","Lowest seat","—","Pass","5"],
+        ["council-07","Core","Highest seat","—","Pass","8"],
+        ["council-08","Core","Split span","—","Pass","5"],
+        ["council-09","Core","Comparison label","—","Pass","true"],
+        ["council-10","Core","Identical citations","—","Pass","1"],
+        ["council-11","Boundary","Exact start threshold","—","Pass","Start"],
+        ["council-12","Boundary","Exact drop threshold","—","Pass","Test first"],
+        ["council-13","Boundary","Just below drop","—","Pass","Drop"],
+        ["council-14","Boundary","Minimum seat allowed","—","Pass","Start"],
+        ["council-15","Boundary","Three point gap","—","Pass","false"],
+        ["council-16","Boundary","Four point gap","—","Pass","true"],
+        ["council-17","Boundary","Single opinion","—","Pass","null"],
+        ["council-18","Boundary","No scores","—","Pass","null"],
+        ["council-19","Boundary","Rounded third","—","Pass","63"],
+        ["council-20","Boundary","Half unanswered","—","Pass","medium"],
+        ["council-21","Guardrails","Insufficient quorum","—","Pass","Not enough to judge"],
+        ["council-22","Guardrails","Fatal veto","—","Pass","Drop"],
+        ["council-23","Guardrails","Open concern","—","Pass","Test first"],
+        ["council-24","Guardrails","One weak seat blocks high mean","—","Pass","Test first"],
+        ["council-25","Guardrails","Serious audit blocks launch","—","Pass","Test first"],
+        ["council-26","Guardrails","Explain audit veto","—","Pass","true"],
+        ["council-27","Guardrails","Broken research link","—","Pass","medium"],
+        ["council-28","Guardrails","Three independent doubts","—","Pass","low"],
+        ["council-29","Guardrails","Abstainer excluded from mean","—","Pass","80"],
+        ["council-30","Guardrails","Missing seat recorded","—","Pass","[\"operator\"]"],
+        ["council-31","Regression","Resolved veto clears","—","Pass","Start"],
+        ["council-32","Regression","Audit preserves Drop","—","Pass","Drop"],
+        ["council-33","Regression","Abstention differs from absence","—","Pass","[\"customer\"]"],
+        ["council-34","Regression","Missing reply lowers confidence","—","Pass","medium"],
+        ["council-35","Regression","Repeated citation counts once","—","Pass","0.5"],
+        ["council-36","Regression","Ignore non-fact references","—","Pass","null"],
+        ["council-37","Regression","Disjoint facts","—","Pass","0"],
+        ["council-38","Regression","Pairwise average","—","Pass","0.333"],
+        ["council-39","Regression","Collapse title whitespace","—","Pass","A B"],
+        ["council-40","Regression","Bound saved title","—","Pass","80"]
+      ],
+      "liveChecks": [
+        ["Local only","No public endpoint tested."]
+      ],
+      "stackTable": [
+        ["Verdict","Fixed cutoffs from settings","Make the call reproducible","An unconstrained chair can ignore an objection"],
+        ["Evidence","Pairwise intersection over union of fact IDs","Reveal reliance on the same references","Counting citations rewards repetition"]
+      ],
+      "costTable": [
+        ["One local suite","0","0 / 0","₹0","$0 / ₹0","0.0137 / 0.0662 ms"]
+      ],
+      "costNote": "API charges only. Local execution uses no paid inference. Latency shows p50 / p95 per case in one run, excluding suite setup. Hosting, compute and live generation are outside this estimate.",
+      "v1Fixes": [
+        ["High averages can hide dissent","One seat can fall below the floor","Require a minimum score for Start","council-24 · Pass"],
+        ["Repeated references can look independent","One seat can cite the same fact twice","Deduplicate IDs before comparing sets","council-35 · Pass"]
+      ],
+      "ownership": [
+        ["Product scope","Expose disagreement and prevent a strong average from hiding an unresolved objection.","Fixed cutoffs from settings"],
+        ["Evaluation","Check the verdict engine and evidence overlap independently.","Execute fixed inputs, compare outputs and record failures."]
+      ],
+      "qa": [
+        ["What problem drives the design?","Expose disagreement and prevent a strong average from hiding an unresolved objection."],
+        ["Can the council agree for the wrong reason?","Yes. Overlap measures shared identifiers, so different IDs for the same underlying source may escape detection. Review source provenance separately."],
+        ["Why this implementation?","Make the call reproducible. An unconstrained chair can ignore an objection."],
+        ["What failure should a reviewer reproduce?","High averages can hide dissent. Require a minimum score for Start. See council-24 · Pass."],
+        ["How strong is the evidence?","40/40 checks passed for the verdict engine and evidence overlap. No earlier build compared. Regression cases protect current behaviour."],
+        ["What do the guardrails cover?","Quorum, audit veto and confidence. 10/10 passed in this run."],
+        ["What does one run cost?","Local API spend is ₹0. The measured median was 0.0137 ms per case."],
+        ["What would you test next?","Compare blinded human decisions with real council sessions after approval. This suite covers deterministic decisions only."]
+      ],
+      "comparison": "No earlier build compared. Regression cases protect current behaviour.",
+      "next": "Compare blinded human decisions with real council sessions after approval. This suite covers deterministic decisions only."
+    },
     "field": "Decision making",
     "approach": "Give several agents the same brief. Collect their initial judgements separately, then ask each to challenge one assumption."
   },
@@ -1276,7 +1727,191 @@ const stories = {
     "approach": "Start with one scene, one object and one action. Let a visitor change the scene and see what persists."
   },
   "kinetic-lab": {
+    "evals": {
+      "local": true,
+      "headline": "40/40 checks passed for projected joint angles and hold quality.",
+      "metrics": [
+        ["Current","40/40"],
+        ["Earlier","Unmeasured"],
+        ["Guardrails","10/10"],
+        ["Median per case","0.0164 ms"]
+      ],
+      "routing": "The geometry layer converts normalised landmarks into source pixels. It checks visibility, frame dimensions and roll before computing angles. Hold quality uses timing, spread and drift. Repeatability groups comparable trials.",
+      "suite": [
+        ["Core","—","10/10","Known poses and manual errors"],
+        ["Boundary","—","10/10","Thresholds, weak frames and short series"],
+        ["Guardrails","—","10/10","Invalid geometry and missing frames"],
+        ["Regression","—","10/10","Aspect ratio, drift and trial isolation"]
+      ],
+      "allCases": [
+        ["kinetic-lab-01","Core","Bent knee","—","Pass","90"],
+        ["kinetic-lab-02","Core","Extended knee","—","Pass","0"],
+        ["kinetic-lab-03","Core","Arm perpendicular","—","Pass","90"],
+        ["kinetic-lab-04","Core","Upright trunk","—","Pass","0"],
+        ["kinetic-lab-05","Core","Vertical thigh","—","Pass","90"],
+        ["kinetic-lab-06","Core","Stable hold","—","Pass","Green"],
+        ["kinetic-lab-07","Core","Median angle","—","Pass","45"],
+        ["kinetic-lab-08","Core","Manual difference","—","Pass","-5"],
+        ["kinetic-lab-09","Core","Group range","—","Pass","10"],
+        ["kinetic-lab-10","Core","Mean absolute error","—","Pass","5"],
+        ["kinetic-lab-11","Boundary","Visibility floor","—","Pass","90"],
+        ["kinetic-lab-12","Boundary","Ten pixel bone","—","Pass","90"],
+        ["kinetic-lab-13","Boundary","Roll limit","—","Pass","10"],
+        ["kinetic-lab-14","Boundary","Frame edge","—","Pass","90"],
+        ["kinetic-lab-15","Boundary","Zero reference","—","Pass","45"],
+        ["kinetic-lab-16","Boundary","Maximum knee reference","—","Pass","-135"],
+        ["kinetic-lab-17","Boundary","Maximum lean reference","—","Pass","-45"],
+        ["kinetic-lab-18","Boundary","One trial has no range","—","Pass","null"],
+        ["kinetic-lab-19","Boundary","Weak but usable visibility","—","Pass","Amber"],
+        ["kinetic-lab-20","Boundary","Missing interior frame","—","Pass","Amber"],
+        ["kinetic-lab-21","Guardrails","Missing hip","—","Pass","null"],
+        ["kinetic-lab-22","Guardrails","Weak knee","—","Pass","null"],
+        ["kinetic-lab-23","Guardrails","Invalid confidence","—","Pass","null"],
+        ["kinetic-lab-24","Guardrails","Off frame","—","Pass","null"],
+        ["kinetic-lab-25","Guardrails","Coincident points","—","Pass","null"],
+        ["kinetic-lab-26","Guardrails","Zero height","—","Pass","null"],
+        ["kinetic-lab-27","Guardrails","Excess roll","—","Pass","null"],
+        ["kinetic-lab-28","Guardrails","Blank manual input","—","Pass","null"],
+        ["kinetic-lab-29","Guardrails","Impossible thigh value","—","Pass","null"],
+        ["kinetic-lab-30","Guardrails","Missing final frame","—","Pass","Red"],
+        ["kinetic-lab-31","Regression","Pixel aspect ratio compensation","—","Pass","45"],
+        ["kinetic-lab-32","Regression","Right side indices","—","Pass","[24,26,28]"],
+        ["kinetic-lab-33","Regression","Sudden final spike","—","Pass","Red"],
+        ["kinetic-lab-34","Regression","Small coordinate drift","—","Pass","Amber"],
+        ["kinetic-lab-35","Regression","Large coordinate drift","—","Pass","Red"],
+        ["kinetic-lab-36","Regression","Exclude rejected trials","—","Pass","0"],
+        ["kinetic-lab-37","Regression","Manual exclusion","—","Pass","0"],
+        ["kinetic-lab-38","Regression","Separate left and right","—","Pass","2"],
+        ["kinetic-lab-39","Regression","Separate trial sets","—","Pass","2"],
+        ["kinetic-lab-40","Regression","Opposing errors cancel signed bias","—","Pass","0"]
+      ],
+      "liveChecks": [
+        ["Local only","No public endpoint tested."]
+      ],
+      "stackTable": [
+        ["Geometry","Source-pixel vectors","Respect the camera aspect ratio","Normalised coordinates distort non-square frames"],
+        ["Quality","Red, Amber and Green states","Expose unstable measurements","A single angle can conceal tracking loss"]
+      ],
+      "costTable": [
+        ["One local suite","0","0 / 0","₹0","$0 / ₹0","0.0164 / 0.0568 ms"]
+      ],
+      "costNote": "API charges only. Local execution uses no paid inference. Latency shows p50 / p95 per case in one run, excluding suite setup. Hosting, compute and live generation are outside this estimate.",
+      "v1Fixes": [
+        ["Non-square images can distort angles","Normalised axes have different scales","Restore pixel units before computing angles","kinetic-lab-31 · Pass"],
+        ["Opposing errors can hide in a mean","Signed differences cancel","Report absolute error alongside bias","kinetic-lab-10 · Pass"]
+      ],
+      "ownership": [
+        ["Product scope","Withhold unreliable measurements and separate repeatability from absolute accuracy.","Source-pixel vectors"],
+        ["Evaluation","Check projected joint angles and hold quality independently.","Execute fixed inputs, compare outputs and record failures."]
+      ],
+      "qa": [
+        ["What problem drives the design?","Withhold unreliable measurements and separate repeatability from absolute accuracy."],
+        ["Does a stable hold establish accuracy?","A repeatable projection can still be biased. Compare it against a separate reference using the same view, side and time window."],
+        ["Why this implementation?","Respect the camera aspect ratio. Normalised coordinates distort non-square frames."],
+        ["What failure should a reviewer reproduce?","Non-square images can distort angles. Restore pixel units before computing angles. See kinetic-lab-31 · Pass."],
+        ["How strong is the evidence?","40/40 checks passed for projected joint angles and hold quality. No earlier build compared. Regression cases protect current behaviour."],
+        ["What do the guardrails cover?","Invalid geometry and missing frames. 10/10 passed in this run."],
+        ["What does one run cost?","Local API spend is ₹0. The measured median was 0.0164 ms per case."],
+        ["What would you test next?","Collect consented paired measurements across devices and viewpoints. Synthetic poses provide no human accuracy estimate."]
+      ],
+      "comparison": "No earlier build compared. Regression cases protect current behaviour.",
+      "next": "Collect consented paired measurements across devices and viewpoints. Synthetic poses provide no human accuracy estimate."
+    },
     "field": "Movement intelligence",
     "approach": "The first question is when a reading is reliable enough to show. Measurement accuracy remains unverified."
+  },
+  "onion": {
+    "evals": {
+      "local": true,
+      "headline": "40/40 checks passed for layered reading, recall and activity merging.",
+      "metrics": [
+        ["Current","40/40"],
+        ["Earlier","Unmeasured"],
+        ["Guardrails","10/10"],
+        ["Median per case","0.0423 ms"]
+      ],
+      "routing": "The catalog validator checks references and formats. Local history drives recommendations and recall. Sync projects allowed activity into a separate event stream, deduplicates by event ID and applies reset timestamps.",
+      "suite": [
+        ["Core","—","10/10","Catalog, reading depth and personalised picks"],
+        ["Boundary","—","10/10","Recall timing, saves and resets"],
+        ["Guardrails","—","10/10","Invalid packs, event types and private fields"],
+        ["Regression","—","10/10","Delayed recall, conflicting imports and merging"]
+      ],
+      "allCases": [
+        ["onion-01","Core","Library size","—","Pass","66"],
+        ["onion-02","Core","Distinct formats","—","Pass","10"],
+        ["onion-03","Core","Book briefings","—","Pass","6"],
+        ["onion-04","Core","Unique questions","—","Pass","66"],
+        ["onion-05","Core","Discover has four paragraphs","—","Pass","true"],
+        ["onion-06","Core","Understand expands Discover","—","Pass","true"],
+        ["onion-07","Core","Explore expands Understand","—","Pass","true"],
+        ["onion-08","Core","First pick for Science","—","Pass","Science"],
+        ["onion-09","Core","First pick for Literature","—","Pass","Literature"],
+        ["onion-10","Core","First pick for Sociology","—","Pass","Sociology"],
+        ["onion-11","Boundary","Briefing word range","—","Pass","true"],
+        ["onion-12","Boundary","Allow discovery outside interests","—","Pass","true"],
+        ["onion-13","Boundary","New device empty","—","Pass","0"],
+        ["onion-14","Boundary","Save sticks","—","Pass","true"],
+        ["onion-15","Boundary","Undo save","—","Pass","false"],
+        ["onion-16","Boundary","Same day answer is not delayed","—","Pass","0"],
+        ["onion-17","Boundary","Next day counts","—","Pass","1"],
+        ["onion-18","Boundary","Drop device-only reading","—","Pass","0"],
+        ["onion-19","Boundary","Event at reset boundary removed","—","Pass","0"],
+        ["onion-20","Boundary","Save survives feedback reset","—","Pass","1"],
+        ["onion-21","Guardrails","Reject invalid url","—","Pass","true"],
+        ["onion-22","Guardrails","Reject invalid format","—","Pass","true"],
+        ["onion-23","Guardrails","Reject invalid related","—","Pass","true"],
+        ["onion-24","Guardrails","Reject invalid layers","—","Pass","true"],
+        ["onion-25","Guardrails","Reject invalid options","—","Pass","true"],
+        ["onion-26","Guardrails","Reject invalid id","—","Pass","true"],
+        ["onion-27","Guardrails","Reject duplicate pack","—","Pass","true"],
+        ["onion-28","Guardrails","Reject unknown ID on strict sync","—","Pass","true"],
+        ["onion-29","Guardrails","Exclude notes and preferences","—","Pass","[\"cleared\",\"events\",\"signals\"]"],
+        ["onion-30","Guardrails","Reject invalid save type","—","Pass","true"],
+        ["onion-31","Regression","Correct answer schedules three days","—","Pass","1700259200000"],
+        ["onion-32","Regression","Repeated answer earns no extra day","—","Pass","1"],
+        ["onion-33","Regression","Retry after wrong answer","—","Pass","1700086400000"],
+        ["onion-34","Regression","Cross-device duplicate collapsed","—","Pass","1"],
+        ["onion-35","Regression","Out-of-order delivery sorted","—","Pass","open"],
+        ["onion-36","Regression","Reject conflicting event ID","—","Pass","true"],
+        ["onion-37","Regression","Older phone cannot undo reset","—","Pass","0"],
+        ["onion-38","Regression","Reset removes stale feedback","—","Pass","0"],
+        ["onion-39","Regression","Both note versions survive import","—","Pass","true"],
+        ["onion-40","Regression","Repeated import is idempotent","—","Pass","true"]
+      ],
+      "liveChecks": [
+        ["onion · 2026-12-28","HTTP 200 HTML in 479 ms. Public entry only."]
+      ],
+      "stackTable": [
+        ["Reading","Progressively longer layers","Let readers stop after a useful introduction","A single summary cannot expose an objection on demand"],
+        ["Sync","Allowlisted activity and reset timestamps","Limit the payload and prevent stale restores","Whole-profile replication would include notes"]
+      ],
+      "costTable": [
+        ["One local suite","0","0 / 0","₹0","$0 / ₹0","0.0423 / 0.6097 ms"]
+      ],
+      "costNote": "API charges only. Local execution uses no paid inference. Latency shows p50 / p95 per case in one run, excluding suite setup. Hosting, compute and live generation are outside this estimate.",
+      "v1Fixes": [
+        ["Early layers offered too little depth","The first draft compressed the explanation","Require Explore to exceed Understand on layered readings","onion-07 · Pass"],
+        ["Old activity could return after a reset","A second device may still hold earlier events","Apply the latest reset when merging","onion-37 · Pass"]
+      ],
+      "ownership": [
+        ["Product scope","Let readers choose depth and revisit a difficult idea without sharing their private notes.","Progressively longer layers"],
+        ["Evaluation","Check layered reading, recall and activity merging independently.","Execute fixed inputs, compare outputs and record failures."]
+      ],
+      "qa": [
+        ["What problem drives the design?","Let readers choose depth and revisit a difficult idea without sharing their private notes."],
+        ["How do I know the phone actually synced?","These tests verify local merge rules. A controlled save and removal across two paired devices would verify transport and refresh separately."],
+        ["Why this implementation?","Let readers stop after a useful introduction. A single summary cannot expose an objection on demand."],
+        ["What failure should a reviewer reproduce?","Early layers offered too little depth. Require Explore to exceed Understand on layered readings. See onion-07 · Pass."],
+        ["How strong is the evidence?","40/40 checks passed for layered reading, recall and activity merging. No earlier build compared. Regression cases protect current behaviour."],
+        ["What do the guardrails cover?","Invalid packs, event types and private fields. 10/10 passed in this run."],
+        ["What does one run cost?","Local API spend is ₹0. The measured median was 0.0423 ms per case."],
+        ["What would you test next?","Run paired-device checks with a synthetic account and a disconnected phone. The suite never reads personal activity."]
+      ],
+      "comparison": "No earlier build compared. Regression cases protect current behaviour.",
+      "next": "Run paired-device checks with a synthetic account and a disconnected phone. The suite never reads personal activity."
+    },
+    "field": "Personal learning",
+    "approach": "Start with a decision, then work through Discover, Understand and Explore before following the source in Investigate."
   }
 }

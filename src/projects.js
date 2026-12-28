@@ -98,11 +98,13 @@ const projects = [
   {
     "id": "council",
     "category": "lab",
-    "status": "Planned",
+    "status": "In development",
     "title": "AI Council",
     "utility": "What would a room full of AI agents disagree about?",
     "summary": "A team can agree quickly because the first confident answer anchors the discussion. Would independent first opinions expose assumptions?",
-    "planned": "Compare the reasons given before and after discussion and check which objections relied on evidence."
+    "planned": "Compare the reasons given before and after discussion and check which objections relied on evidence.",
+    "done": "A local verdict engine separates missing replies, abstentions and disagreements. An unresolved fatal objection can stop a recommendation.",
+    "current": "Testing decisions on synthetic inputs before evaluating a live discussion."
   },
   {
     "id": "engine",
@@ -120,6 +122,16 @@ const projects = [
     "title": "Kinetic Lab",
     "utility": "AI Movement Intelligence",
     "summary": "How much can a camera reliably tell someone about a movement? Technical validation is underway."
+  },
+  {
+    "id": "onion",
+    "category": "lab",
+    "status": "In development",
+    "title": "Onion",
+    "utility": "How far do I want to follow an idea?",
+    "summary": "A reading starts with a familiar situation. Each layer adds an explanation, an objection or a source.",
+    "done": "The reader holds 60 experiences and six book briefings. It supports saved readings, delayed recall and personalised suggestions.",
+    "current": "Checking how reading activity merges between devices while notes remain local."
   },
   {
     "id": "health",

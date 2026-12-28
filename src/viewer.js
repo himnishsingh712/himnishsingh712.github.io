@@ -77,6 +77,9 @@ function projectVisual(p,s){
 }
 function renderTable(parent,headers,rows,className='evalTable'){
   const tableWrap=create(parent,'div',null,{className:'evalTableWrap'})
+  tableWrap.tabIndex=0
+  tableWrap.setAttribute('role','region')
+  tableWrap.setAttribute('aria-label',headers.join(', '))
   const table=create(tableWrap,'table',null,{className})
   const thead=create(table,'thead')
   const hr=create(thead,'tr')
@@ -88,10 +91,38 @@ function renderTable(parent,headers,rows,className='evalTable'){
   }
   return tableWrap
 }
-function renderEvalsSection(e){
+function renderEvalsSection(e,review){
   if(!e)return
   const wrap=create(copy,'section',null,{className:'evalSection'})
   create(wrap,'h3','Evals & System Decisions')
+  if(review){
+    const box=create(wrap,'div',null,{className:'challenge'})
+    create(box,'b',review.score+' · '+review.date,{className:'evalHeadline'})
+    create(box,'p',review.finding)
+    create(box,'p','L2 tests robustness. L3 checks task quality. Each case counts once. These small samples do not estimate success rates in everyday use.',{className:'evalCaption'})
+    const plan=create(box,'details',null,{className:'note roadmap',open:true})
+    create(plan,'summary','V3 roadmap · proposed changes')
+    for(const [order,basis,action,target] of review.steps){
+      const step=create(plan,'div',null,{className:'step'})
+      create(step,'strong',order+' · '+basis)
+      create(step,'p',action)
+      create(step,'p','Target · '+target,{className:'evalCaption'})
+    }
+    for(const [level,name] of [['L2','Stress tests'],['L3','Task quality']]){
+      const rows=review.cases.filter(row=>row[0].startsWith(level))
+      const details=create(box,'details',null,{className:'note challenges'})
+      create(details,'summary',level+' · '+name+' · '+rows.filter(r=>r[4]==='Pass').length+'/8 passed')
+      for(const [code,label,expected,actual,result] of rows){
+        const item=create(details,'div',null,{className:'caseRow'})
+        create(item,'b',code+' · '+result,{className:result==='Miss'?'miss':''})
+        create(item,'p',label)
+        create(item,'small','Expected '+expected+' · Observed '+actual)
+      }
+    }
+    create(box,'p',review.scope,{className:'evalCaption'})
+    create(box,'p',review.limit)
+    create(wrap,'h3',e.local?'L1 · Implementation checks':'Earlier engineering and live results')
+  }
   if(e.headline)create(wrap,'b',e.headline,{className:'evalHeadline'})
   if(e.metrics?.length){
     const grid=create(wrap,'div',null,{className:'evalGrid'})
@@ -106,11 +137,12 @@ function renderEvalsSection(e){
     create(d,'summary',title)
     build(d)
   }
+  const versions=e.local?['Earlier','Current']:['v1','v2']
   if(e.suite?.length){
-    addDetail('1 · 40-case eval benchmark & live checks',d=>{
-      renderTable(d,['Category','v1','v2','What it validates'],e.suite)
+    addDetail(e.local?'1 · Case results and availability':'1 · 40-case eval benchmark & live checks',d=>{
+      renderTable(d,['Category',...versions,'What it validates'],e.suite)
       if(e.liveChecks?.length){
-        create(d,'p','Live production checks:',{className:'evalSubhead'})
+        create(d,'p',e.local?'Availability':'Live production checks:',{className:'evalSubhead'})
         const ul=create(d,'ul',null,{className:'evalList'})
         for(const [name,obs] of e.liveChecks){
           const li=create(ul,'li')
@@ -120,11 +152,15 @@ function renderEvalsSection(e){
       }
       if(e.allCases?.length){
         const sub=create(d,'details',null,{className:'evalSubDetails'})
-        create(sub,'summary','Inspect all '+e.allCases.length+' individual test cases (ID · v1 → v2 · guardrail)')
-        renderTable(sub,['ID','Category','Scenario','v1','v2','Guardrail'],e.allCases,'evalTable evalCasesTable')
+        create(sub,'summary','Inspect all '+e.allCases.length+' individual test cases'+(e.local?'':' (ID · v1 → v2 · guardrail)'))
+        renderTable(sub,['ID','Category','Scenario',...versions,e.local?'Expected':'Guardrail'],e.allCases,'evalTable evalCasesTable')
       }
     },true)
   }
+  if(e.local)addDetail('2 · Earlier results and limits',d=>{
+    create(d,'p',e.comparison)
+    create(d,'p',e.next)
+  })
   if(e.liveBenchmark?.rows?.length){
     addDetail('2 · Level 2 live production benchmark & honest gaps',d=>{
       if(e.liveBenchmark.summary)create(d,'p',e.liveBenchmark.summary,{className:'evalCaption'})
@@ -153,20 +189,24 @@ function renderEvalsSection(e){
   }
   if(e.costTable?.length){
     addDetail('4 · Token economics, cost per task & observed latency',d=>{
-      create(d,'p','Actual cost today is ₹0 on free tiers. Paid-scale estimates use standard Gemini Flash API reference rates (~$0.15/1M input, ~$0.60/1M output; ₹85/USD).',{className:'evalCaption'})
-      renderTable(d,['Workflow','Calls','Est. tokens (in / out)','Free cost','Paid / 1k runs','Observed latency'],e.costTable,'evalTable evalWideTable')
+      create(d,'p',e.costNote||'Actual cost today is ₹0 on free tiers. Paid-scale estimates use standard Gemini Flash API reference rates (~$0.15/1M input, ~$0.60/1M output; ₹85/USD).',{className:'evalCaption'})
+      renderTable(d,['Workflow','Calls','Est. tokens (in / out)',e.local?'API cost':'Free cost',e.local?'API / 1k runs':'Paid / 1k runs',e.local?'p50 / p95':'Observed latency'],e.costTable,'evalTable evalWideTable')
     })
   }
   if(e.v1Fixes?.length){
-    addDetail('5 · What broke in v1 → how I fixed it',d=>{
-      renderTable(d,['Incident in v1','Root cause','v2 fix','Measured result'],e.v1Fixes,'evalTable evalWideTable')
+    addDetail(e.local?'5 · Risks and safeguards':'5 · What broke in v1 → how I fixed it',d=>{
+      renderTable(d,e.local?['Risk','Cause','Control','Evidence']:['Incident in v1','Root cause','v2 fix','Measured result'],e.v1Fixes,'evalTable evalWideTable')
     })
   }
   if(e.ownership?.length){
-    addDetail('6 · Ownership log: what I decided vs what AI built',d=>{
-      renderTable(d,['Decision area','What I decided (PM)','What AI executed'],e.ownership,'evalTable evalWideTable')
+    addDetail(e.local?'6 · Product decisions and implementation':'6 · Ownership log: what I decided vs what AI built',d=>{
+      renderTable(d,e.local?['Area','Product decision','Implementation']:['Decision area','What I decided (PM)','What AI executed'],e.ownership,'evalTable evalWideTable')
     })
   }
+  if(e.qa)addDetail('7 · Interview questions',d=>{
+    for(const [question,answer] of e.qa){create(d,'strong',question);create(d,'p',answer)}
+  })
+  return wrap
 }
 function projectStory(p){
   const s=stories[p.id]
@@ -176,6 +216,12 @@ function projectStory(p){
   projectVisual(p,s)
   create(copy,'strong',p.utility)
   create(copy,'p',p.summary)
+  const review=challenges[p.id]
+  let jump
+  if(s.evals){
+    const item=create(create(copy,'ul',null,{className:'evalList'}),'li')
+    jump=create(item,'button','Evaluation check · '+(review?review.score+' · V3 roadmap':s.evals.headline),{className:'evalJump'})
+  }
   const section=(title,body)=>{
     if(!body)return
     const group=create(copy,'section')
@@ -194,7 +240,13 @@ function projectStory(p){
   section('In progress',p.current)
   section('Try this',s.experiment)
   section('Next experiment',p.planned)
-  renderEvalsSection(s.evals)
+  const sectionEl=renderEvalsSection(s.evals,review)
+  if(jump)jump.onclick=()=>{
+    const summary=sectionEl.querySelector('summary')
+    summary.parentElement.open=true
+    summary.focus({preventScroll:true})
+    sectionEl.scrollIntoView({block:'start'})
+  }
   if(s.evidence)create(copy,'p',s.evidence,{className:'evidence'})
   addMedia(p,!!s.shots)
   const share=create(links,'button','Copy project link')

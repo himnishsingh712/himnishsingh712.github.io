@@ -4,7 +4,7 @@ import vm from 'node:vm'
 const read=f=>readFileSync(f,'utf8')
 const html=read('index.html')
 for (const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert(existsSync(m[1].split('?')[0]),m[1])
-const js=['projects','art','flow','stories','viewer','site'].map(n=>read('src/'+n+'.js'))
+const js=['projects','art','flow','stories','challenges','viewer','site'].map(n=>read('src/'+n+'.js'))
 new vm.Script(js.join('\n'))
 const {projects,inks,printArt}=vm.runInNewContext(js.slice(0,2).join('\n')+'\n;({projects,inks,printArt})')
 assert.equal(new Set(projects.map(p=>p.id)).size,projects.length)
@@ -49,3 +49,18 @@ function lum(hex){
 const min=Math.min(...[...inks,'#f5f1ea'].map(c=>(lum(c)+.05)/(lum('#211e30')+.05)))
 assert(min>4.5)
 console.log(projects.length+' projects, 1956 nonempty routes, minimum palette contrast '+min.toFixed(2)+':1')
+const challenges=vm.runInNewContext(read('src/challenges.js')+'\n;challenges')
+for(const [id,s] of Object.entries(stories)){
+  if(!s.evals)continue
+  const review=challenges[id]
+  assert(review && review.steps.length===3,id+' needs a review roadmap')
+  assert.equal(review.cases.length,16)
+  assert.equal(new Set(review.cases.map(row=>row[0])).size,16)
+  const expected=['L2','L3'].map(level=>{
+    const rows=review.cases.filter(row=>row[0].startsWith(level+'-'))
+    assert.equal(rows.length,8)
+    assert(rows.every(row=>row[4]===(row[2]===row[3]?'Pass':'Miss')))
+    return level+' '+rows.filter(row=>row[4]==='Pass').length+'/8'
+  }).join(' · ')
+  assert.equal(review.score,expected,id+' score must match its case ledger')
+}

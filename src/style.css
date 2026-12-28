@@ -186,3 +186,13 @@ nav [data-open="field-notes"]{color:var(--mint)}
 .evalList{margin:8px 0 12px;padding-left:18px;font-size:.85em;line-height:1.45}
 .evalList li{margin:6px 0}
 @media(max-width:520px){.evalGrid{grid-template-columns:1fr}}
+.evalJump{text-align:left;padding:0;text-decoration:underline;text-underline-offset:3px;line-height:1.55}
+.evalTableWrap:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.evalSection{scroll-margin-top:12px}
+
+.challenge{margin:0 0 26px;overflow-wrap:anywhere}
+.challenge .step,.challenge .caseRow{padding:12px 0;border-top:1px solid #211e3038}
+#copy .challenge .step p,#copy .challenge .caseRow p{margin:5px 0}
+.challenge .step strong,.challenge .caseRow b{font:700 13px/1.35 Arial;letter-spacing:.015em}
+.challenge .miss{border-left:4px solid currentColor;padding-left:7px}
+.challenge small{display:block;line-height:1.5;font-variant-numeric:tabular-nums}
