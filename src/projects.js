@@ -59,9 +59,9 @@ const projects = [
     ],
     "utility": "How does a store change when the shopper is an AI agent?",
     "summary": "Two stores can sell the same product and describe delivery, returns and variants in completely different ways. Can a shopping agent recognise which offer meets a buyer’s actual constraints?",
-    "done": "Built a side-by-side store simulator comparing normal website copy against AI-ready product facts under identical buyer constraints, with simulated checkout and deterministic TypeScript grading. Added a listing checkup tool that audits pasted copy or a public product link and builds a verified-only Schema.org patch.",
-    "decision": "Store A and Store B run in separate AI calls so structured facts never leak into free-text reasoning. An 18-second failover switches models smoothly on free-tier limits, and I replaced developer jargon with plain-English product cards while keeping raw JSON-LD behind a technical toggle.",
-    "planned": "Compare cautious versus optimistic buyer modes across twenty real D2C product pages with a human merchandiser checking which flagged copy errors actually hurt conversion.",
+    "done": "Built an India-first (INR) tool where you paste any D2C product link to get deterministic AI Readability, Navigability and Shoppability scores, a side-by-side Current vs Agentic AI website preview with highlighted diffs, a verified-only Schema.org patch, and a live ₹ Store A vs Store B test.",
+    "decision": "Replaced a complex USD slider lab with a single URL bar built for Indian e-commerce realities like hidden COD fees, pincode delivery walls and unboxing-video return clauses. One isolated Gemini call drives the preview while TypeScript computes all scores and blocks fabricated facts.",
+    "planned": "Benchmark fifteen live Indian D2C product pages across skincare, audio and coffee to see which missing policy detail causes the biggest AI checkout drop-off.",
     "url": "https://agentic-commerce-eosin.vercel.app/"
   },
   {

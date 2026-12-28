@@ -97,9 +97,9 @@ const stories = {
   "commerce": {
     "field": "Retail strategy",
     "name": "Agentic Commerce Engine",
-    "decisionTitle": "Normal website copy lost sales to an AI shopper",
-    "approach": "Give the same AI shopper a strict budget, delivery deadline and return rule, then send it separately into a normal-copy store and an AI-ready structured store. Compare missed sales, wrong buys and the simulated checkout gate.",
-    "question": "Should an agent assume a missing return policy is favourable? I let visitors toggle between Ask Before Buying and Guess & Buy Fast so they can watch both failure modes live."
+    "decisionTitle": "Indian D2C pages hide what AI shoppers need most",
+    "approach": "Paste any Indian product link to score AI Readability, Navigability and Shoppability, then compare your current page side-by-side against an Agentic AI-ready version in ₹ INR — or run a live AI shopper across Store A vs Store B.",
+    "question": "Why do Indian D2C websites trip up AI shoppers? Pincode walls, hidden COD and shipping fees, coupon fine print and vague return rules stall autonomous buying before checkout."
   },
   "export": {
     "field": "B2B strategy",

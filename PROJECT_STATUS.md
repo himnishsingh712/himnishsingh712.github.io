@@ -3,7 +3,7 @@ Approved release · AI Field Notes includes six build diaries (including Brand T
 Static site for GitHub Pages. The Lab shares the main stage with five work projects. Each destination adds a graphic layer to a session-only print. Personal Builds and About use the same accessible detail view. No visitor account or external API.
 
 ## 28 December 2026 · Agentic Commerce Engine
-Published `commerce` (Agentic Commerce Engine, live at `https://agentic-commerce-eosin.vercel.app/`) as `Ready` with side-by-side Store A vs Store B comparison, simulated checkout gate, deterministic TypeScript grading, plain-English default view (with raw JSON-LD behind a technical toggle), and Bring-Your-Own Listing Checkup. Bumped `projects.js` and `stories.js` cache query to `?v=notes3` in both `index.html` and `manage.html`.
+Published `commerce` (Agentic Commerce Engine v2 — India-first `₹ INR` Website → Agentic AI Preview, live at `https://agentic-commerce-eosin.vercel.app/`) as `Ready` with 3 deterministic pillar scores (AI Readability, Navigability, Shoppability), side-by-side Current vs Agentic AI website preview with highlighted diffs, Indian D2C presets, verified-only `INR` Schema.org JSON-LD patch, and a localized `₹` Store A vs Store B shopper race. Bumped `projects.js` and `stories.js` cache query to `?v=notes4` in both `index.html` and `manage.html`.
 
 ## 28 December 2026 · audit fixes
 A full audit of the site found eight defects. Seven are fixed and published.
