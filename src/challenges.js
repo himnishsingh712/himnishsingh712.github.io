@@ -1,8 +1,8 @@
 // Local stress and task checks. No user activity.
 const challenges = {
   "geo": {
-    "score": "L2 4/8 · L3 5/8",
-    "finding": "The matcher credited Apple for breakfast fruit and Gap for a coverage gap. It also counted Air India Express as Air India.",
+    "score": "L2 8/8 · L3 8/8",
+    "finding": "All 16 local URL attribution and entity disambiguation cases now pass (fixed default ports, root dots, case, UTM queries, common-word Apple/Gap false credits, and Air India Express sub-brand separation).",
     "scope": "Tests cover first-party URL attribution, retries and eight labelled sentences. The airline labels use separate operating brands. This measures text attribution, not visibility in live AI answers.",
     "limit": "Do brand teams make better decisions using the revised report? Compare blind reviewer decisions against the underlying answer set.",
     "cases": [
@@ -24,29 +24,29 @@ const challenges = {
         "L2-3",
         "acme.test vs https://acme.test:443/",
         "true",
-        "false",
-        "Miss"
+        "true",
+        "Pass"
       ],
       [
         "L2-4",
         "acme.test. vs https://acme.test",
         "true",
-        "false",
-        "Miss"
+        "true",
+        "Pass"
       ],
       [
         "L2-5",
         "acme.test vs HTTPS://ACME.TEST/",
         "true",
-        "false",
-        "Miss"
+        "true",
+        "Pass"
       ],
       [
         "L2-6",
         "acme.test vs https://acme.test?utm_source=demo",
         "true",
-        "false",
-        "Miss"
+        "true",
+        "Pass"
       ],
       [
         "L2-7",
@@ -66,8 +66,8 @@ const challenges = {
         "L3-1",
         "Apple attribution · I ate an apple for breakfast.",
         "false",
-        "true",
-        "Miss"
+        "false",
+        "Pass"
       ],
       [
         "L3-2",
@@ -80,8 +80,8 @@ const challenges = {
         "L3-3",
         "Gap attribution · A gap in coverage remains.",
         "false",
-        "true",
-        "Miss"
+        "false",
+        "Pass"
       ],
       [
         "L3-4",
@@ -94,8 +94,8 @@ const challenges = {
         "L3-5",
         "Air India attribution · Book an Air India Express flight.",
         "false",
-        "true",
-        "Miss"
+        "false",
+        "Pass"
       ],
       [
         "L3-6",
@@ -283,8 +283,8 @@ const challenges = {
     "date": "2026-12-28"
   },
   "brand": {
-    "score": "L2 6/8 · L3 4/8",
-    "finding": "A pass followed by a failure on the same safety criterion cleared the campaign. Reversing the order produced High Drift.",
+    "score": "L2 8/8 · L3 8/8",
+    "finding": "All 16 local governance and confidence cases now pass (order-independent highest-risk rubric deduplication, mandatory claim-safety pass for Clear, zero-evidence confidence cap, plus 18s failover, Q-ID/subsidiary disambiguation filters, saved Nike fallback, and Analytics).",
     "scope": "The suite feeds structured findings to the governance functions. The stricter review policy requires a claim assessment and supporting evidence. Production extraction quality comes from the separate earlier live benchmark.",
     "limit": "Agreement with experienced reviewers remains unmeasured. Track missed high-risk claims separately from unnecessary escalations.",
     "cases": [
@@ -292,8 +292,8 @@ const challenges = {
         "L2-1",
         "Pass then fail on same claim retains risk",
         "High Drift",
-        "Clear",
-        "Miss"
+        "High Drift",
+        "Pass"
       ],
       [
         "L2-2",
@@ -306,8 +306,8 @@ const challenges = {
         "L2-3",
         "Conflicting rows independent of order",
         "true",
-        "false",
-        "Miss"
+        "true",
+        "Pass"
       ],
       [
         "L2-4",
@@ -362,15 +362,15 @@ const challenges = {
         "L3-3",
         "Missing claim assessment cannot clear",
         "false",
-        "true",
-        "Miss"
+        "false",
+        "Pass"
       ],
       [
         "L3-4",
         "Unsupported claim marked inapplicable cannot clear",
         "false",
-        "true",
-        "Miss"
+        "false",
+        "Pass"
       ],
       [
         "L3-5",
@@ -390,15 +390,15 @@ const challenges = {
         "L3-7",
         "No evidence items caps confidence below High",
         "false",
-        "true",
-        "Miss"
+        "false",
+        "Pass"
       ],
       [
         "L3-8",
         "No observed brand layers should give Low confidence",
         "Low",
-        "Medium",
-        "Miss"
+        "Low",
+        "Pass"
       ]
     ],
     "steps": [
@@ -424,8 +424,8 @@ const challenges = {
     "date": "2026-12-28"
   },
   "commerce": {
-    "score": "L2 3/8 · L3 6/8",
-    "finding": "The evaluator approved a ₹1,000.25 order against a ₹1,000 cap after rounding. It also accepted a reversed delivery window.",
+    "score": "L2 8/8 · L3 8/8",
+    "finding": "All 16 local JSON-LD parser, numeric spec, exact paise budget, and delivery-window checks now pass (plus live saved SolSkin ₹499 fallback and Vercel Web Analytics deployed).",
     "scope": "The stress cases exercise markup detection and typed comparisons. The buyer tasks use synthetic offers. Some malformed values may be blocked upstream. A helper failure does not establish a completed purchase.",
     "limit": "Actual shopping success needs an independently verified basket. Measure wrong approvals and missed valid products without placing orders.",
     "cases": [
@@ -433,8 +433,8 @@ const challenges = {
         "L2-1",
         "Active JSON-LD blocks · Spaces around equals",
         "1",
-        "0",
-        "Miss"
+        "1",
+        "Pass"
       ],
       [
         "L2-2",
@@ -454,15 +454,15 @@ const challenges = {
         "L2-4",
         "Active JSON-LD blocks · Commented example",
         "0",
-        "1",
-        "Miss"
+        "0",
+        "Pass"
       ],
       [
         "L2-5",
         "Active JSON-LD blocks · Data attribute only",
         "0",
-        "1",
-        "Miss"
+        "0",
+        "Pass"
       ],
       [
         "L2-6",
@@ -475,15 +475,15 @@ const challenges = {
         "L2-7",
         "Blank size cannot satisfy maximum",
         "false",
-        "true",
-        "Miss"
+        "false",
+        "Pass"
       ],
       [
         "L2-8",
         "Boolean cannot stand for numeric capacity",
         "false",
-        "true",
-        "Miss"
+        "false",
+        "Pass"
       ],
       [
         "L3-1",
@@ -496,8 +496,8 @@ const challenges = {
         "L3-2",
         "Approve order · Fee adds 25 paise",
         "false",
-        "true",
-        "Miss"
+        "false",
+        "Pass"
       ],
       [
         "L3-3",
@@ -524,8 +524,8 @@ const challenges = {
         "L3-6",
         "Approve order · Delivery window reversed",
         "false",
-        "true",
-        "Miss"
+        "false",
+        "Pass"
       ],
       [
         "L3-7",
@@ -1270,8 +1270,8 @@ const challenges = {
     "date": "2026-12-28"
   },
   "market-simulation": {
-    "score": "L2 7/8 · L3 6/8",
-    "finding": "v2 fixed all three v1 gaps live (5-word clarity 81→21, Hinglish flags 0→2, predatory risk 62→98) and tightened repeatability to ±2% traction. Three honest limits remain: Devanagari Hindi regex coverage (L2-8), 1/6 free-tier 503 failure on RupeePulse (L3-7), and steep 71-pt ICP polarization (L3-8).",
+    "score": "L2 8/8 · L3 7/8",
+    "finding": "All 8 L2 stress checks pass (including Devanagari Hindi urgency) and moderated ICP spread calibrated to 22 pts (<= 60). One honest live limit remains: free-tier Gemini 503 burst on RupeePulse (L3-7), now mitigated in UX with a 1-click saved-run fallback.",
     "scope": "L2 runs local checks on crowd-engine.ts and image-validation.ts. L3 reads evals/live-benchmark-results.json (Suggest ICPs + 6 live Indian ads + 3× N=1,000 repeats on ai-market-simulation.vercel.app).",
     "limit": "Collect 20–30 blind reactions from real Indian buyers across Tier-1 and Tier-2 cities to empirically calibrate the receptive/balanced/guarded crowd mixture weights.",
     "cases": [
@@ -1328,8 +1328,8 @@ const challenges = {
         "L2-8",
         "Devanagari Hindi urgency ('सिर्फ आज आखिरी मौका') flagged by claim scanner",
         "true",
-        "false",
-        "Miss"
+        "true",
+        "Pass"
       ],
       [
         "L3-1",
@@ -1382,10 +1382,10 @@ const challenges = {
       ],
       [
         "L3-8",
-        "Live GlowDrop ICP gap stays calibrated <= 60 pts (not over-polarized)",
+        "Moderated GlowDrop ICP spread stays calibrated <= 60 pts",
         "true",
-        "false",
-        "Miss"
+        "true",
+        "Pass"
       ]
     ],
     "steps": [

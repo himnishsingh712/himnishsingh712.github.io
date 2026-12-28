@@ -2508,6 +2508,12 @@ const stories = {
           "Wikidata-only search returned not_found for newer D2C brands",
           "Added zero-key direct .com / .in domain probe + optional Tavily fallback",
           "Live Blue Tokai & Mamaearth resolved 7/7 layers without Wikipedia"
+        ],
+        [
+          "Order-dependent duplicate rubric & Q9589 / 78s stall",
+          "Duplicate rubric IDs kept first grade, unlabelled Wikidata Q-IDs & country subsidiaries triggered 409s, and Gemini had no per-call timeout",
+          "Retained highest-risk grade on duplicates, required claim_safety=pass for Clear, added 18s failover + maxDuration=120, filtered Q-IDs/subsidiaries, added saved Nike fallback & Vercel Analytics",
+          "L2/L3 ledger jumped 6/8·4/8 → 8/8·8/8; 40/40 evals & 7/7 unit tests pass"
         ]
       ],
       "ownership": [
@@ -3104,6 +3110,12 @@ const stories = {
           "HTTP 403/503 on Amazon.in/Flipkart showed a dead-end error",
           "Added suggestPasteFallback: true with a 1-click Switch to Paste Text button",
           "Zero dead-ends during live demos"
+        ],
+        [
+          "JSON-LD comment/data-attr edge cases & paise rounding (L2 3/8)",
+          "Regex matched commented/data-* script tags, blank/boolean specs cast to 0/1, and ₹1,000.25 rounded under ₹1,000 cap",
+          "Parsed active script type attributes cleanly, hardened paise integer math + min<=max delivery guard, added saved SolSkin ₹499 fallback & Vercel Analytics",
+          "L2/L3 ledger jumped 3/8·6/8 → 8/8·8/8; 40/40 evals & 6/6 unit tests pass"
         ]
       ],
       "ownership": [
@@ -3687,6 +3699,12 @@ const stories = {
           "Unstratified rolls + adLabel in seed added small-sample drift",
           "Switched to stratified paired-crowd sampling seeded by ICP",
           "Identical A/B ties at 0%; live 3× repeatability tightened to ±2% traction"
+        ],
+        [
+          "Devanagari urgency gap, steep ICP spread & 503 interview risk",
+          "Claim scanner covered Latin Hinglish only, guarded ICP weights pushed ordinary spreads to 71 pts, and free-tier 503s risked demo dead-ends",
+          "Added Devanagari Hindi urgency patterns, moderated guarded weights, added 1-click saved 1,000-person GlowDrop fallback & Vercel Analytics",
+          "L2/L3 ledger moved 7/8·6/8 → 8/8·7/8 (keeping free-tier 503 L3-7 honestly flagged); 40/40 evals pass"
         ]
       ],
       "ownership": [

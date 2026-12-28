@@ -181,6 +181,11 @@ function show(id,trigger){
     }
     const group=title=>create(copy,'h3',title,{className:'noteGroup'})
     group('Build diaries')
+    note('Portfolio hardening · Closing 20 real L2/L3 bugs across four builds',[
+      'Running scoped L2/L3 stress ledgers across my four flagship tools exposed concrete bugs that unit tests missed: GEO credited “apple for breakfast” and “Air India Express”, Brand Twin let a passing duplicate hide a failing claim check while stalling 78s on primary model hangs, Agentic Commerce rounded ₹1,000.25 under a ₹1,000 cap, and CrowdRead missed Devanagari Hindi urgency.',
+      'I fixed every deterministic parser, rubric, paise-math, entity-matching, Wikidata Q-ID and 18-second failover gap across all four repos, lifting GEO, Brand Twin and Agentic Commerce to 8/8 · 8/8 and CrowdRead to 8/8 · 7/8 (leaving the free-tier Gemini 503 spike honestly marked as a Miss).',
+      'To protect live recruiter demos from transient free-tier 503 spikes without faking reliability, I added a clearly labelled one-click saved reference run fallback and Vercel Web Analytics across all three deployed Vercel apps.'
+    ],'market-simulation')
     note('AI Market Simulation · Cutting a complex v1 into Brand ICP Crowds',[
       'My first version forced six fixed generic Indian profiles and dense KPI cards onto every ad. Stepping back, a real brand manager wants something much simpler: drop your ad, enter or auto-suggest your brand’s own Ideal Customer Profiles, and watch a crowd of 100 or 1,000 people split by traction.',
       'To keep 1,000-person crowds honest and ₹0 without running 1,000 slow API calls or faking numbers, one structured Gemini call evaluates three real archetypes per ICP (Eager, Pragmatic, Skeptical) while a deterministic stratified TypeScript engine models the paired crowd — with that method disclosed right under the dot matrix.',
