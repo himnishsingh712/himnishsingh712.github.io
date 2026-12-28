@@ -65,8 +65,24 @@ const projects = [
     "url": "https://agentic-commerce-eosin.vercel.app/"
   },
   {
-    "id": "export",
+    "id": "market-simulation",
     "category": "work",
+    "status": "Ready",
+    "title": "AI Market Simulation",
+    "lines": [
+      "AI Market",
+      "Simulation"
+    ],
+    "utility": "Would two audiences read the same ad differently?",
+    "summary": "A billboard can make perfect sense to the team that wrote it and leave a passer-by with an entirely different promise. Could a simulated audience expose that gap early?",
+    "url": "https://ai-market-simulation.vercel.app/",
+    "done": "Built CrowdRead (INR), where a brand drops any ad copy or poster, enters or auto-suggests 2–4 Ideal Customer Profiles, and runs a modeled synthetic crowd of 100 or 1,000 people to compare ICP traction visually — with isolated A/B testing and a Human Reality Check.",
+    "decision": "Rebuilt v1 after its 6 fixed generic personas felt too complex. One Gemini call now reads 3 buyer archetypes per ICP while a seeded stratified TypeScript engine models the 100/1,000 crowd deterministically, cutting repeatability variance to 2% and fixing all three v1 live gaps.",
+    "planned": "Calibrate crowd mixture weights against 20–30 blind real Indian buyer reactions, add Devanagari urgency checks, and add paid multi-provider failover for free-tier 503 bursts."
+  },
+  {
+    "id": "export",
+    "category": "lab",
     "status": "Planned",
     "title": "Autonomous Export Opportunity Agent",
     "lines": [
@@ -76,18 +92,6 @@ const projects = [
     "utility": "Which export leads deserve a closer look?",
     "summary": "A distributor can look like an attractive lead because it sells the right category while having no evidence of buying from private-label suppliers.",
     "planned": "Compare a small hand-reviewed list with an automated shortlist. Investigate the false positives before considering any outreach."
-  },
-  {
-    "id": "market-simulation",
-    "category": "work",
-    "status": "Ready",
-    "title": "AI Market Simulation",
-    "utility": "Would two audiences read the same ad differently?",
-    "summary": "A billboard can make perfect sense to the team that wrote it and leave a passer-by with an entirely different promise. Could a simulated audience expose that gap early?",
-    "url": "https://ai-market-simulation.vercel.app/",
-    "done": "Built CrowdRead (INR), where a brand drops any ad copy or poster, enters or auto-suggests 2–4 Ideal Customer Profiles, and runs a modeled synthetic crowd of 100 or 1,000 people to compare ICP traction visually — with isolated A/B testing and a Human Reality Check.",
-    "decision": "Rebuilt v1 after its 6 fixed generic personas felt too complex. One Gemini call now reads 3 buyer archetypes per ICP while a seeded stratified TypeScript engine models the 100/1,000 crowd deterministically, cutting repeatability variance to 2% and fixing all three v1 live gaps.",
-    "planned": "Calibrate crowd mixture weights against 20–30 blind real Indian buyer reactions, add Devanagari urgency checks, and add paid multi-provider failover for free-tier 503 bursts."
   },
   {
     "id": "multiverse",

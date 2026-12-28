@@ -2527,7 +2527,19 @@ const stories = {
           "Engineered 4-to-1 call consolidation, 40-case guardrail suite and live benchmark runner"
         ]
       ]
-    }
+    },
+    "shots": [
+      [
+        "brand-twin",
+        "7-layer Brand Twin",
+        "Nike’s 7-layer Brand Twin grounded from official site copy, live homepage visuals and curated sources."
+      ],
+      [
+        "brand-studio",
+        "Brand intake",
+        "Enter a brand name, URL, notes or decks to compile an evidence-bound Brand Twin with zero fabricated layers."
+      ]
+    ]
   },
   "commerce": {
     "field": "Retail strategy",
@@ -3111,7 +3123,19 @@ const stories = {
           "Built and ran the 22-call interleaved live benchmark and published raw unfiltered metrics"
         ]
       ]
-    }
+    },
+    "shots": [
+      [
+        "commerce-diff",
+        "Agentic diff",
+        "Deterministic AI Readability, Navigability and Shoppability scores beside a Current vs Agentic AI storefront preview."
+      ],
+      [
+        "commerce-studio",
+        "URL checkup",
+        "Paste any Indian D2C product link or try one-click Rupee examples to uncover pincode walls, COD fees and return traps."
+      ]
+    ]
   },
   "export": {
     "field": "B2B strategy",
@@ -3682,7 +3706,19 @@ const stories = {
           "Fixed short-copy, Hinglish & predatory health guards and verified all 3 live on production"
         ]
       ]
-    }
+    },
+    "shots": [
+      [
+        "market-crowd",
+        "1,000-person crowd",
+        "Modeled 1,000-person crowd dot-matrix ranking traction across four brand-matched Indian ICPs."
+      ],
+      [
+        "market-studio",
+        "ICP studio",
+        "Paste ad copy or upload a poster, edit or auto-suggest brand ICPs, and choose a 100 or 1,000-person crowd."
+      ]
+    ]
   },
   "multiverse": {
     "field": "Interactive fiction",
