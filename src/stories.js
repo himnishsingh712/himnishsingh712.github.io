@@ -5152,6 +5152,6 @@ const stories = {
       "next": "Run paired-device checks with a synthetic account and a disconnected phone. The suite never reads personal activity."
     },
     "field": "Personal learning",
-    "approach": "Start with a decision, then work through Discover, Understand and Explore before following the source in Investigate."
+    "evidence": "Try Discover, Understand and Explore, then open Investigate for the source. You can read without pairing."
   }
 }

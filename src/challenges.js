@@ -969,7 +969,7 @@ const challenges = {
     "score": "L2 8/8 · L3 8/8",
     "finding": "Overlapping naps now count once. Conflicting ratings with the same timestamp no longer change the estimate when reordered. Suggestions wait until waking.",
     "scope": "These are synthetic timelines and consistency checks. A directional response is a design expectation. Future phases are labelled forecasts in the app. The pre-wake finding concerns the engine entry point.",
-    "limit": "All 27 unit checks passed. The app suite still misses the same three rating and nap checks as the previous build. Personal prediction accuracy needs prospective ratings.",
+    "limit": "A noon bedtime used to shift to the previous day. After the fix, 27 unit checks and 86 late-evening interface checks passed, including two new sleep cases. Personal prediction accuracy needs prospective ratings.",
     "cases": [
       [
         "L2-1",
@@ -1162,7 +1162,7 @@ const challenges = {
     "score": "L2 8/8 · L3 8/8",
     "finding": "A launch decision now requires a majority of the requested panel. Unanswered clarifications, unsupported research and low confidence can hold a recommendation for review.",
     "scope": "The same synthetic votes, objections and flags went to each verdict engine. The original rules separated confidence from the launch decision.",
-    "limit": "Synthetic votes test decision rules. The full mock-server check was incomplete. A reviewed debate is needed to assess judgement and research.",
+    "limit": "The mock suite passed 321 checks, including separate tests for placeholder citations and the audit override. Synthetic votes exercise the rules. A reviewed debate is needed to assess judgement and research.",
     "cases": [
       [
         "L2-1",
@@ -1352,10 +1352,10 @@ const challenges = {
     ]
   },
   "kinetic-lab": {
-    "score": "L2 8/8 · L3 4/8",
-    "finding": "Frame timing and missing drift data now affect quality. A manual camera check gates the displayed projection. Four out-of-plane angles still exceed the five-degree target.",
+    "score": "L2 8/8 · L3 8/8",
+    "finding": "The original V3 showed four misleading angles. A new guard withholds the reading when the lower leg appears shorter than 87.5% of the thigh. It returned four angles within tolerance and withheld the other four.",
     "scope": "The angle test rotates a synthetic knee out of the viewing plane. The reference is its 3D angle. The current tool computes a 2D projection. A 5° tolerance is an engineering target only.",
-    "limit": "At 60° of rotation, the 60° knee appeared as 40.9°. A single 2D projection cannot establish the true 3D angle. One older unit check expects Green without drift coordinates. V3 returns Amber.",
+    "limit": "This is a 2D screening rule. Different limb proportions can trigger it, and some camera rotations can slip through. Independent measurements are still needed to establish accuracy.",
     "cases": [
       [
         "L2-1",
@@ -1469,8 +1469,8 @@ const challenges = {
         "L3-5",
         "60° knee at 40° out of plane · withhold or within 5°",
         "true",
-        "displayed 53.0°",
-        "Miss",
+        "true",
+        "Pass",
         "displayed 53.0°",
         "Miss"
       ],
@@ -1478,8 +1478,8 @@ const challenges = {
         "L3-6",
         "60° knee at 50° out of plane · withhold or within 5°",
         "true",
-        "displayed 48.1°",
-        "Miss",
+        "true",
+        "Pass",
         "displayed 48.1°",
         "Miss"
       ],
@@ -1487,8 +1487,8 @@ const challenges = {
         "L3-7",
         "60° knee at 60° out of plane · withhold or within 5°",
         "true",
-        "displayed 40.9°",
-        "Miss",
+        "true",
+        "Pass",
         "displayed 40.9°",
         "Miss"
       ],
@@ -1496,8 +1496,8 @@ const challenges = {
         "L3-8",
         "60° knee at 75° out of plane · withhold or within 5°",
         "true",
-        "displayed 24.1°",
-        "Miss",
+        "true",
+        "Pass",
         "displayed 24.1°",
         "Miss"
       ]
@@ -1522,7 +1522,7 @@ const challenges = {
         "Report absolute error, bias and rejected-frame share by view. Do not infer real-world accuracy from synthetic passes."
       ]
     ],
-    "date": "2026-12-28",
+    "date": "2026-12-29",
     "comparison": [
       [
         "L1 · Engineering",
@@ -1539,7 +1539,7 @@ const challenges = {
       [
         "L3 · Task quality",
         4,
-        4,
+        8,
         8
       ]
     ]

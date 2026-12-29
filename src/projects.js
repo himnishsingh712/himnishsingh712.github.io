@@ -133,12 +133,14 @@ const projects = [
   {
     "id": "onion",
     "category": "lab",
-    "status": "In development",
+    "status": "Ready",
     "title": "Onion",
+    "url": "https://onion-reading-room.vercel.app/",
     "utility": "How far do I want to follow an idea?",
-    "summary": "A reading starts with a familiar situation. Each layer adds an explanation, an objection or a source.",
-    "done": "The reader holds 60 experiences and six book briefings. It supports saved readings, delayed recall and personalised suggestions.",
-    "current": "All 66 readings have three layers and a source. Testing delayed recall and recommendations over longer reading sessions."
+    "summary": "Why does a refund feel like a gift? Onion starts with a question like this and lets you choose how deep to go. Read a short introduction, unpack the idea, explore a counterexample or follow the source.",
+    "done": "V3 includes 60 readings and six book briefings, delayed recall prompts, offline access and bookmarks. Paired devices sync reading progress, feedback and bookmarks. Notes and collections stay on the device.",
+    "decision": "Reading on a phone should still work when the laptop is closed. Onion saves locally first and shows how many activity records the cloud has confirmed.",
+    "current": "The next test is whether readers can explain an idea in their own words a week later."
   },
   {
     "id": "health",

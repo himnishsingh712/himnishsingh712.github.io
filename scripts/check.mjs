@@ -3,14 +3,22 @@ import {readFileSync, existsSync} from 'node:fs'
 import vm from 'node:vm'
 const read=f=>readFileSync(f,'utf8')
 const html=read('index.html')
-for (const m of html.matchAll(/(?:src|href)="([^"#]+)"/g)) assert(existsSync(m[1].split('?')[0]),m[1])
+const root='https://himnishsingh712.github.io/'
+const canonical='<link rel="canonical" href="'+root+'">'
+assert(html.includes(canonical))
+const image='assets/share-portfolio.png'
+for(const tag of ['og:image','twitter:image'])assert(html.includes(tag+'" content="'+root+image+'"'))
+const png=readFileSync(image)
+assert.equal(png.readUInt32BE(16),1200)
+assert.equal(png.readUInt32BE(20),630)
+for (const m of html.replace(canonical,'').matchAll(/(?:src|href)="([^"#]+)"/g)) assert(existsSync(m[1].split('?')[0]),m[1])
 const js=['projects','art','flow','stories','challenges','viewer','site'].map(n=>read('src/'+n+'.js'))
 new vm.Script(js.join('\n'))
 const {projects,inks,printArt}=vm.runInNewContext(js.slice(0,2).join('\n')+'\n;({projects,inks,printArt})')
 assert.equal(new Set(projects.map(p=>p.id)).size,projects.length)
 assert(projects.filter(p=>p.category==='work').length>=5)
 for (const p of projects){
-  assert(/^[a-z0-9-]+$/.test(p.id) && !['about','personal','lab','print','field-notes'].includes(p.id))
+  assert(/^[a-z0-9-]+$/.test(p.id) && !['about','personal','lab','print','field-notes','changelog'].includes(p.id))
   assert(['work','lab','personal'].includes(p.category))
   assert(['Ready','Planned','In development','Status to confirm'].includes(p.status))
   for(const key of ['done','decision','current','planned']){
@@ -78,7 +86,7 @@ for(const c of pairs){
     }
   }
 }
-for(const [i,a,b] of [[0,360,359],[1,48,72],[2,48,68]]){
+for(const [i,a,b] of [[0,360,359],[1,48,72],[2,48,72]]){
   assert.equal(pairs.reduce((n,c)=>n+c.comparison[i][1],0),a)
   assert.equal(pairs.reduce((n,c)=>n+c.comparison[i][2],0),b)
 }

@@ -95,7 +95,7 @@ art.onpointermove=e=>{
 }
 art.onpointerleave=()=>{art.style.removeProperty('--angle');art.style.removeProperty('--zoom')}
 
-function addMedia(p,hasViewer=false){
+function addMedia(p,hasViewer=false,hasLaunch=false){
   for(const image of [p.cover,...(p.gallery||[])].filter(Boolean)){
     create(copy,'img','',{src:image.src,alt:image.alt,loading:'lazy'})
   }
@@ -104,7 +104,7 @@ function addMedia(p,hasViewer=false){
     if(p.video.captions) create(player,'track','',{src:p.video.captions,kind:'captions',srclang:'en',label:'English',default:true})
   }
   for(const [key,label] of [['url','Visit project'],['demo','Open demo'],['repo','View source']]){
-    if(hasViewer&&key==='url'&&p.category==='personal') continue
+    if(key==='url'&&(hasLaunch||hasViewer&&p.category==='personal')) continue
     if(p.status==='Ready' && p[key]?.startsWith('https://')){
       create(links,'a',label+' ↗',{href:p[key],target:'_blank',rel:'noopener noreferrer'})
     }
@@ -129,9 +129,11 @@ function show(id,trigger){
   const group=p?.category
   dialog.classList.toggle('study',!!p)
   const notes=id==='field-notes'
-  const link=notes?'#field-notes':p?'#project/'+p.id:'#work'
-  if(notes||p||location.hash==='#field-notes'||location.hash.startsWith('#project/'))history.replaceState(null,'',link)
-  document.title=notes?'AI Field Notes · Himnish Singh':p?p.title+' · Himnish Singh':homeTitle
+  const log=id==='changelog'
+  const link=log?'#changelog':notes?'#field-notes':p?'#project/'+p.id:'#work'
+  dialog.dataset.route=link
+  if(log||notes||p||location.hash==='#changelog'||location.hash==='#field-notes'||location.hash.startsWith('#project/'))history.replaceState(null,'',link)
+  document.title=log?'Changelog · Himnish Singh':notes?'AI Field Notes · Himnish Singh':p?p.title+' · Himnish Singh':homeTitle
   const motif=index>=0 ? index : group==='lab' ? lab.indexOf(p)+1 : id==='about'?5:3
   const siblings=projects.filter(item=>item.category===group)
   const continuation=index>=0 ? destinations[(index+1)%6] : group==='personal'||group==='lab'?siblings[(siblings.indexOf(p)+1)%siblings.length]:destinations[0]
@@ -165,6 +167,20 @@ function show(id,trigger){
       }
     }
     addMedia(p)
+    }
+  } else if(log){
+    heading('Changelog','Latest updates')
+    for(const [date,text,target,label] of [
+      ['29 Dec 2026','Onion V3 is live. Read offline and pick up on another paired device.','onion','Open the Onion story'],
+      ['29 Dec 2026','Kinetic Lab now withholds four misleading angles. The nine projects passed all 144 fixed stress and task checks on replay.','kinetic-lab','See the test limits'],
+      ['29 Dec 2026','HimFit now uses wake time to distinguish an afternoon sleep from one that crosses midnight.','health','Explore HimFit'],
+      ['29 Dec 2026','Kalga Valley joins Island and Campus. Follow 19 fictional travellers through a winter storm.','civilisation','Play the simulations'],
+      ['28 Dec 2026','Added V2 and V3 results side by side, with the original test cases and decisions behind the changes.','field-notes','Read AI Field Notes']
+    ]){
+      const entry=create(copy,'section')
+      create(entry,'h3',date,{className:'noteGroup'})
+      create(entry,'p',text)
+      create(entry,'button',label+' ↗',{onclick:()=>show(target)})
     }
   } else if(notes){
     heading('AI Field Notes','Build diaries · Experiments · Playbook')
@@ -292,8 +308,10 @@ for(const b of document.querySelectorAll('[data-open]')){
 $('#exit').onclick=()=>dialog.close()
 dialog.onclick=e=>{if(e.target===dialog) dialog.close()}
 dialog.onclose=()=>{
+  // A newer fragment can open before the previous close event runs.
+  if(dialog.open)return
   copy.querySelectorAll('video').forEach(v=>v.pause())
-  if(location.hash==='#field-notes'||location.hash.startsWith('#project/'))history.replaceState(null,'','#work')
+  if(location.hash===dialog.dataset.route&&dialog.dataset.route!=='#work')history.replaceState(null,'','#work')
   document.title=homeTitle
   opener.focus({preventScroll:true})
   flow.pause(paused)
@@ -304,7 +322,8 @@ updateMotion()
 const homeTitle=document.title
 function fromLink(){
   const id=location.hash.split('#project/')[1]
-  if(location.hash==='#field-notes')show('field-notes')
+  if(location.hash==='#changelog')show('changelog')
+  else if(location.hash==='#field-notes')show('field-notes')
   else if(projects.some(item=>item.id===id))show(id)
   else if(dialog.open)dialog.close()
 }

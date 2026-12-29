@@ -202,3 +202,7 @@ nav [data-open="field-notes"]{color:var(--mint)}
 .scoreCompare span{font-size:.9em}
 .scoreCompare strong{font-variant-numeric:tabular-nums;white-space:nowrap}
 #copy .allBuilds p{font-size:.9em;line-height:1.5}
+
+footer [data-open="changelog"]{color:var(--mint);min-height:44px}
+.openOnion{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--ink);color:var(--dark);border-radius:50px;font-weight:bold}
+@media(max-width:940px){footer{flex-wrap:wrap;gap:6px 16px;justify-content:center}}

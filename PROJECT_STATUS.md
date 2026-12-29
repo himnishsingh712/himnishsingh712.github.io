@@ -54,3 +54,8 @@ Checked local Edge at 320, 390, 1024 and 1440 pixels, direct links, screenshots,
 The Civilisation page now offers a third playable world. Kalga follows 19 fictional travellers through a 21-day winter rescue scenario. The standalone build uses generated characters, local saves separate from Island and Campus, and no roster service. Geography credits and the Three.js license are included. The previous comparison still covers only Island and Campus.
 
 Verified the launch link, keyboard play and pause, journal, fictional cast and saved timeline after reload at 320, 390 and 1280 pixels in headless Edge. Four simulation tests passed. The existing registry, comparison, reduced-motion and SVG checks passed. Physical phone testing remains open.
+
+## 29 December 2026 · Onion, sharing and V3 follow-up
+Onion is Ready in The Lab. It links to the standalone reader and describes device-specific notes and paired activity. The homepage serves a 1200 × 630 Open Graph and large-card image drawn from the six portfolio motifs. The footer opens #changelog. The single-page site uses one sharing card for all fragment links. No social posts, visitor tracking or remote assets were added.
+
+The original 144 L2/L3 cases passed twice after the Kinetic Lab update. Four synthetic angles were withheld. The original V3 result was 140/144. The same-input L1 comparison stays at 359/360 because Brand requires evidence. Its revised 40/40 run is separate. Added HimFit wake-date and Council citation fixture results. Human testing remains open.

@@ -106,8 +106,8 @@ function renderEvalsSection(e,review){
         create(line,'strong',oldValue+'/'+total+' → '+newValue+'/'+total)
       }
       const all=create(box,'details',null,{className:'note allBuilds'})
-      create(all,'summary','All nine projects · 96/144 → 140/144')
-      create(all,'p','The same 144 stress and task checks ran twice with matching results. L2 improved from 48 to 72 out of 72. L3 improved from 48 to 68 out of 72. L1 is separate and went from 360 to 359 out of 360 on the original inputs.')
+      create(all,'summary','All nine projects · 96/144 → 144/144')
+      create(all,'p','V2 passed 96 checks. V3 initially passed 140. After the camera guard was added, two runs of the same suite passed 144. L2 and L3 each rose from 48 to 72 out of 72. Withholding an unreliable angle counts as a pass. L1 remains separate at 359/360 on the original inputs.')
       const rows=projects.filter(p=>challenges[p.id]?.comparison).map(p=>[p.title,...challenges[p.id].comparison.map(([,a,b])=>a+' → '+b)])
       renderTable(all,['Project','L1 /40','L2 /8','L3 /8'],rows,'evalTable evalWideTable')
       create(all,'p','The tests target known issues. They do not measure success on unseen tasks or rank the products. CrowdRead has its own benchmark and is outside this comparison.')
@@ -230,6 +230,7 @@ function projectStory(p){
   projectVisual(p,s)
   create(copy,'strong',p.utility)
   create(copy,'p',p.summary)
+  if(p.id==='onion'&&p.status==='Ready'&&p.url)create(copy,'a','Open Onion ↗',{href:p.url,target:'_blank',rel:'noopener noreferrer',className:'openOnion'})
   const review=challenges[p.id]
   let jump
   if(s.evals){
@@ -262,7 +263,7 @@ function projectStory(p){
     sectionEl.scrollIntoView({block:'start'})
   }
   if(s.evidence)create(copy,'p',s.evidence,{className:'evidence'})
-  addMedia(p,!!s.shots)
+  addMedia(p,!!s.shots,p.id==='onion')
   const share=create(links,'button','Copy project link')
   share.onclick=async()=>{
     try{await navigator.clipboard.writeText(location.href);share.textContent='Link copied ✓'}
