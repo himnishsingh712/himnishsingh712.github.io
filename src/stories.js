@@ -3742,6 +3742,10 @@ const stories = {
       ]
     ]
   },
+  "mandate": {
+    "field": "Brand management simulation",
+    "approach": "Run the same quarter twice under the same market conditions. In one run, match the price cut. In the other, invest in distribution. Compare what each decision cost, which customers switched and what the team could reasonably have known at the time."
+  },
   "multiverse": {
     "field": "Interactive fiction",
     "approach": "Keep the opening scene fixed. Let the visitor make one choice and compare the consequences across two timelines."

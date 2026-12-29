@@ -59,3 +59,6 @@ Verified the launch link, keyboard play and pause, journal, fictional cast and s
 Onion is Ready in The Lab. It links to the standalone reader and describes device-specific notes and paired activity. The homepage serves a 1200 × 630 Open Graph and large-card image drawn from the six portfolio motifs. The footer opens #changelog. The single-page site uses one sharing card for all fragment links. No social posts, visitor tracking or remote assets were added.
 
 The original 144 L2/L3 cases passed twice after the Kinetic Lab update. Four synthetic angles were withheld. The original V3 result was 140/144. The same-input L1 comparison stays at 359/360 because Brand requires evidence. Its revised 40/40 run is separate. Added HimFit wake-date and Council citation fixture results. Human testing remains open.
+
+## 29 December 2026 · mandate
+Added Mandate to The Lab as Planned. The concept is a real-brand decision simulator starting with a proposed Indian skincare case. No implementation, demo or results are claimed. The six print layers are unchanged.

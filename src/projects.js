@@ -143,6 +143,15 @@ const projects = [
     "current": "The next test is whether readers can explain an idea in their own words a week later."
   },
   {
+    "id": "mandate",
+    "category": "lab",
+    "status": "Planned",
+    "title": "Mandate",
+    "utility": "Paper trading for brand managers and CMOs.",
+    "summary": "Your biggest competitor cuts prices. Do you follow, protect your margins or put the money into distribution? I want to practise decisions like these with a real brand, a simulated budget and a market that reacts.",
+    "planned": "Start with Formula RX in Indian skincare. Separate public facts from financial assumptions, then follow a decision through sales, profit, market share and brand equity. Let the team disagree and give the player room to prove them wrong."
+  },
+  {
     "id": "health",
     "category": "personal",
     "status": "Ready",
