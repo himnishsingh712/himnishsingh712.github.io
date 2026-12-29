@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Kalga · 19 friends, 21 days</title>  <script type="module" crossorigin src="./assets/index-CPdDYllA.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-yXHBpX0t.css">
+</head>
+<body>
+<canvas tabindex="0" aria-label="Kalga village. Drag to pan, right drag to orbit, wheel to zoom. Arrows, Q, E, plus, minus and Home work too."></canvas>
+<div id="labels" aria-hidden="true"></div>
+<header>
+<div class="badge glass"><svg viewBox="0 0 55 50" width="48" height="44" aria-hidden="true"><circle cx="37" cy="13" r="10" fill="#ffb65b"/><path fill="#dbeee1" d="M0 40 21 6 32 24 38 17 55 40Z"/><path fill="#21483f" d="m5 39 15-23 5 8-5-2-4 7-2-1-6 11zm23 0 10-15 8 11-7-4-2 4-3-2-3 6Z"/><path stroke="#f5cd7f" stroke-width="2" d="M3 44h48"/></svg>
+<div><h1>KALGA</h1><small>19 FRIENDS &nbsp; / &nbsp; 21 DAYS</small></div></div>
+<div class="clock glass"><div><strong id="day"></strong><span id="when"></span></div><div id="sky"></div></div>
+<div class="tools glass"><button id="saves">Timelines</button><button id="powers" class="gold">✦ Intervene</button></div>
+</header>
+<div id="summary" class="glass"></div>
+<div id="maptools" class="glass"><button id="people">People</button><select id="layer" aria-label="Map layer"><option>Landmarks</option><option>Warmth</option><option>People</option><option>Clean</option></select></div>
+<div id="intro" class="glass" hidden><button id="skip" aria-label="Hide premise">×</button><small>27 DECEMBER · PARVATI VALLEY</small><h2>Stranded in Kalga Valley</h2><p>A storm cuts off the trail behind you. No power, no deliveries. Rescue reaches Kalga in 21 days. Will 19 friends share food and warmth until then?</p><button id="watch" class="gold">Watch the trek</button></div>
+<section class="glass" id="feed">
+<div class="row"><button id="fold" aria-expanded="true">Village journal <span>−</span></button><button id="history">Expand ↗</button></div>
+<div id="events"></div></section>
+<section class="glass" id="inspector" hidden><button id="hide" aria-label="Close inspection">×</button><div id="details"></div></section>
+<nav class="glass">
+<button id="zoomIn" aria-label="Zoom in">+</button><button id="zoomOut" aria-label="Zoom out">−</button><button id="left" aria-label="Turn left">↶</button><button id="right" aria-label="Turn right">↷</button><button id="home" aria-label="Reset camera">⌂</button><button id="help" aria-label="Guide">?</button>
+</nav>
+<div class="glass" id="transport"><button class="gold" id="pause" aria-label="Pause">Ⅱ</button>
+<div><small>TIME PER DAY</small><select id="pace" aria-label="Time per day"><option value="8">8 seconds</option><option value="30">30 seconds</option><option value="90" selected>90 seconds</option><option value="300">5 minutes</option><option value="900">15 minutes</option><option value="3600">1 hour</option><option value="86400">Real time</option></select></div>
+<button id="recap">Trip diary ↗</button></div>
+<footer><a href="../../#project/civilisation">← Portfolio</a> · Fictional cast · <a href="./SOURCES.md">Map credits</a> · <a href="https://www.openstreetmap.org/copyright" rel="noreferrer" target="_blank">© OpenStreetMap contributors</a></footer>
+<dialog aria-labelledby="title"><button id="dismiss" aria-label="Close">×</button><article></article></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="loading" role="status">Opening the trail to Kalga…</div></body></html>

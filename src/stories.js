@@ -960,8 +960,8 @@ const stories = {
     },
     "field": "Behavioural simulation",
     "name": "Daybreak",
-    "experiment": "Open the island, inspect a building and follow a resident. Try a drought through God powers. Who still offers food once the harvest changes? The same event can affect two households differently.",
-    "evidence": "Playable desktop demos with fictional profiles. Each world saves in this browser. The screenshots show one run. Your timeline can diverge.",
+    "experiment": "In Kalga Valley, a storm cuts off 19 friends for 21 days. Start the trek and follow the village journal. Who shares a heated room when firewood runs low? On the island, try a drought. On campus, watch what changes when supplies can arrive through the gate.",
+    "evidence": "Three playable worlds with fictional characters and separate browser saves. The published comparison covers Island and Campus only.",
     "actions": [
       [
         "Play the island",
@@ -970,6 +970,10 @@ const stories = {
       [
         "Try the campus",
         "campus"
+      ],
+      [
+        "Play Kalga Valley",
+        "kalga"
       ]
     ],
     "shots": [

@@ -49,3 +49,8 @@ Twelve entries have individual fragment links. The four built projects have deci
 The GEO example renders the existing report against fictional answers. Both WebGL demos use a generated cast and separate browser saves. The personal apps link to their existing public hosts. Their practice views use fictional numbers and examples. The only personal app captures are public entry screens. There is no account data or live inference in these examples.
 
 Checked local Edge at 320, 390, 1024 and 1440 pixels, direct links, screenshots, keyboard and reduced motion, sample interactions, editor and SVG output. The GEO comparison table scrolls independently on narrow screens. The owner approved the full layout, public demo builds, seven screenshots and Market Simulation for release. No private application data is part of this release.
+
+## Kalga Valley · civilisation
+The Civilisation page now offers a third playable world. Kalga follows 19 fictional travellers through a 21-day winter rescue scenario. The standalone build uses generated characters, local saves separate from Island and Campus, and no roster service. Geography credits and the Three.js license are included. The previous comparison still covers only Island and Campus.
+
+Verified the launch link, keyboard play and pause, journal, fictional cast and saved timeline after reload at 320, 390 and 1280 pixels in headless Edge. Four simulation tests passed. The existing registry, comparison, reduced-motion and SVG checks passed. Physical phone testing remains open.
