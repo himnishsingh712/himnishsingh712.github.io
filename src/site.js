@@ -319,6 +319,14 @@ dialog.onclose=()=>{
 }
 updateMotion()
 
+// Contact line under the name, so a visitor can reach out without opening About.
+{
+  const line=create($('.identity'),'p',null,{className:'contact'})
+  create(line,'span','PGDM, MICA 2025–27')
+  create(line,'a','Email',{href:'mailto:himnishsingh@gmail.com'})
+  create(line,'a','LinkedIn ↗',{href:'https://www.linkedin.com/in/himnishsingh',target:'_blank',rel:'noopener noreferrer'})
+}
+
 const homeTitle=document.title
 function fromLink(){
   const id=location.hash.split('#project/')[1]
