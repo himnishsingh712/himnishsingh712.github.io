@@ -36,6 +36,14 @@ for (const p of projects){
   }
 }
 const stories=vm.runInNewContext(read('src/stories.js')+'\n;stories')
+// The editor must read the same registry build as the homepage, or it can save over newer entries.
+const registry=f=>(read(f).match(/src\/projects\.js\?v=([\w.-]+)/)||[])[1]
+assert(registry('index.html') && registry('index.html')===registry('manage.html'),'manage.html and index.html must load the same projects.js version')
+for(const [id,s] of Object.entries(stories)){
+  if(!s.glance)continue
+  assert(Array.isArray(s.glance) && s.glance.length===3,id+' glance needs what it does, a result and a limit')
+  for(const line of s.glance)assert(typeof line==='string' && line.trim() && line.length<=200 && !/https?:|[<>]/i.test(line),id+' glance line')
+}
 for(const [id,s] of Object.entries(stories)){
   assert(projects.some(p=>p.id===id),id)
   for(const [key,,desc] of s.shots||[])assert(desc&&existsSync('assets/approved/'+key+'.webp'),key)

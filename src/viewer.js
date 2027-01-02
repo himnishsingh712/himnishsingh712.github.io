@@ -230,6 +230,14 @@ function projectStory(p){
   projectVisual(p,s)
   create(copy,'strong',p.utility)
   create(copy,'p',p.summary)
+  if(s.glance){
+    const box=create(copy,'dl',null,{className:'glance'})
+    box.setAttribute('aria-label','At a glance')
+    for(const [label,text] of [['What it does',s.glance[0]],['Result',s.glance[1]],['Limit',s.glance[2]]]){
+      create(box,'dt',label)
+      create(box,'dd',text)
+    }
+  }
   if(p.id==='onion'&&p.status==='Ready'&&p.url)create(copy,'a','Open Onion ↗',{href:p.url,target:'_blank',rel:'noopener noreferrer',className:'openOnion'})
   const review=challenges[p.id]
   let jump

@@ -206,3 +206,10 @@ nav [data-open="field-notes"]{color:var(--mint)}
 footer [data-open="changelog"]{color:var(--mint);min-height:44px}
 .openOnion{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;background:var(--ink);color:var(--dark);border-radius:50px;font-weight:bold}
 @media(max-width:940px){footer{flex-wrap:wrap;gap:6px 16px;justify-content:center}}
+.identity .contact{display:flex;flex-wrap:wrap;gap:0 .9em;margin-top:2px;font-size:clamp(13px,.95vw,16px);color:var(--type)}
+.identity .contact a{min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.identity .contact a:hover{color:var(--mint)}
+.study #copy .glance{display:grid;grid-template-columns:max-content 1fr;gap:8px 18px;margin:20px 0 6px;padding:16px 18px;border:1px solid;border-radius:14px;font-size:.9em}
+.study #copy .glance dt{font-weight:700}
+.study #copy .glance dd{margin:0}
+@media(max-width:560px){.study #copy .glance{grid-template-columns:1fr;gap:2px}.study #copy .glance dd{margin-bottom:8px}}

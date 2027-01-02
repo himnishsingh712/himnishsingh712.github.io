@@ -1,6 +1,7 @@
 // Optional demo and editorial metadata, keyed by stable registry id.
 const stories = {
   "geo": {
+    "glance": ["Groups AI answers by buying question and engine, then counts brand mentions, competitors and the sites they cite.", "40/40 checks passed for brand attribution and report arithmetic.", "The demo replays fictional answers. It does not query live AI engines yet."],
     "evals": {
       "local": true,
       "headline": "40/40 checks passed for brand attribution and report arithmetic.",
@@ -16,10 +17,6 @@ const stories = {
         [
           "Guardrails",
           "10/10"
-        ],
-        [
-          "Median per case",
-          "0.0145 ms"
         ]
       ],
       "routing": "Prominence matches names and aliases in answer text, groups successful observations by engine and prompt, then averages the selected engines. The provisional score weights mentions at 50%, voice at 30% and owned citations at 20%.",
@@ -490,6 +487,7 @@ const stories = {
     "decisionTitle": "One good answer was too easy to cherry-pick"
   },
   "civilisation": {
+    "glance": ["Fictional residents weigh hunger, fatigue, personality and past encounters in three playable 3D worlds.", "40/40 checks passed for the Island and Campus browser demos.", "Needs a browser with 3D graphics. Matched runs are still needed to study how residents respond to a shock."],
     "evals": {
       "local": true,
       "headline": "40/40 checks passed for the Island and Campus browser demos.",
@@ -996,6 +994,7 @@ const stories = {
     "decisionTitle": "I could see an argument, but I couldn’t explain it"
   },
   "health": {
+    "glance": ["One daily log for food, nutrients, sleep, habits and training that works offline and syncs.", "40/40 checks passed for the rule-based energy estimate.", "Personal prediction accuracy needs ratings collected over time."],
     "evals": {
       "local": true,
       "headline": "40/40 checks passed for the rule-based energy estimate.",
@@ -1474,6 +1473,7 @@ const stories = {
     "decisionTitle": "Which date should count?"
   },
   "prep": {
+    "glance": ["A placement workspace: company research, CV points linked to roles, and mock interview practice.", "40/40 checks passed for role classification and CV imports.", "The role labels cover a small vocabulary. Rehearsal quality needs independent reviewers."],
     "evals": {
       "local": true,
       "headline": "40/40 checks passed for role classification and CV imports.",
@@ -1952,6 +1952,7 @@ const stories = {
     "decisionTitle": "A polished bullet still needs a defence"
   },
   "brand": {
+    "glance": ["Builds a 7-layer brand twin from a name, URL or deck, then audits campaign pages, comps, reels or copy against it.", "40/40 guardrail checks. In a live stress test, 3 of 5 brands resolved directly and 4 of 4 campaign audits passed.", "Screenshot capture worked for 1 of 6 live URLs in that test."],
     "field": "Brand strategy",
     "name": "Brand Twin Studio",
     "decisionTitle": "Raw CSS gave Nike a video-player font",
@@ -2552,6 +2553,7 @@ const stories = {
     ]
   },
   "commerce": {
+    "glance": ["Scores an Indian D2C product page for AI readability, navigability and shoppability, and previews an AI-ready version.", "40/40 guardrail checks. In a live 10-brand run, 6 pages were scored and 4 hit free-tier limits.", "Tested on synthetic offers and markup. Real shop purchases are a separate question."],
     "field": "Retail strategy",
     "name": "Agentic Commerce Engine",
     "decisionTitle": "Indian D2C pages hide what AI shoppers need most",
@@ -3159,6 +3161,7 @@ const stories = {
     "question": "How much evidence should a lead need before it reaches a sales team? I would show the reason for inclusion and the most important missing fact side by side."
   },
   "market-simulation": {
+    "glance": ["Tests ad copy or a poster on a modelled crowd of 100 or 1,000 people across 2 to 4 customer profiles.", "40/40 guardrail checks, and repeated 1,000-person runs stayed within ±2%.", "The crowd mix is not yet calibrated against real buyers. Blind reactions from 20 to 30 Indian buyers are the next step."],
     "field": "Consumer research",
     "name": "CrowdRead",
     "decisionTitle": "Fixed generic personas cluttered v1; brand-matched ICP crowds made it click",
@@ -3751,6 +3754,7 @@ const stories = {
     "approach": "Keep the opening scene fixed. Let the visitor make one choice and compare the consequences across two timelines."
   },
   "council": {
+    "glance": ["A local verdict engine separates missing replies, abstentions and disagreements in an AI debate.", "40/40 checks passed for the verdict engine and evidence overlap.", "Synthetic votes test the rules. A reviewed debate is needed to judge its research."],
     "evals": {
       "local": true,
       "headline": "40/40 checks passed for the verdict engine and evidence overlap.",
@@ -4691,6 +4695,7 @@ const stories = {
     "approach": "The first question is when a reading is reliable enough to show. Measurement accuracy remains unverified."
   },
   "onion": {
+    "glance": ["60 readings and six book briefings, each in layers from a 1-minute intro to the sources, with delayed recall and offline reading.", "40/40 checks passed for layered reading, recall and activity merging.", "Reading depth and seven-day recall still need feedback from readers."],
     "evals": {
       "local": true,
       "headline": "40/40 checks passed for layered reading, recall and activity merging.",
