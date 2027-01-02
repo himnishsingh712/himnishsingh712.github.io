@@ -12,7 +12,7 @@ const png=readFileSync(image)
 assert.equal(png.readUInt32BE(16),1200)
 assert.equal(png.readUInt32BE(20),630)
 for (const m of html.replace(canonical,'').matchAll(/(?:src|href)="([^"#]+)"/g)) assert(existsSync(m[1].split('?')[0]),m[1])
-const js=['projects','art','flow','stories','challenges','viewer','site'].map(n=>read('src/'+n+'.js'))
+const js=['projects','art','flow','stories','project-sections','challenges','viewer','site'].map(n=>read('src/'+n+'.js'))
 new vm.Script(js.join('\n'))
 const {projects,inks,printArt}=vm.runInNewContext(js.slice(0,2).join('\n')+'\n;({projects,inks,printArt})')
 assert.equal(new Set(projects.map(p=>p.id)).size,projects.length)
@@ -36,6 +36,23 @@ for (const p of projects){
   }
 }
 const stories=vm.runInNewContext(read('src/stories.js')+'\n;stories')
+const sections=vm.runInNewContext(read('src/project-sections.js')+'\n;projectSections')
+assert.deepEqual(Object.keys(sections).sort(),Array.from(projects,p=>p.id).sort(),'project sections must match the registry')
+for(const p of projects){
+  const s=stories[p.id]
+  const page=sections[p.id]
+  assert(s, p.id+' needs a story')
+  for(const [field,body] of Object.entries(page)){
+    assert(['why','what','decision','insight','evaluation','cost'].includes(field),p.id+' unknown field '+field)
+    assert(typeof body==='string'&&body.trim()&&body.length<=420,p.id+' invalid '+field)
+  }
+  assert(page.insight&& (page.decision||p.decision||s.question),p.id+' needs insight and a product decision')
+  assert(p.done||s.approach,p.id+' needs an implementation or a proposed approach')
+  assert(page.cost||p.status==='Planned',p.id+' needs a cost baseline')
+}
+for(const [id,category] of [['mandate','work'],['civilisation','lab']]){
+  assert.equal(projects.find(p=>p.id===id)?.category,category,id+' classification differs from the reviewed placement')
+}
 // The editor must read the same registry build as the homepage, or it can save over newer entries.
 const registry=f=>(read(f).match(/src\/projects\.js\?v=([\w.-]+)/)||[])[1]
 assert(registry('index.html') && registry('index.html')===registry('manage.html'),'manage.html and index.html must load the same projects.js version')

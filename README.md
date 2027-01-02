@@ -28,3 +28,5 @@ The demo folders are static snapshots. GEO is a static rendering of the sample r
 
 ### Release notes and link previews
 Keep the latest changes short in the changelog branch of src/site.js. Check #changelog and the footer button by keyboard. The static homepage metadata references assets/share-portfolio.png. Reuse the public site URL and update the file name and metadata together if a cached preview needs replacing. The picture uses the site artwork and is not loaded by the visible homepage. Social platforms can cache it independently. Run node scripts/check.mjs to check its dimensions and the scorecard totals.
+
+For the canonical public coordination protocol and handoff requirements, see [Portfolio collaboration](COLLABORATION.md).
