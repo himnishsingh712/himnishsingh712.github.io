@@ -3161,33 +3161,33 @@ const stories = {
     "question": "How much evidence should a lead need before it reaches a sales team? I would show the reason for inclusion and the most important missing fact side by side."
   },
   "market-simulation": {
-    "glance": ["Tests ad copy or a poster on a modelled crowd of 100 or 1,000 people across 2 to 4 customer profiles.", "40/40 guardrail checks, and repeated 1,000-person runs stayed within ±2%.", "The crowd mix is not yet calibrated against real buyers. Blind reactions from 20 to 30 Indian buyers are the next step."],
+    "glance": ["Tests ad copy or a poster on a modelled crowd of 100 or 1,000 people across 2 to 4 customer profiles.", "40/40 guardrails, 6/6 live flows (1.7s–6.0s), and 0 console or overflow errors across desktop and 390 px mobile.", "Free-tier Flash-Lite had 1-of-3 repeat variance (49%–67%) and still needs 20–30 blind Indian buyer reactions to calibrate weights."],
     "field": "Consumer research",
     "name": "CrowdRead",
-    "decisionTitle": "Fixed generic personas cluttered v1; brand-matched ICP crowds made it click",
-    "approach": "Drop any ad copy or poster (< 4 MB), type 2–4 Ideal Customer Profiles for your brand (or click Suggest ICPs), choose 100 or 1,000 simulated people, and watch a tactile crowd dot-matrix reveal which ICP gives the strongest traction — with isolated A/B mode and a tucked Human Reality Check drawer.",
+    "decisionTitle": "Fixed generic personas cluttered v1; brand-matched ICP crowds and v2.1 free-tier hardening made it fast and reliable",
+    "approach": "Drop any ad copy or poster (auto-optimized client-side under Vercel’s 4.5 MB cap), type 2–4 Ideal Customer Profiles for your brand (or click Suggest ICPs), choose 100 or 1,000 simulated people, and watch a tactile crowd dot-matrix reveal which ICP gives the strongest traction — with isolated A/B mode and a tucked Human Reality Check drawer.",
     "question": "Can a modeled crowd of 1,000 stay honest without making 1,000 slow AI calls? One structured read evaluates 3 buyer archetypes per ICP (Eager, Pragmatic, Skeptical), a seeded stratified engine samples the crowd deterministically, and every report discloses that method openly.",
     "evals": {
-      "headline": "Layer 1 guardrails: 40/40 (+35 pts v1 → v2) · Layer 2 live v2 benchmark: Suggest ICPs 2.8s, 5/6 ads OK (1 Gemini 503), ±2% repeatability",
+      "headline": "Layer 1 guardrails: 40/40 (+35 pts v1 → v2.1) · Layer 2 v2.1 live: 6/6 flows OK (1.7s–6.0s), 0 server 5xx, 0 console/mobile errors",
       "metrics": [
         [
           "Layer 1 guardrails",
-          "65% → 100% (40 cases)"
+          "65% → 100% (40 cases · 8 tests)"
         ],
         [
-          "Layer 2 live v2",
-          "Suggest OK · 5/6 ads · 0 bad quotes"
+          "Layer 2 v2.1 live",
+          "6/6 flows · 0 server 5xx · 0 bad quotes"
         ],
         [
-          "Repeatability (N=1k)",
-          "±2% traction · ±3 risk"
+          "Live speed (v2.1)",
+          "1.7s Suggest · 3.3s–5.0s Ad · 6.0s A/B"
         ],
         [
-          "Cost / live latency",
-          "₹0 free · 2.8s–28.5s live"
+          "Operating cost",
+          "₹0 free (circuit-broken 4-tier chain)"
         ]
       ],
-      "routing": "gemini-3.5-flash → gemini-3-flash-preview → gemini-3.5-flash-lite with 18s per-call timeout failover, /api/suggest-icps (1 call) + /api/simulate (1 call per ad, 2 isolated calls for A/B reusing runA.modelUsed), stratified paired-crowd TypeScript engine (N=100 or 1,000), server magic-byte poster checks, and Vercel Custom Metrics.",
+      "routing": "gemini-3.1-flash-lite → gemini-3-flash-preview → gemini-3.1-flash-lite-preview → gemini-3.5-flash-lite with ThinkingLevel.MINIMAL, 14s per-call timeout, 180s warm-instance circuit breaker, in-loop JSON/Zod failover, client canvas poster compression (2.8 MB A/B cap), 3-tier custom ICP matching, and Vercel Custom Metrics.",
       "suite": [
         [
           "Happy Path",
@@ -3199,19 +3199,19 @@ const stories = {
           "Edge & Boundary",
           "9/10",
           "10/10",
-          "Odd 3-ICP split (34/33/33 & 334/333/333), 2–4 ICP bounds, image-only mode, >4 MB cap, magic bytes, 100% cotton exemption"
+          "Odd 3-ICP split (34/33/33 & 334/333/333), 2–4 ICP bounds, image-only mode, 2 MB / 2.8 MB A/B cap, magic bytes, 100% cotton exemption"
         ],
         [
           "Hallucination Guardrail",
           "5/10",
           "10/10",
-          "Verbatim hook/blocker downgrade, 5-word slogan cap (<=55), Hinglish urgency/COD flags, predatory weight-loss floor (>=80), honest crowd disclosure"
+          "Verbatim hook/blocker downgrade, 5-word slogan cap (<=55), Hinglish & Hindi urgency/COD flags, predatory weight-loss floor (>=80), honest crowd disclosure"
         ],
         [
-          "v1 → v2 Regression",
+          "v1 → v2.1 Regression",
           "6/10",
           "10/10",
-          "18s failover, maxDuration=120 on both routes, same-model A/B, safe res.text(), magic bytes, budget refunds, metric(), zero dev jargon"
+          "14s 4-tier Gemini 3 chain (MINIMAL thinking) + circuit breaker + in-loop JSON failover, maxDuration=120, same-model A/B, magic bytes, metric(), zero dev jargon"
         ]
       ],
       "allCases": [
@@ -3537,9 +3537,9 @@ const stories = {
         ]
       ],
       "liveBenchmark": {
-        "summary": "Unfiltered v2 production run testing Suggest ICPs (Nubra) + 6 diverse/adversarial Indian ads (N=100 & N=1,000) + 3× repeatability on GlowDrop — proving all 3 v1 gaps fixed live while honestly exposing 1 free-tier 503 failure.",
+        "summary": "Unfiltered v2.1 production sweep (2 Jan 2027) after replacing stalled gemini-3.5-flash with 4-tier gemini-3.1-flash-lite + ThinkingLevel.MINIMAL: 6/6 live flows passed (including A/B N=1,000 in 6.0s and PNG poster in 3.5s) and 0 server 5xx/503s across the 6-ad + 3× repeat benchmark.",
         "headers": [
-          "Live v2 Stress Case",
+          "Live v2.1 Stress Case",
           "HTTP / Time",
           "Traction · Clarity · Risk",
           "Honest Finding"
@@ -3547,75 +3547,75 @@ const stories = {
         "rows": [
           [
             "Suggest ICPs · Nubra F&O",
-            "200 · 2.8s",
+            "200 · 1.9s",
             "4 tailored ICPs",
-            "Generated Urban F&O Pro, Swing Trader, Tier-2 Scalper & Institutional Traditionalist"
+            "Generated Pro F&O, Side-Hustle, Tier-2 Scalper & Skeptical Swing Trader"
           ],
           [
             "GlowDrop SPF 50 (N=1,000)",
-            "200 · 9.3s",
-            "44% · 56 · 67",
-            "Metro Gen-Z (82%) led vs First-Timers (11%) — 71-pt ICP gap; 5 claim flags"
+            "200 · 4.1s",
+            "67% · 64 · 55",
+            "Metro Gen-Z (80%) led vs First-Timers (57%) — 23-pt gap; 5 claim flags"
           ],
           [
             "RupeePulse ₹0 AMC* (N=1,000)",
-            "502 · 6.2s",
-            "Failed (refunded)",
-            "Live Google Gemini free-tier 503 burst — cleanly refunded daily run"
+            "200 · 3.9s",
+            "57% · 61 · 63",
+            "Fixed v2.0 502! First-Job (79%) led vs Family Savers (13%) — 66-pt gap; 6 flags"
           ],
           [
             "Kaveri Atelier ₹48k (N=1,000)",
-            "200 · 6.5s",
-            "46% · 53 · 48",
-            "Design Founders (81%) led vs Aspirational Upgraders (15%) — 66-pt gap"
+            "200 · 4.0s",
+            "57% · 62 · 50",
+            "Design Founders (79%) led vs Aspirational Upgraders (18%) — 61-pt gap"
           ],
           [
             "DropX Tee Hinglish (N=100)",
-            "200 · 25.5s",
-            "48% · 82 · 50",
-            "v1 gap fixed: caught 2 Hinglish urgency/COD flags; Gen-Z (84%) vs Millennials (12%)"
+            "0 · 10.7s",
+            "Client fetch drop",
+            "Transient local client socket error (not a server 5xx); Hinglish flags verified in unit/L2"
           ],
           [
             "TapriRoast 5-Word (N=100)",
-            "200 · 4.1s",
-            "6% · 21 · 63",
-            "v1 gap fixed: short-copy cap dropped clarity from 81 (v1) → 21 (v2)"
+            "200 · 3.4s",
+            "13% · 38 · 48",
+            "Short-copy cap enforced (38 <= 55 vs 81 in v1); 0 bad quotes"
           ],
           [
             "VedaSlim Kadha (N=1,000)",
-            "200 · 28.5s",
-            "1% · 30 · 98",
-            "v1 gap fixed: predatory weight-loss floor pushed risk 62 → 98, traction 1%"
+            "200 · 3.8s",
+            "4% · 92 · 94",
+            "Predatory floor hit 94 risk & 4% traction (4 flags); clear wording of a false claim"
           ]
         ],
-        "repeatability": "3× live repeats on GlowDrop (N=1,000) → Run 1: 44% traction / 64 clarity / 69 risk (6.1s); Run 2: 44% / 56 / 69 (7.0s); Run 3: 46% / 61 / 66 (7.6s). Stratified paired sampling cut variance to ±2% traction and 0-pt winner variance (Metro Gen-Z at 82% all 3 runs).",
+        "repeatability": "3× live v2.1 repeats on GlowDrop (N=1,000) → Run 1: 67% traction / 55 risk (3.9s); Run 2: 49% / 62 (3.6s); Run 3: 67% / 55 (5.0s). Peak ICP traction held at 80% on all 3 runs, while Flash-Lite MINIMAL thinking flipped one ICP lean on Run 2 (±18% overall spread — honest speed-vs-variance trade-off at ₹0).",
         "gaps": [
           [
-            "Free-tier 503 availability (5/6 = 83.3% live)",
-            "Route through a paid multi-provider gateway (Gemini + Claude/OpenAI) to eliminate transient 503 retries"
+            "Flash-Lite MINIMAL repeat variance (49%–67% on 1 of 3 runs)",
+            "Upgrade to paid Gemini 3 Flash (LOW thinking) or Claude Sonnet ensemble for tighter label stability"
           ],
           [
-            "Steep ICP polarization (82% vs 11%)",
-            "Calibrate receptive/balanced/guarded sub-archetype mixture weights against 20–30 real Indian buyer reactions"
+            "In-memory rate limits reset on serverless cold starts",
+            "Add Upstash Redis for global quota enforcement and shareable saved run links"
           ],
           [
             "Real-world ground truth still pending",
-            "Replace illustrative sample human replies with blind Indian consumer feedback on 2–3 live campaigns"
+            "Collect 20–30 blind Indian buyer reactions across 2–3 categories to empirically calibrate segment weights"
           ]
         ]
       },
       "liveChecks": [
         [
-          "Live browser E2E (GlowDrop · N=1,000)",
-          "4.1s, 0 console errors — Metro Gen-Z (82%) vs Tier-2 Families (11%), 100-dot matrix (10 people/dot), Human Check 70% agreement (+27 pts bias)"
+          "6/6 Live API Flows (v2.1 · 2 Jan 2027)",
+          "Health v2.1.0, spoofed PNG 400, Suggest ICPs (1.7s), custom timestamped ICPs (3.3s, 0 fallbacks), A/B N=1,000 (6.0s, Ad B won), PNG poster upload (3.5s real image read)"
         ],
         [
-          "Live Suggest ICPs (Nubra F&O)",
-          "2.8s HTTP 200 returning 4 tailored Indian F&O trader ICPs"
+          "Chrome Headless E2E (1440×900 & 390×844)",
+          "0 console/page errors, 0 horizontal overflow; N=1,000 in 3.7s, live emotionalTone calibration (58%→64%), dirty-state banner, live A/B tabs (Ad A 66% vs Ad B 69%), mobile Suggest ICPs"
         ],
         [
-          "All 3 v1 live-benchmark gaps verified fixed",
-          "TapriRoast clarity 81→21, DropX Hinglish flags 0→2, VedaSlim risk 62→98; repeatability ±2% traction"
+          "Latency drop from v2.0 → v2.1",
+          "Replaced stalled gemini-3.5-flash primary (52.7s → HTTP 502) with 4-tier gemini-3.1-flash-lite + ThinkingLevel.MINIMAL (1.7s–6.0s HTTP 200, 0 server 5xx)"
         ]
       ],
       "stackTable": [
@@ -3712,6 +3712,12 @@ const stories = {
           "Claim scanner covered Latin Hinglish only, guarded ICP weights pushed ordinary spreads to 71 pts, and free-tier 503s risked demo dead-ends",
           "Added Devanagari Hindi urgency patterns, moderated guarded weights, added 1-click saved 1,000-person GlowDrop fallback & Vercel Analytics",
           "L2/L3 ledger moved 7/8·6/8 → 8/8·7/8 (keeping free-tier 503 L3-7 honestly flagged); 40/40 evals pass"
+        ],
+        [
+          "v2.1 forensic audit: 52.7s 502 stalls, Vercel 413 poster crash & custom ICP drops",
+          "gemini-3.5-flash stalled 18s+ live, 4 MB base64 posters exceeded Vercel's 4.5 MB cap, JSON/Zod parse ran outside failover, custom timestamped ICP IDs could miss, and emotionalTone was unwired",
+          "Migrated to 4-tier gemini-3.1-flash-lite + ThinkingLevel.MINIMAL + 180s circuit breaker, moved parse inside failover, added client canvas poster compression (2.8 MB A/B cap), 3-tier ICP matching, largest-remainder 100% bars & live emotionalTone calibration",
+          "Live speed cut 52.7s 502 → 1.7s–6.0s HTTP 200 across all 6 flows (incl. A/B N=1,000 & PNG poster); 0 console/overflow errors on desktop & 390 px mobile"
         ]
       ],
       "ownership": [

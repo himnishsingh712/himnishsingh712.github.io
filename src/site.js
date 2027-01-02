@@ -171,6 +171,7 @@ function show(id,trigger){
   } else if(log){
     heading('Changelog','Latest updates')
     for(const [date,text,target,label] of [
+      ['2 Jan 2027','CrowdRead v2.1 audited and hardened for ₹0 reliability: cut live runs from 52.7s timeouts to 1.7s–6.0s with a 4-tier Gemini 3 circuit breaker, auto-compressed poster uploads, wired emotionalTone calibration, and verified desktop + 390 px mobile.','market-simulation','Explore CrowdRead'],
       ['29 Dec 2026','Onion V3 is live. Read offline and pick up on another paired device.','onion','Open the Onion story'],
       ['29 Dec 2026','Kinetic Lab now withholds four misleading angles. The nine projects passed all 144 fixed stress and task checks on replay.','kinetic-lab','See the test limits'],
       ['29 Dec 2026','HimFit now uses wake time to distinguish an afternoon sleep from one that crosses midnight.','health','Explore HimFit'],
@@ -197,6 +198,11 @@ function show(id,trigger){
     }
     const group=title=>create(copy,'h3',title,{className:'noteGroup'})
     group('Build diaries')
+    note('CrowdRead v2.1 · Reverse-engineering a 52.7-second production stall down to 3.3s',[
+      'Re-testing the deployed AI Market Simulation app live caught a brutal failure: a single simulation stalled 52.7 seconds and returned HTTP 502. Direct model probes showed gemini-3.5-flash hanging past 16s and gemini-3-flash-preview burning dynamic thinking past 16s, while gemini-3.1-flash-lite with ThinkingLevel.MINIMAL answered in 3.7s.',
+      'A full code audit uncovered six more silent bugs: 4 MB raw posters blew past Vercel’s 4.5 MB base64 body limit (HTTP 413 in A/B mode), JSON/Zod parsing sat outside the fallback loop, custom timestamped ICP IDs could silently drop, stacked bars could round to 101%, saved-run fallback buttons showed on form typos, and the Human Check emotionalTone dropdown was unwired.',
+      'I shipped a 4-tier circuit-broken Gemini 3 chain, moved validation inside failover with safe trimming, added client canvas poster compression (2.8 MB A/B cap), 3-tier ICP resolution, largest-remainder 100% bar math, and live emotionalTone calibration. All 6 live flows (including A/B N=1,000 in 6.0s and PNG poster reading in 3.5s) plus desktop and 390 px mobile E2E passed with 0 errors.'
+    ],'market-simulation')
     note('Portfolio hardening · Closing 20 real L2/L3 bugs across four builds',[
       'Running scoped L2/L3 stress ledgers across my four flagship tools exposed concrete bugs that unit tests missed: GEO credited “apple for breakfast” and “Air India Express”, Brand Twin let a passing duplicate hide a failing claim check while stalling 78s on primary model hangs, Agentic Commerce rounded ₹1,000.25 under a ₹1,000 cap, and CrowdRead missed Devanagari Hindi urgency.',
       'I fixed every deterministic parser, rubric, paise-math, entity-matching, Wikidata Q-ID and 18-second failover gap across all four repos, lifting GEO, Brand Twin and Agentic Commerce to 8/8 · 8/8 and CrowdRead to 8/8 · 7/8 (leaving the free-tier Gemini 503 spike honestly marked as a Miss).',
