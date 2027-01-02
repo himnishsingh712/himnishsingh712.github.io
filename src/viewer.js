@@ -91,10 +91,9 @@ function renderTable(parent,headers,rows,className='evalTable'){
   }
   return tableWrap
 }
-function renderEvalsSection(e,review){
+function renderEvalsSection(parent,e,review){
   if(!e)return
-  const wrap=create(copy,'section',null,{className:'evalSection'})
-  create(wrap,'h3','Evals & System Decisions')
+  const wrap=create(parent,'div',null,{className:'evalSection'})
   if(review){
     const box=create(wrap,'div',null,{className:'challenge'})
     if(review.comparison){
@@ -201,12 +200,6 @@ function renderEvalsSection(e,review){
       }
     })
   }
-  if(e.costTable?.length){
-    addDetail('4 · Token economics, cost per task & observed latency',d=>{
-      create(d,'p',e.costNote||'Actual cost today is ₹0 on free tiers. Paid-scale estimates use standard Gemini Flash API reference rates (~$0.15/1M input, ~$0.60/1M output; ₹85/USD).',{className:'evalCaption'})
-      renderTable(d,['Workflow','Calls','Est. tokens (in / out)',e.local?'API cost':'Free cost',e.local?'API / 1k runs':'Paid / 1k runs',e.local?'p50 / p95':'Observed latency'],e.costTable,'evalTable evalWideTable')
-    })
-  }
   if(e.v1Fixes?.length){
     addDetail(e.local?'5 · Risks and safeguards':'5 · What broke in v1 → how I fixed it',d=>{
       renderTable(d,e.local?['Risk','Cause','Control','Evidence']:['Incident in v1','Root cause','v2 fix','Measured result'],e.v1Fixes,'evalTable evalWideTable')
@@ -228,49 +221,41 @@ function projectStory(p){
   const topic=create(copy,'div',s.field+(s.name?'  /  '+s.name:''),{className:'topic'})
   $('#title').before(topic)
   projectVisual(p,s)
+  const page=projectSections[p.id]
   create(copy,'strong',p.utility)
-  create(copy,'p',p.summary)
-  if(s.glance){
-    const box=create(copy,'dl',null,{className:'glance'})
-    box.setAttribute('aria-label','At a glance')
-    for(const [label,text] of [['What it does',s.glance[0]],['Result',s.glance[1]],['Limit',s.glance[2]]]){
-      create(box,'dt',label)
-      create(box,'dd',text)
-    }
-  }
-  if(p.id==='onion'&&p.status==='Ready'&&p.url)create(copy,'a','Open Onion ↗',{href:p.url,target:'_blank',rel:'noopener noreferrer',className:'openOnion'})
-  const review=challenges[p.id]
-  let jump
-  if(s.evals){
-    const item=create(create(copy,'ul',null,{className:'evalList'}),'li')
-    jump=create(item,'button','Evaluation check · '+(review?.comparison?'V2 → V3 · '+review.comparison.slice(1).map(([n,a,b])=>n.slice(0,2)+' '+a+'/8 → '+b+'/8').join(' · '):review?review.score+' · V3 roadmap':s.evals.headline),{className:'evalJump'})
-  }
-  const section=(title,body)=>{
-    if(!body)return
+  const section=(title,...paragraphs)=>{
     const group=create(copy,'section')
     create(group,'h3',title)
-    create(group,'p',body)
-    return group
+    for(const paragraph of paragraphs.filter(Boolean))create(group,'p',paragraph)
   }
-  section('What I built',p.done)
-  section(concept?'How I’d test it':'Under review',s.approach)
-  if(p.decision){
-    const block=section('Decision journal',p.decision)
-    block.className='journal'
-    if(s.decisionTitle)block.firstChild.after(create(block,'b',s.decisionTitle))
+  section('Why I built this',page.why||p.summary)
+  section('What it does',page.what||s.glance?.[0]||p.done||p.utility)
+  section('How I built it',p.done||(concept?'This project is at the concept stage.':null),s.approach)
+  section('Key product decisions',s.decisionTitle,page.decision||p.decision||s.question)
+  section('Insights & skills developed',page.insight,s.experiment)
+
+  const evaluations=create(copy,'details',null,{className:'note'})
+  create(evaluations,'summary','Evaluations & performance metrics')
+  if(s.glance?.[1])create(evaluations,'p',s.glance[1])
+  if(s.glance?.[2])create(evaluations,'p',s.glance[2])
+  if(page.evaluation)create(evaluations,'p',page.evaluation)
+  if(!page.evaluation&&!s.evals)create(evaluations,'p','Evaluation results are pending.')
+  if(p.current)create(evaluations,'p',p.current)
+  if(p.planned)create(evaluations,'p',p.planned)
+  if(s.question&&p.decision)create(evaluations,'p',s.question)
+  if(s.evidence)create(evaluations,'p',s.evidence,{className:'evidence'})
+  renderEvalsSection(evaluations,s.evals,challenges[p.id])
+
+  const costs=create(copy,'details',null,{className:'note'})
+  create(costs,'summary','Cost architecture & paid upgrade roadmap')
+  create(costs,'p',page.cost||'This concept page uses static hosting. Runtime dependencies, usage and upgrade costs will be scoped once there is a prototype.')
+  if(s.evals?.costTable?.length){
+    const estimate=create(costs,'details',null,{className:'evalSubDetails'})
+    create(estimate,'summary',s.evals.local?'Recorded cost and latency':'Earlier cost estimates and latency')
+    create(estimate,'p',s.evals.costNote||'Historical figures from the published scorecard. Paid figures use the assumptions at the time of testing.')
+    renderTable(estimate,['Workflow','Calls','Est. tokens (in / out)',s.evals.local?'API cost':'Free cost',s.evals.local?'API / 1k runs':'Paid / 1k runs',s.evals.local?'p50 / p95':'Observed latency'],s.evals.costTable,'evalTable evalWideTable')
   }
-  section('Open decision',s.question)
-  section('In progress',p.current)
-  section('Try this',s.experiment)
-  section('Next experiment',p.planned)
-  const sectionEl=renderEvalsSection(s.evals,review)
-  if(jump)jump.onclick=()=>{
-    const summary=sectionEl.querySelector('summary')
-    if(!summary.closest('.allBuilds'))summary.parentElement.open=true
-    summary.focus({preventScroll:true})
-    sectionEl.scrollIntoView({block:'start'})
-  }
-  if(s.evidence)create(copy,'p',s.evidence,{className:'evidence'})
+  if(p.id==='onion'&&p.status==='Ready'&&p.url)create(copy,'a','Open Onion ↗',{href:p.url,target:'_blank',rel:'noopener noreferrer',className:'openOnion'})
   addMedia(p,!!s.shots,p.id==='onion')
   const share=create(links,'button','Copy project link')
   share.onclick=async()=>{

@@ -33,20 +33,13 @@ const projects = [
     "url": "https://brand-governance-seven.vercel.app/"
   },
   {
-    "id": "civilisation",
+    "id": "mandate",
     "category": "work",
-    "status": "In development",
-    "title": "Autonomous AI Civilisation",
-    "lines": [
-      "Autonomous",
-      "AI Civilisation"
-    ],
-    "utility": "When food runs low, who shares, who trades and who holds out?",
-    "summary": "Nineteen strangers arrive in a town with twelve houses. There is food on the shelves, but nobody owns the supermarket. I wanted to see who would cooperate once a bed or a meal became scarce.",
-    "done": "Residents weigh hunger, fatigue, personality and past encounters. The island has finite supplies. The provisional campus allows deliveries. In Kalga Valley, 19 friends stranded by snow can search for a missing traveller or share a warm room. All three scenarios use algorithmic autonomy.",
-    "decision": "Early updates told me that residents fought or made peace. I cut routine notifications and tied the journal to actual decisions. In the captured run, Resident 11 challenged Resident 18 over a room at Mango Court. The claimant refused to share. Trust fell on both sides.",
-    "current": "In early winter runs, the same people kept falling ill. I let neighbours share a heated room and adjusted when residents return to work. I ran 20 simulations to check how often people still needed care at rescue.",
-    "planned": "I want to compare runs with the same starting personalities and change just one constraint at a time. The island and campus already differ in several ways, so one run cannot explain the effect of deliveries alone."
+    "status": "Planned",
+    "title": "Mandate",
+    "utility": "Paper trading for brand managers and CMOs.",
+    "summary": "Your biggest competitor cuts prices. Do you follow, protect your margins or put the money into distribution? I want to practise decisions like these with a real brand, a simulated budget and a market that reacts.",
+    "planned": "Start with Formula RX in Indian skincare. Separate public facts from financial assumptions, then follow a decision through sales, profit, market share and brand equity. Let the team disagree and give the player room to prove them wrong."
   },
   {
     "id": "commerce",
@@ -143,13 +136,20 @@ const projects = [
     "current": "The next test is whether readers can explain an idea in their own words a week later."
   },
   {
-    "id": "mandate",
+    "id": "civilisation",
     "category": "lab",
-    "status": "Planned",
-    "title": "Mandate",
-    "utility": "Paper trading for brand managers and CMOs.",
-    "summary": "Your biggest competitor cuts prices. Do you follow, protect your margins or put the money into distribution? I want to practise decisions like these with a real brand, a simulated budget and a market that reacts.",
-    "planned": "Start with Formula RX in Indian skincare. Separate public facts from financial assumptions, then follow a decision through sales, profit, market share and brand equity. Let the team disagree and give the player room to prove them wrong."
+    "status": "In development",
+    "title": "Autonomous AI Civilisation",
+    "lines": [
+      "Autonomous",
+      "AI Civilisation"
+    ],
+    "utility": "When food runs low, who shares, who trades and who holds out?",
+    "summary": "Nineteen strangers arrive in a town with twelve houses. There is food on the shelves, but nobody owns the supermarket. I wanted to see who would cooperate once a bed or a meal became scarce.",
+    "done": "Residents weigh hunger, fatigue, personality and past encounters. The island has finite supplies. The provisional campus allows deliveries. In Kalga Valley, 19 friends stranded by snow can search for a missing traveller or share a warm room. All three scenarios use algorithmic autonomy.",
+    "decision": "Early updates told me that residents fought or made peace. I cut routine notifications and tied the journal to actual decisions. In the captured run, Resident 11 challenged Resident 18 over a room at Mango Court. The claimant refused to share. Trust fell on both sides.",
+    "current": "In early winter runs, the same people kept falling ill. I let neighbours share a heated room and adjusted when residents return to work. I ran 20 simulations to check how often people still needed care at rescue.",
+    "planned": "I want to compare runs with the same starting personalities and change just one constraint at a time. The island and campus already differ in several ways, so one run cannot explain the effect of deliveries alone."
   },
   {
     "id": "health",

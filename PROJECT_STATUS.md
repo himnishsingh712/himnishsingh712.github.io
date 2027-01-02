@@ -65,3 +65,7 @@ The original 144 L2/L3 cases passed twice after the Kinetic Lab update. Four syn
 
 ## 29 December 2026 · mandate
 Added Mandate to The Lab as Planned. The concept is a real-brand decision simulator starting with a proposed Indian skincare case. No implementation, demo or results are claimed. The six print layers are unchanged.
+
+## Portfolio review · 2 January 2027
+
+Prepared a review of the five-section project layout with separate evaluations and cost disclosures. The review places Mandate on the main board as Planned and moves Autonomous AI Civilisation into The Lab. Both retain their existing project links. Mandate’s evaluation describes the proposed first case. The public listing has no runnable Mandate demo.
